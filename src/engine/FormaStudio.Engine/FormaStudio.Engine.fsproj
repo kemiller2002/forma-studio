@@ -18,6 +18,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Static layout export declares the actual Studio-locked presentation release. -->
+    <EmbeddedResource Include="../../../capabilities.lock.json" LogicalName="FormaStudio.CapabilitiesLock" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Include="Identity.fs" />
     <Compile Include="Json.fs" />
     <Compile Include="Icons.fs" />

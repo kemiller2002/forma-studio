@@ -20,7 +20,7 @@ dotnet run --project tools/FormaStudio.Cli -c Release -- workflow-html forma/wor
 A fragment starts like this:
 
 ```html
-<!-- Requires @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css -->
+<!-- Requires @echelon-foundry/design-system@1.0.1/tokens.css, @echelon-foundry/design-system@1.0.1/foundations.css, @echelon-foundry/design-system@1.0.1/components.css -->
 <div class="forma-stack" data-density="standard">
   <h1>Crew scheduling</h1>
   <section class="forma-surface" aria-labelledby="surface-app-form">
@@ -36,6 +36,12 @@ A fragment starts like this:
 ```
 
 ## Dependencies
+
+Static Layout page and component exports declare the installed Forma release
+from the embedded `capabilities.lock.json`, not the workflow renderer's
+historical capability default nor the source project's legacy version label.
+An export with verified icons retains the release of those icons as before.
+This does not change the independent portable workflow export contract.
 
 - **Static designs** need only `tokens.css`, `foundations.css` and `components.css` from `@echelon-foundry/design-system`. They add a brand stylesheet if a brand is chosen. No JavaScript is added because a design was made visually.
 - **Interactive workflows** are opt-in. Use the "Interactive workflow" toggle. The static figure is wrapped in the public `<forma-workflow mode="view">` element, plus one module script from `@echelon-foundry/forma-workflow`, which the output declares. Studio never emits its own JavaScript, classes, ids or assets.

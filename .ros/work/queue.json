@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "forma-studio",
-  "nextSeq": 20,
+  "nextSeq": 21,
   "items": [
     {
       "id": "WI-0001",
@@ -480,6 +480,27 @@
       },
       "source": "manual",
       "sourceReference": null
+    },
+    {
+      "id": "WI-0020",
+      "title": "Correct Studio layout exporter Forma dependency pin for compiler pilot",
+      "description": null,
+      "tags": [],
+      "priority": "high",
+      "status": "ready",
+      "attachments": [],
+      "createdAt": "2026-12-21T13:48:52Z",
+      "updatedAt": "2026-12-21T13:48:59Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "user",
+      "sourceReference": "kemiller2002/forma:WI-0079"
     }
   ]
 }

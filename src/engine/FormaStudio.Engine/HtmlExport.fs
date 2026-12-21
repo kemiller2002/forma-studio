@@ -271,15 +271,28 @@ module HtmlExport =
             | Element(_, _, children) -> iconRelease children
             | _ -> None)
 
+    /// Layout HTML targets the presentation assets Studio actually locks, not
+    /// the independent workflow capability's default stylesheet dependency.
+    let private lockedFormaVersion =
+        lazy (
+            use stream =
+                match typeof<HtmlExportOptions>.Assembly.GetManifestResourceStream("FormaStudio.CapabilitiesLock") with
+                | null -> invalidOp "Studio capability lock is missing"
+                | value -> value
+            use manifest = System.Text.Json.JsonDocument.Parse(stream)
+            match manifest.RootElement.GetProperty("capabilities").GetProperty("forma").GetProperty("version").GetString() with
+            | null -> invalidOp "Studio capability lock has no Forma version"
+            | version -> version)
+
     /// Static designs declare Forma's stylesheets. A design with icons declares them
     /// at the release the icons came from, whose components.css sizes and colors them.
-    let private dependencies (opts: HtmlExportOptions) (release: string option) =
-        let version = release |> Option.defaultValue (Capabilities.formaVersion.ToString())
-        (Render.staticDependencies |> List.map (function Stylesheet(pkg, _, path) when release.IsSome -> Stylesheet(pkg, version, path) | d -> d))
+    let private dependencies (opts: HtmlExportOptions) (fallbackVersion: string) (release: string option) =
+        let version = release |> Option.defaultValue fallbackVersion
+        (Render.staticDependencies |> List.map (function Stylesheet(pkg, _, path) when pkg = Render.formaPackage -> Stylesheet(pkg, version, path) | d -> d))
         @ brandDependencies version opts.Brand
 
-    let private wrap (opts: HtmlExportOptions) (title: string) (description: string option) (body: Markup list) (omitted: string list) =
-        let deps = dependencies opts (iconRelease body)
+    let private wrap (opts: HtmlExportOptions) fallbackVersion (title: string) (description: string option) (body: Markup list) (omitted: string list) =
+        let deps = dependencies opts fallbackVersion (iconRelease body)
         match opts.Target with
         | HtmlFragment ->
             { Html = Markup.renderAll (Render.dependencyComment deps :: body); Dependencies = deps; Omitted = omitted }
@@ -289,7 +302,7 @@ module HtmlExport =
     /// Exports one Layout page.
     let page (opts: HtmlExportOptions) (workflows: WorkflowLibrary) (page: Page) =
         let parts = page.Nodes |> List.map (exportNode opts.Icons workflows)
-        wrap opts (page.Title |> Option.defaultValue page.Name) page.Description (parts |> List.collect fst) (parts |> List.collect snd)
+        wrap opts lockedFormaVersion.Value (page.Title |> Option.defaultValue page.Name) page.Description (parts |> List.collect fst) (parts |> List.collect snd)
 
     /// Exports one component and everything inside it (a component hierarchy).
     let componentTree (opts: HtmlExportOptions) (workflows: WorkflowLibrary) (page: Page) (id: ComponentNodeId) =
@@ -298,7 +311,7 @@ module HtmlExport =
         find page.Nodes
         |> Option.map (fun node ->
             let markup, omitted = exportNode opts.Icons workflows node
-            wrap opts (page.Title |> Option.defaultValue page.Name) page.Description markup omitted)
+            wrap opts lockedFormaVersion.Value (page.Title |> Option.defaultValue page.Name) page.Description markup omitted)
 
     /// Exports one portable workflow (rendered by Forma). Interactive output is
     /// Forma's own interactive document or fragment, with the public runtime declared.
@@ -332,7 +345,7 @@ module HtmlExport =
             Ok { Html = rendered.Html; Dependencies = rendered.Dependencies; Omitted = [] }
         | Some w ->
             let figure = Render.figure RenderOptions.defaults w
-            Ok(wrap { opts with Language = w.Language |> Option.defaultValue opts.Language } w.Title w.Description [ figure ] [])
+            Ok(wrap { opts with Language = w.Language |> Option.defaultValue opts.Language } (Capabilities.formaVersion.ToString()) w.Title w.Description [ figure ] [])
         | None -> Error "The workflow could not be read."
 
     /// Forma's static layout check of a workflow (LayoutCheck, LCE-001) as

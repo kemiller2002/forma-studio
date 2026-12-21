@@ -191,12 +191,19 @@ let exportTests =
       test "Fragments declare their assets; documents are complete and link exactly the declared assets" (fun () ->
           let p, lib = designs (), workflowLibrary ()
           let fragment = HtmlExport.page HtmlExport.defaults lib (pageOf p "application")
-          expect (fragment.Html.StartsWith "<!-- Requires @echelon-foundry/design-system@0.4.0/tokens.css") fragment.Html
+          use lock = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(repo, "capabilities.lock.json")))
+          let version =
+              match lock.RootElement.GetProperty("capabilities").GetProperty("forma").GetProperty("version").GetString() with
+              | null -> fail "missing lock version"
+              | version -> version
+          expect (fragment.Html.StartsWith $"<!-- Requires @echelon-foundry/design-system@{version}/tokens.css") fragment.Html
+          equal ([ "tokens.css"; "foundations.css"; "components.css" ] |> List.map (fun path -> Forma.Workflow.Stylesheet("@echelon-foundry/design-system", version, path))) fragment.Dependencies "layout pin follows lock"
           let doc = HtmlExport.page { HtmlExport.defaults with Target = HtmlDocument; FormaBase = "/assets/forma/"; Brand = Some "example-harbor" } lib (pageOf p "application")
           for part in [ "<!doctype html>"; "<html lang=\"en\" data-forma-brand=\"example-harbor\">"; "<meta charset=\"utf-8\">"; "<meta name=\"viewport\""; "<title>Crew scheduling</title>"; "<main>"
                         "href=\"/assets/forma/components.css\""; "href=\"/assets/forma/brands/example-harbor.css\"" ] do
               expect (doc.Html.Contains part) part
-          equal 4 doc.Dependencies.Length "dependencies")
+          equal 4 doc.Dependencies.Length "dependencies"
+          expect (doc.Dependencies |> List.forall (function Forma.Workflow.Stylesheet(pkg, v, _) when pkg = "@echelon-foundry/design-system" -> v = version | _ -> true)) "all layout document stylesheets use the locked pin")
 
       test "Accessibility semantics survive export: labels, descriptions, headings, landmarks and names" (fun () ->
           let p, lib = designs (), workflowLibrary ()
