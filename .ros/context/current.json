@@ -4,7 +4,7 @@
   "repository": "forma-studio",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-23T06:09:10.445Z",
-  "updatedAt": "2026-12-21T13:49:00Z",
+  "updatedAt": "2026-12-21T13:56:45Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -1282,13 +1282,48 @@
     {
       "id": "WI-0020",
       "type": "implementation",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-21T13:49:00Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/HtmlExport.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/WorkflowStudioTests.fs"
+        },
+        {
+          "type": "report",
+          "path": "experiments/FCR-001/EXPORT-PIN.md"
+        }
+      ],
+      "updatedAt": "2026-12-21T13:56:45Z",
       "telemetryExecutionIds": [
         "EXE-20261221T134900917Z-effd1e79"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "35ded1e05b16272ebf940d1b",
+        "recordedAt": "2026-12-21T13:56:41Z",
+        "executionId": "EXE-20261221T134900917Z-effd1e79",
+        "repository": "forma-studio",
+        "branch": "experiment/formacom-pinned-export",
+        "commit": "1fc8b7e94d213a4db03eed704b85df2d336db368",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio.git"
+        },
+        "remoteBranch": "experiment/formacom-pinned-export",
+        "remoteCommit": "1fc8b7e94d213a4db03eed704b85df2d336db368",
+        "summary": "Static Layout export dependency fix, engine regressions and reference outputs verified on isolated branch",
+        "nextAction": "Review candidate with Forma WI-0079; no merge/deploy",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-21T13:56:45Z",
+      "conclusion": "Static layout pin defect fixed and 120 engine tests passed; production release and WASM/CI not certified"
     }
   ]
 }
