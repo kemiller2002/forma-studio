@@ -4,7 +4,7 @@
   "repository": "forma-studio",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-23T06:09:10.445Z",
-  "updatedAt": "2026-11-26T00:38:12Z",
+  "updatedAt": "2026-12-23T13:32:56.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -1278,6 +1278,37 @@
         }
       },
       "completedAt": "2026-11-26T00:38:12Z"
+    },
+    {
+      "id": "WI-0020",
+      "type": "implementation",
+      "state": "active",
+      "semanticState": "active",
+      "evidence": [],
+      "updatedAt": "2026-12-23T13:32:56.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261223T133256807Z-2be033f8"
+      ],
+      "latestCheckpoint": {
+        "id": "7c6cf23800e8d5d8847107a9",
+        "recordedAt": "2026-12-23T13:33:14.000Z",
+        "executionId": "EXE-20261223T133256807Z-2be033f8",
+        "repository": "forma-studio",
+        "branch": "claude/relaxed-johnson-wkgogn",
+        "commit": "4fd7579611f4b5732f2f99c3b1ae92b526c6c5fa",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio"
+        },
+        "remoteBranch": "claude/relaxed-johnson-wkgogn",
+        "remoteCommit": "4fd7579611f4b5732f2f99c3b1ae92b526c6c5fa",
+        "summary": "Pages build publishes the Studio editor under app/ and the site links to it. Verified locally: the assembled site serves the editor at /app/ with no failed requests or page errors. Not yet deployed: Pages deploys only from main.",
+        "nextAction": "Owner merges the pull request; then confirm the live address loads.",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
     }
   ]
 }

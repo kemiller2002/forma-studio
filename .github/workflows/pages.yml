@@ -23,14 +23,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
       - name: Install pinned dependencies
         run: npm install --ignore-scripts
       - name: Validate requirements and schema
         run: |
           npm run requirements:validate
           npm run schema:validate
-      - name: Build site
-        run: npm run site:build
+      - name: Build the site with the Studio editor under app/
+        run: npm run pages:build
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
