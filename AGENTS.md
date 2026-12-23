@@ -163,6 +163,19 @@ to your filesystem, process, or conversation, must be able to continue. See
 
 If the native Praxis executable is genuinely unavailable, use the single approved runtime-free envelope in `docs/fallback-reconciliation.md`; never hand-edit `.ros` state. Preserve only identity and telemetry the runtime actually exposes. Reconciliation is retryable: leave a pending journal/input in place and rerun rather than recreating a transaction under a new ID.
 
+## CI observation discipline
+
+Keep incremental commits, pushes, and durable checkpoints at coherent recovery
+boundaries, but do not wait for remote CI after every push. Continue the next
+independent in-scope slice while debounced CI batches or runs. Run local checks
+when they inform implementation; inspect remote build/CI status at the final
+implementation boundary by default. Inspect it earlier only when its result
+gates the next action, protects a high-risk boundary, or is required for
+merge/release/publication. Never treat queued, cancelled, unavailable, or
+unobserved CI as passing.
+
+Ordinary commit-driven validation in this repository waits out a 10-minute quiet period (`.github/workflows/validation.yml`); a newer commit on the same ref cancels the waiting run.
+
 ## Agent Identity and Provenance
 
 Every agent working under this repository has an explicit, machine-readable
