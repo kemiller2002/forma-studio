@@ -1,0 +1,38 @@
+{
+  "name": "@echelon-foundry/forma-studio",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Visual application specification environment built around Forma, Limen, Ordo, and F#.",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@echelon-foundry/design-system": "https://github.com/kemiller2002/forma/releases/download/v1.0.1/echelon-foundry-design-system-1.0.1.tgz",
+    "@echelon-foundry/echelon-theme": "https://github.com/kemiller2002/echelon-design-system/releases/download/v1.1.0/echelon-foundry-echelon-theme-1.1.0.tgz",
+    "@echelon-foundry/limen": "0.9.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.63.0",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "requirements:validate": "node scripts/validate-requirements.mjs",
+    "schema:validate": "node scripts/validate-schema.mjs",
+    "site:build": "node scripts/build-site.mjs",
+    "pages:build": "npm run site:build && npm run app:build && node scripts/build-pages.mjs",
+    "check": "npm run requirements:validate && npm run schema:validate && npm run vendor:check && npm run site:build",
+    "app:build": "node scripts/build-app.mjs",
+    "app:test": "npm run html:consumer && playwright test",
+    "engine:test": "dotnet run --project tests/FormaStudio.Engine.Tests -c Release",
+    "vendor:check": "node scripts/sync-forma.mjs --check && node scripts/echelon-theme.mjs --check",
+    "vendor:release": "node scripts/sync-forma.mjs --release && node scripts/echelon-theme.mjs --release",
+    "html:export": "node scripts/export-reference-html.mjs",
+    "html:check": "node scripts/export-reference-html.mjs --check",
+    "html:consumer": "node examples/html-consumer/build.mjs vendor/forma node_modules/@echelon-foundry/echelon-theme/dist",
+    "proof:external": "node scripts/proof-external.mjs",
+    "ui:conformance": "npm run html:consumer && playwright test --grep @uli"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0"
+}

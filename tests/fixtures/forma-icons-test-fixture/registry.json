@@ -1,0 +1,47 @@
+{
+  "testFixture": "TEST FIXTURE ONLY. Synthetic shapes in the shape of a compiled Forma icon registry (schema 1), for Forma Studio tests. Not Forma artwork, not a Forma release; Studio ships the pinned Forma package's own dist/icons.",
+  "schemaVersion": 1,
+  "formaVersion": "0.0.0-test-fixture",
+  "grid": 24,
+  "icons": [
+    {
+      "name": "test-line",
+      "category": "test",
+      "label": "Test line",
+      "keywords": [
+        "horizontal",
+        "rule"
+      ],
+      "origin": "original",
+      "svg": "icons/test-line.svg",
+      "html": "icons/html/test-line.html",
+      "svgSha256": "33708d9bb3fcbcc8925cf22e7c434b0add127bf6d68d5d16d4ccc41790ce94b1"
+    },
+    {
+      "name": "test-box",
+      "category": "test",
+      "label": "Test box",
+      "keywords": [
+        "square",
+        "frame"
+      ],
+      "origin": "original",
+      "svg": "icons/test-box.svg",
+      "html": "icons/html/test-box.html",
+      "svgSha256": "a3325670bac69da77157655ca36cd1be462deeed286a70a9ce6dad42ee985c2f"
+    },
+    {
+      "name": "test-dot",
+      "category": "test",
+      "label": "Test dot",
+      "keywords": [
+        "point",
+        "circle"
+      ],
+      "origin": "original",
+      "svg": "icons/test-dot.svg",
+      "html": "icons/html/test-dot.html",
+      "svgSha256": "d66769a50ce58464e6ac8eb55afbe67fd6dd15f262298717337603d5318bc4da"
+    }
+  ]
+}

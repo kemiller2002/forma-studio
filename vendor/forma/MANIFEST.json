@@ -1,0 +1,189 @@
+{
+  "source": "https://github.com/kemiller2002/forma",
+  "commit": "0ddbfc968aeb79062513da97d06d1ea959dcf02a",
+  "releases": [
+    {
+      "name": "@echelon-foundry/design-system",
+      "version": "1.0.1"
+    },
+    {
+      "name": "@echelon-foundry/forma-workflow",
+      "version": "2.0.0"
+    }
+  ],
+  "files": {
+    "brands/example-harbor.css": "67944695734059fa555f540b540b5aa83cf3cfdc00f9893496fb599df08381e0",
+    "components.css": "04c88c4caf3019e349ff00cfdfda7a82193c43890b3a3287575c2f352ee48ed0",
+    "foundations.css": "64b64bde304953f12f894c5e85d46168cb9e47808217d8dd7292d11ba0796c64",
+    "tokens.css": "0a3ae55e767c6935e574278dc6ef1850f7eb8c72e5a956c58f02327e6bbe081c",
+    "workflow/browser/forma-workflow.css": "7e81d5e561a915564d393670f18ac4740d8c0f5ba7113f6cd45742dcfecee544",
+    "workflow/browser/forma-workflow.js": "7cff3600c206093cc3b5c08ae96c6f8e261de2a57a8bae32e7e69ee047814634",
+    "workflow/diagram-presentation.json": "903f086a4050f9b32f5c2e4bd364c4e338e36a474586ab2a3492dac41cec5caf",
+    "workflow/external-producer/consume.mjs": "8b9195b0a5e4966b83bea8923361c206b1b05057429aed5231d6427b123e2d69",
+    "workflow/external-producer/produce.mjs": "32b9827e944bde26e5a07c560f71c3e29a6e952cb1c9f5a6d4530956f918c5d8",
+    "workflow/fixtures/accessible.forma-workflow.json": "3a5a1e25c2f09c303d800c1c69e068a5e118bc84b75bf0825d85a8305c23f90c",
+    "workflow/fixtures/branching.forma-workflow.json": "20f69e52a9308f4f2e225dfaad5f45e7ad1820008d6dc43d00beaa53b59bebde",
+    "workflow/fixtures/branded.forma-workflow.json": "630739d4c9029e7b70a427602eedf1098203df585d5ffbf0c72e282ac64d2bdc",
+    "workflow/fixtures/color-mapping.forma-workflow.json": "e68409473968c2daf5113c85ffdefa14b6cb6e510fe624be254083d9c9771fa4",
+    "workflow/fixtures/colored.forma-workflow.json": "c0c8b2da8378c17ae42916f4963c640f007e2f8bd29b0965cd0221e5ccb3b3f5",
+    "workflow/fixtures/edge-metadata.forma-workflow.json": "b278b4fcb4950b9699d5819a05057ab9c747809beac9aadeb7eaf631086d89dd",
+    "workflow/fixtures/embedded-edit.forma-workflow.json": "43c5601f27d0f5d10338ee81cbe89446d6322691ffca3384712e5ae039f5f3c4",
+    "workflow/fixtures/embedded-view.forma-workflow.json": "3b43072c0e41bfd0d24a415da966f7927ff6d0b14e0773c4b5ee4bb4a0ec7b7f",
+    "workflow/fixtures/extensions.forma-workflow.json": "5b487bf7f4a61dcff68d68b3a77b40bd12d804f7ed4ff30acc5dc6fd28f4678c",
+    "workflow/fixtures/groups.forma-workflow.json": "50fc3877d979ec7e5c364da054663b039a0e6f281d739c668d637349feb4c0e2",
+    "workflow/fixtures/interactive-export.forma-workflow.json": "6c9ea6d15dd6d4ca65be156c407502f3c83cc06d1ad5e6bc1774693268907df9",
+    "workflow/fixtures/minimal.forma-workflow.json": "1942a2409d6349885308f3720657b4bf71e55635119449d057ea0e9c54c60b09",
+    "workflow/fixtures/mobile.forma-workflow.json": "a47bc7dfe203009cecb3a89ad697cee6efee2bb4ffc587a13ab30d820fe4c782",
+    "workflow/fixtures/multi-step.forma-workflow.json": "653776e030603428cdf725be5718e5259d9d1193087ef2af4403a17b586c0ab8",
+    "workflow/fixtures/no-layout.forma-workflow.json": "4f934f081cdfe990836fa669ced0c894020ec2b36016be54a24884ad7d2acfc8",
+    "workflow/fixtures/node-metadata.forma-workflow.json": "1d1ad3e390859b725f6e9028a182c8d54cf4f696b6beedb0d4d16a20d6bf5bd4",
+    "workflow/fixtures/runtime-ports.forma-workflow.json": "d455b4d7037339e8826dca76941f8c47d3677e2b256e80666811c6976e10625d",
+    "workflow/fixtures/static-export.forma-workflow.json": "1a7eabc3d81328ff190be84f2b97b219d0aba5fae66133f295bdc27b581d4344",
+    "workflow/fixtures/swimlanes.forma-workflow.json": "b5c48bb55b501838e740c56352cc0a86fce39643edecd682f74b6f2ffa4eb94d",
+    "workflow/forma-workflow.schema.json": "deea21e8da14c59b14c9ec51bbc1df69cff38cd69e107cdd45ee517913d8caf5",
+    "workflow/src/Codec.fs": "16fd5c4a7fc24f25d6b9fab08f25fba1caa083ebfa30ffba1a7c2f7d97640056",
+    "workflow/src/CodecDecode.fs": "89b4435c851b5e7615658a7c86cc913f0ada934b6c30c8687221b947a9cf4508",
+    "workflow/src/CodecRead.fs": "5f952c7a271abde7e3c08321bfd3b96e44809691a098503aede7a5ae81f157e2",
+    "workflow/src/Editor.fs": "abd39847e558c661449fd7d24176d82755debc9772bef9255758286db77149af",
+    "workflow/src/Embed.fs": "a2bb8eca592fb59f6fef4a6f63afd81c190ab281bb05ed4a4794778427687601",
+    "workflow/src/EmbedForm.fs": "63143b7929866c1a0fe358fcb97b5e0d9989af348e0c729313c1f13b1926758c",
+    "workflow/src/EmbedProtocol.fs": "e40721aa7c62b857cda866a4a407e3e61c576f7bbf275c756c07d640224ca5c1",
+    "workflow/src/EmbedTypes.fs": "8da83b9dcfe2266fdb3f4a96257b38eaad2c7e10cecf8a977ad3b336e9b3b7bc",
+    "workflow/src/EmbedView.fs": "431556f840f20fbda228272c517d4210b6ff55c78e1dd08a60aced38f370630d",
+    "workflow/src/Forma.Workflow.fsproj": "8ee90382be32caa99f6a5d5d8987a8bcf9471098b8dc245e0946b6be96d9a7b5",
+    "workflow/src/Identifiers.fs": "b756877c0d7a24b96114be4efbed736a676bc822bb4928fd5cc929a5e1c70356",
+    "workflow/src/Json.fs": "3ddfbf3e3f52c59584d37109ba929b6e10064ec392a2b5ba52172d2a26fad827",
+    "workflow/src/JsonSchema.fs": "be585c306b12c9278e5df3168470564d00abdf6e31475cc5faef17e740d6f1e2",
+    "workflow/src/Layout.fs": "15d32af56549611ddcf5853de9b02ae40c69bea865a2e1ddde72247b30525988",
+    "workflow/src/LayoutCheck.fs": "93d54451ca62a791bb790693fbb67b6440ce638c0232475dcadd70ae72fea5ee",
+    "workflow/src/LayoutGeometry.fs": "f468c538154a38605210358beb6b1286dc07fc32cdfa902fa57783c6dec8b653",
+    "workflow/src/LayoutRouting.fs": "5d07d1eb8003c0ed39435d483409b4dffd9496ee775f5c2f2db0fe1415ceb69e",
+    "workflow/src/LayoutSizing.fs": "d59fdab3273f222063b810f20e8ffe62632d9d5237b2ef8b83ce69e061a3fa09",
+    "workflow/src/LayoutText.fs": "e4566c5b1e41cae731734dcbcca8338f7536c60b32db7488f7443ea526859746",
+    "workflow/src/LayoutTypes.fs": "791c5deb2d5a5c801bcadc5cf92f9194c3340df42685045bca088d10e4688d7d",
+    "workflow/src/Markup.fs": "6b7d53907c3d00b4e0dbfaa71bf09c424e9176c5fbf99e058dc4276e5e17fe37",
+    "workflow/src/Model.fs": "72a1c200881fff122c6bd96017cdbcc4ecbc39b2f5c0a26ff563f11cf6aba8dd",
+    "workflow/src/Render.fs": "634d0c0cd013097efa4510c0416b272a87f9ef2e915e19ea9a00e63b2b986ab9",
+    "workflow/src/RenderOptions.fs": "1acf382b8ae27a3fd3ba4c278adb6503f0a6c1e0ae2904d8dc76d2e622dfc33e",
+    "workflow/src/RequirementIdentity.fs": "948d472e501140f85920e2ee7f8d91c908af360149bc2b231063fb74fd4533df",
+    "workflow/src/Validation.fs": "5484d26fed55e7d9b76381cb676a2aecbdf6023e41d35868343fc331994ea9ae",
+    "workflow/src/ValidationRules.fs": "9038887dc65a4d8ea61c1b6488d5999a68c4658aff75727502a679cc8e4a3ab7",
+    "workflow/src/ValidationTypes.fs": "5b7982dc034d25f7591c5035d778a084a2ed03ad47da3f9b2ae5c869c2904940",
+    "workflow/src/WorkflowDocument.fs": "040e628e89594216010e155909ca3fb182e6f10b0c67c2593783667aaf0fb976",
+    "workflow/workflow-capabilities.json": "67cab7ce44e99ac9a2cb09647aa76d7249afafece6ea66a846ac06e22ed0c12b"
+  },
+  "released": {
+    "brands/example-harbor.css": {
+      "package": "@echelon-foundry/design-system",
+      "path": "dist/brands/example-harbor.css"
+    },
+    "components.css": {
+      "package": "@echelon-foundry/design-system",
+      "path": "dist/components.css"
+    },
+    "foundations.css": {
+      "package": "@echelon-foundry/design-system",
+      "path": "dist/foundations.css"
+    },
+    "tokens.css": {
+      "package": "@echelon-foundry/design-system",
+      "path": "dist/tokens.css"
+    },
+    "workflow/browser/forma-workflow.css": {
+      "package": "@echelon-foundry/forma-workflow",
+      "path": "dist/forma-workflow.css"
+    },
+    "workflow/browser/forma-workflow.js": {
+      "package": "@echelon-foundry/forma-workflow",
+      "path": "dist/forma-workflow.js"
+    },
+    "workflow/diagram-presentation.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "contracts/diagram-presentation.json"
+    },
+    "workflow/fixtures/accessible.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/accessible.forma-workflow.json"
+    },
+    "workflow/fixtures/branching.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/branching.forma-workflow.json"
+    },
+    "workflow/fixtures/branded.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/branded.forma-workflow.json"
+    },
+    "workflow/fixtures/color-mapping.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/color-mapping.forma-workflow.json"
+    },
+    "workflow/fixtures/colored.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/colored.forma-workflow.json"
+    },
+    "workflow/fixtures/edge-metadata.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/edge-metadata.forma-workflow.json"
+    },
+    "workflow/fixtures/embedded-edit.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/embedded-edit.forma-workflow.json"
+    },
+    "workflow/fixtures/embedded-view.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/embedded-view.forma-workflow.json"
+    },
+    "workflow/fixtures/extensions.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/extensions.forma-workflow.json"
+    },
+    "workflow/fixtures/groups.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/groups.forma-workflow.json"
+    },
+    "workflow/fixtures/interactive-export.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/interactive-export.forma-workflow.json"
+    },
+    "workflow/fixtures/minimal.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/minimal.forma-workflow.json"
+    },
+    "workflow/fixtures/mobile.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/mobile.forma-workflow.json"
+    },
+    "workflow/fixtures/multi-step.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/multi-step.forma-workflow.json"
+    },
+    "workflow/fixtures/no-layout.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/no-layout.forma-workflow.json"
+    },
+    "workflow/fixtures/node-metadata.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/node-metadata.forma-workflow.json"
+    },
+    "workflow/fixtures/runtime-ports.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/runtime-ports.forma-workflow.json"
+    },
+    "workflow/fixtures/static-export.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/static-export.forma-workflow.json"
+    },
+    "workflow/fixtures/swimlanes.forma-workflow.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "examples/workflows/forma/workflows/swimlanes.forma-workflow.json"
+    },
+    "workflow/forma-workflow.schema.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "schemas/workflow/1.0/forma-workflow.schema.json"
+    },
+    "workflow/workflow-capabilities.json": {
+      "package": "@echelon-foundry/design-system",
+      "path": "contracts/workflow-capabilities.json"
+    }
+  }
+}

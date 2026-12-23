@@ -1,0 +1,1314 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "repository": "forma-studio",
+  "actor": "anthropic/claude-code",
+  "startedAt": "2026-09-23T06:09:10.445Z",
+  "updatedAt": "2026-12-23T13:32:56.000Z",
+  "baselineDirtyPaths": [],
+  "workItems": [
+    {
+      "id": "ROS-INSTALL-3-1-4",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "installation",
+          "path": ".ros/installation.json"
+        }
+      ],
+      "updatedAt": "2026-09-23T06:09:10.445Z",
+      "completedAt": "2026-09-23T06:09:10.445Z"
+    },
+    {
+      "id": "STUDIO-GH-4",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "scripts/validate-requirements.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "requirements/AUDIT-COVERAGE-2026-09-30.md"
+        }
+      ],
+      "updatedAt": "2026-09-30T17:07:19.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20260930T170706174Z-5f3ba38c"
+      ],
+      "completedAt": "2026-09-30T17:07:19.000Z"
+    },
+    {
+      "id": "STUDIO-GH-9",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/Commands.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/Codec.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/ModelTests.fs"
+        },
+        {
+          "type": "decision",
+          "path": "research/decisions/DF-STUDIO-2026-B7E1--canonical-engine-model-and-shared-command-core.md"
+        }
+      ],
+      "updatedAt": "2026-09-30T18:33:37.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20260930T174536119Z-d004ff75"
+      ],
+      "completedAt": "2026-09-30T18:33:37.000Z"
+    },
+    {
+      "id": "STUDIO-GH-10",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/Projection.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/Export.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/ExportTests.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "examples/purchase-request/README.md"
+        }
+      ],
+      "updatedAt": "2026-09-30T18:33:37.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20260930T180427559Z-5501c467"
+      ],
+      "completedAt": "2026-09-30T18:33:37.000Z"
+    },
+    {
+      "id": "STUDIO-GH-11",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/EditorApp.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/kernel/index.html"
+        },
+        {
+          "type": "implementation",
+          "path": "src/kernel/gestures.js"
+        },
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/Diff.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/Fragment.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/Templates.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/editor.spec.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/CollaborationTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/EditorAppTests.fs"
+        }
+      ],
+      "updatedAt": "2026-09-30T19:20:23.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20260930T183258137Z-973f3254"
+      ],
+      "completedAt": "2026-09-30T19:20:23.000Z"
+    },
+    {
+      "id": "STUDIO-GH-13",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/EditorApp.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/kernel/index.html"
+        },
+        {
+          "type": "implementation",
+          "path": "src/kernel/gestures.js"
+        },
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/Diff.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/Fragment.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/Templates.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/editor.spec.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/CollaborationTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/EditorAppTests.fs"
+        }
+      ],
+      "updatedAt": "2026-09-30T19:20:23.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20260930T183937724Z-709aac95"
+      ],
+      "completedAt": "2026-09-30T19:20:23.000Z"
+    },
+    {
+      "id": "STUDIO-GH-12",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-09-30T19:20:35.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20260930T192035692Z-c8e807d5"
+      ],
+      "completedAt": "2026-09-30T19:20:35.000Z"
+    },
+    {
+      "id": "WI-0001",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-09-30T19:57:16.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20260930T195716000Z-0a309521"
+      ],
+      "completedAt": "2026-09-30T19:57:16.000Z"
+    },
+    {
+      "id": "STUDIO-GH-2",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-09-30T20:46:05.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20260930T204605102Z-f5f49a64"
+      ],
+      "completedAt": "2026-09-30T20:46:05.000Z"
+    },
+    {
+      "id": "STUDIO-GH-14",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/WorkflowLibrary.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/kernel/workflows.js"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/WorkflowStudioTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/workflow.spec.mjs"
+        },
+        {
+          "type": "evidence",
+          "path": "docs/evidence/external-workflow-roundtrip.md"
+        },
+        {
+          "type": "decision",
+          "path": "research/decisions/DF-STUDIO-2026-C4A2--portable-workflows-and-html-export.md"
+        }
+      ],
+      "updatedAt": "2026-10-01T12:44:15.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261001T110826641Z-94493f73"
+      ],
+      "completedAt": "2026-10-01T12:44:15.000Z"
+    },
+    {
+      "id": "STUDIO-GH-15",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/HtmlExport.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/Designs.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/html-consumer.spec.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/WorkflowStudioTests.fs"
+        },
+        {
+          "type": "evidence",
+          "path": "docs/evidence/html-consumer.md"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/HTML-EXPORT.md"
+        }
+      ],
+      "updatedAt": "2026-10-01T12:44:16.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261001T110826713Z-f75f1928"
+      ],
+      "completedAt": "2026-10-01T12:44:16.000Z"
+    },
+    {
+      "id": "WI-0002",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "vendor/forma/MANIFEST.json"
+        },
+        {
+          "type": "tests",
+          "path": "docs/evidence/external-workflow-roundtrip.md"
+        }
+      ],
+      "updatedAt": "2026-10-01T13:39:56.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261001T133952475Z-18567197"
+      ],
+      "completedAt": "2026-10-01T13:39:56.000Z"
+    },
+    {
+      "id": "WI-0003",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "vendor/forma/MANIFEST.json"
+        },
+        {
+          "type": "tests",
+          "path": "scripts/sync-forma.mjs"
+        }
+      ],
+      "updatedAt": "2026-10-01T16:47:55.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261001T144941628Z-8584f2e8"
+      ],
+      "completedAt": "2026-10-01T16:47:55.000Z"
+    },
+    {
+      "id": "STUDIO-GH-18",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/EditorEvent.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/EditorApp.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/EditorCharacterizationTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/EditorEventContractTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/EditorConformanceTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-05T09:31:28.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261005T093122932Z-486d24d7"
+      ],
+      "completedAt": "2026-10-05T09:31:28.000Z"
+    },
+    {
+      "id": "WI-0004",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/limen.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".github/workflows/limen-verify.yml"
+        },
+        {
+          "type": "implementation",
+          "path": "package.json"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/engineering-validation.yml"
+        }
+      ],
+      "updatedAt": "2026-10-05T17:18:14Z",
+      "telemetryExecutionIds": [
+        "EXE-20261005T171600111Z-2b85fdbc"
+      ],
+      "completedAt": "2026-10-05T17:18:14Z"
+    },
+    {
+      "id": "WI-0005",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/kernel/studio-projection.css"
+        },
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/EditorView.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/kernel/index.html"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/editor.spec.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/EditorConformanceTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-05T18:17:25.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261005T180641965Z-08cc5f65"
+      ],
+      "completedAt": "2026-10-05T18:17:25.000Z"
+    },
+    {
+      "id": "WI-0006",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/kernel/studio.css"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/editor.spec.mjs"
+        }
+      ],
+      "updatedAt": "2026-10-05T18:49:54.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261005T184533852Z-b59fd7e6"
+      ],
+      "completedAt": "2026-10-05T18:49:54.000Z"
+    },
+    {
+      "id": "WI-0007",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "vendor/forma/MANIFEST.json"
+        },
+        {
+          "type": "implementation",
+          "path": "package.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".echelon/limen.json"
+        },
+        {
+          "type": "implementation",
+          "path": "capabilities.lock.json"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/editor.spec.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/workflow.spec.mjs"
+        }
+      ],
+      "updatedAt": "2026-10-06T10:04:58.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T095032039Z-9c5c9b29"
+      ],
+      "completedAt": "2026-10-06T10:04:58.000Z"
+    },
+    {
+      "id": "WI-0008",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/kernel/studio-projection.css"
+        },
+        {
+          "type": "implementation",
+          "path": "site/styles.css"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/accessibility.spec.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/editor.spec.mjs"
+        }
+      ],
+      "updatedAt": "2026-10-06T10:40:58Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T102716663Z-4725ece5"
+      ],
+      "completedAt": "2026-10-06T10:40:58Z"
+    },
+    {
+      "id": "WI-0009",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/ros.json"
+        },
+        {
+          "type": "documentation",
+          "path": "AGENTS.md"
+        },
+        {
+          "type": "implementation",
+          "path": ".echelon/sde.json"
+        }
+      ],
+      "updatedAt": "2026-10-06T12:22:09.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T122136087Z-81a5b5bb"
+      ],
+      "latestCheckpoint": {
+        "id": "5d9614239db1bc52b07f926d",
+        "recordedAt": "2026-10-06T12:22:08.000Z",
+        "executionId": "EXE-20261006T122136087Z-81a5b5bb",
+        "repository": "forma-studio",
+        "branch": "chore/praxis-3.7.1",
+        "commit": "cf6c01d95cc159ab22782d44381ee6f2882a2529",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio"
+        },
+        "remoteBranch": "chore/praxis-3.7.1",
+        "remoteCommit": "cf6c01d95cc159ab22782d44381ee6f2882a2529",
+        "summary": "upgrade applied, verified, pushed",
+        "nextAction": "complete, PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T12:22:09.000Z"
+    },
+    {
+      "id": "WI-0010",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/toolchain.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".echelon/sde.json"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/praxis-validation.yml"
+        }
+      ],
+      "updatedAt": "2026-10-06T13:05:35.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T130359418Z-39620049"
+      ],
+      "latestCheckpoint": {
+        "id": "bedbbba7c26275c819c4c295",
+        "recordedAt": "2026-10-06T13:05:34.000Z",
+        "executionId": "EXE-20261006T130359418Z-39620049",
+        "repository": "forma-studio",
+        "branch": "chore/ordo-1.4.1",
+        "commit": "0c559d08a8d1b5921d630aa064c0f899a91a82d5",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio"
+        },
+        "remoteBranch": "chore/ordo-1.4.1",
+        "remoteCommit": "0c559d08a8d1b5921d630aa064c0f899a91a82d5",
+        "summary": "Ordo 1.4.1 applied, verified, pushed",
+        "nextAction": "complete, PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T13:05:35.000Z"
+    },
+    {
+      "id": "WI-0011",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/toolchain.json"
+        },
+        {
+          "type": "implementation",
+          "path": "conditor.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".conditor/lock.json"
+        }
+      ],
+      "updatedAt": "2026-10-06T16:29:09.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T162625428Z-bdb7d54c"
+      ],
+      "latestCheckpoint": {
+        "id": "e6d6a4b0160b7423da0bc3a6",
+        "recordedAt": "2026-10-06T16:29:07.000Z",
+        "executionId": "EXE-20261006T162625428Z-bdb7d54c",
+        "repository": "forma-studio",
+        "branch": "final-sweep-372",
+        "commit": "f1c20146bc2977b249e16994e6a137a580f7f0d4",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio"
+        },
+        "remoteBranch": "final-sweep-372",
+        "remoteCommit": "f1c20146bc2977b249e16994e6a137a580f7f0d4",
+        "summary": "upgrades applied, Conditor adopted, verified, pushed",
+        "nextAction": "complete, PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T16:29:09.000Z"
+    },
+    {
+      "id": "WI-0012",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "conditor.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".conditor/lock.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".conditor/authority/resolved-release-set.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".echelon/toolchain.json"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/praxis-validation.yml"
+        }
+      ],
+      "updatedAt": "2026-10-08T07:28:38.378Z",
+      "telemetryExecutionIds": [
+        "EXE-20261008T071746551Z-002ce96d"
+      ],
+      "latestCheckpoint": {
+        "id": "5a3385f8d802cb5c95411ce3",
+        "recordedAt": "2026-10-08T07:28:37.462Z",
+        "executionId": "EXE-20261008T071746551Z-002ce96d",
+        "repository": "forma-studio",
+        "branch": "chore/ordo-1.5.0",
+        "commit": "d15f9114753417577217b87b39d6c3b017b4620b",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio"
+        },
+        "remoteBranch": "chore/ordo-1.5.0",
+        "remoteCommit": "d15f9114753417577217b87b39d6c3b017b4620b",
+        "summary": "conditor upgrade --current to echelon-current 1.2.0 (Ordo 1.4.2 -> 1.5.0) committed and pushed; local checks passed",
+        "nextAction": "Open the PR, get CI green and merge",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-08T07:28:38.378Z",
+      "conclusion": "Ordo 1.5.0 through echelon-current 1.2.0; local checks passed (log: /tmp/claude-0/-home-user-praxis/7bcb3038-90cc-534e-8e5b-9be62aa1de8c/scratchpad/sweep/logs/forma-studio.log)"
+    },
+    {
+      "id": "WI-0013",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/limen.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".github/workflows/bootstrap-echelons.yml"
+        },
+        {
+          "type": "implementation",
+          "path": ".github/workflows/engineering-validation.yml"
+        },
+        {
+          "type": "implementation",
+          "path": "README.md"
+        },
+        {
+          "type": "implementation",
+          "path": "package.json"
+        },
+        {
+          "type": "implementation",
+          "path": "scripts/bootstrap-capabilities.sh"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/limen-verify.yml"
+        }
+      ],
+      "updatedAt": "2026-10-09T00:27:29.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261009T002017719Z-ece4c124"
+      ],
+      "latestCheckpoint": {
+        "id": "ad691441ca4db348372b8e03",
+        "recordedAt": "2026-10-09T00:27:28.000Z",
+        "executionId": "EXE-20261009T002017719Z-ece4c124",
+        "repository": "forma-studio",
+        "branch": "chore/limen-0.9.0",
+        "commit": "fad11bdc6e246bd609e149a23b14e32be633e800",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio"
+        },
+        "remoteBranch": "chore/limen-0.9.0",
+        "remoteCommit": "fad11bdc6e246bd609e149a23b14e32be633e800",
+        "summary": "Limen upgraded 0.7.1 -> 0.9.0; limen verify --strict and the repository checks pass locally",
+        "nextAction": "Merge the PR once every check on the head SHA passes",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-09T00:27:29.000Z",
+      "conclusion": "Limen upgraded 0.7.1 -> 0.9.0; limen verify --strict and the repository checks pass locally"
+    },
+    {
+      "id": "GH-27",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/IconCatalog.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/Interaction.Icons.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/IconTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/icons.spec.mjs"
+        }
+      ],
+      "updatedAt": "2026-10-08T12:12:48.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261008T113946522Z-c39ea305"
+      ],
+      "latestCheckpoint": {
+        "id": "4ecefb6fc01cc6dfcbf2afe9",
+        "recordedAt": "2026-10-08T12:11:58.000Z",
+        "executionId": "EXE-20261008T113946522Z-c39ea305",
+        "repository": "forma-studio",
+        "branch": "claude/forma-icon-system-handoff-6xlsyn",
+        "commit": "d59b85503c02fa2fe75f5f513d9978fcb16245dc",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio"
+        },
+        "remoteBranch": "claude/forma-icon-system-handoff-6xlsyn",
+        "remoteCommit": "d59b85503c02fa2fe75f5f513d9978fcb16245dc",
+        "summary": "Icon names in the F# model, codec (schema 3), SetIcon command, verified pinned catalog, Limen picker, portable HTML export, tests and docs pushed",
+        "nextAction": "Open the draft PR, check CI, complete GH-27",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-08T12:12:48.000Z",
+      "conclusion": "Typed icon names, verified pinned catalog, Limen picker and portable HTML export delivered in draft PR #31; Forma 0.5.0 publication and pin swap remain"
+    },
+    {
+      "id": "GH-27-FORMA-050",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "package.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".conditor/lock.json"
+        },
+        {
+          "type": "implementation",
+          "path": "vendor/forma/MANIFEST.json"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/icons.spec.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/IconTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-09T00:45:09.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261009T002538688Z-5dd59348"
+      ],
+      "latestCheckpoint": {
+        "id": "89bd9237f32a3ce2f334a57b",
+        "recordedAt": "2026-10-09T00:45:08.000Z",
+        "executionId": "EXE-20261009T002538688Z-5dd59348",
+        "repository": "forma-studio",
+        "branch": "claude/forma-icon-system-handoff-6xlsyn",
+        "commit": "9ba6e5ea0d52a9c3f37155041616b6de85c76608",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio"
+        },
+        "remoteBranch": "claude/forma-icon-system-handoff-6xlsyn",
+        "remoteCommit": "9ba6e5ea0d52a9c3f37155041616b6de85c76608",
+        "summary": "Forma 0.5.0 pinned (package, lock, vendor, Conditor echelon-current 1.13.0), Layout icons unified on #33 icon property, main (Limen 0.9.0) merged, 101 engine and 59 browser tests pass",
+        "nextAction": "Complete GH-27-FORMA-050, push Praxis state, confirm CI",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-09T00:45:09.000Z",
+      "conclusion": "Studio pins Forma 0.5.0 and ships its 40 verified icons; Conditor authority echelon-current 1.13.0"
+    },
+    {
+      "id": "GH-35-UI-CONFORMANCE",
+      "type": "feature",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/LayoutChecks.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/HtmlExport.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/EditorView.Layout.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/UiConformanceTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/ui-conformance.spec.mjs"
+        }
+      ],
+      "updatedAt": "2026-10-13T18:47:54.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T171944593Z-8086144a"
+      ],
+      "latestCheckpoint": {
+        "id": "34c563fd2c96ba5e98c3fe6b",
+        "recordedAt": "2026-10-13T18:36:30.000Z",
+        "executionId": "EXE-20261013T171944593Z-8086144a",
+        "repository": "forma-studio",
+        "branch": "feat/ui-conformance-2026-10",
+        "commit": "aa1b5b95dd5e44604ccb2e8363726058a0032db0",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio"
+        },
+        "remoteBranch": "feat/ui-conformance-2026-10",
+        "remoteCommit": "aa1b5b95dd5e44604ccb2e8363726058a0032db0",
+        "summary": "Alignment groups in the Layout model and export, ULI pre-export checks, full Layout component editing, inert actions repaired, @uli Playwright suite and npm run ui:conformance in CI",
+        "nextAction": "Run final validation, complete the work item, build the registry, open the draft PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T18:47:54.000Z"
+    },
+    {
+      "id": "GH-35-UI-CONFORMANCE-CI",
+      "type": "feature",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "requirements/06-validation-accessibility.md"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/ui-conformance-helpers.mjs"
+        }
+      ],
+      "updatedAt": "2026-10-13T18:59:20.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T185148805Z-7ba26152"
+      ],
+      "latestCheckpoint": {
+        "id": "66827a9ddc97bed3a13eb533",
+        "recordedAt": "2026-10-13T18:59:18.000Z",
+        "executionId": "EXE-20261013T185148805Z-7ba26152",
+        "repository": "forma-studio",
+        "branch": "feat/ui-conformance-2026-10",
+        "commit": "367db197afd35bdfa0c8d8e80b80665b3a378a35",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio"
+        },
+        "remoteBranch": "feat/ui-conformance-2026-10",
+        "remoteCommit": "367db197afd35bdfa0c8d8e80b80665b3a378a35",
+        "summary": "CI on PR 36 green; contract citation pinned to visual-engineering 8da8fbc",
+        "nextAction": "Complete, validate, push, and confirm CI on the new head",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T18:59:20.000Z"
+    },
+    {
+      "id": "INGEST-REQS-20261018",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "requirements/17-design-by-construction.md"
+        },
+        {
+          "type": "tests",
+          "path": "docs/verification/requirements-ingestion-2026-10-18.md"
+        }
+      ],
+      "updatedAt": "2026-10-18T12:59:02.093Z",
+      "telemetryExecutionIds": [
+        "EXE-20261018T124842408Z-153b4e6e"
+      ],
+      "latestCheckpoint": {
+        "id": "08555f634552d60295462269",
+        "recordedAt": "2026-10-18T12:58:40.554Z",
+        "executionId": "EXE-20261018T124842408Z-153b4e6e",
+        "stepId": "STEP-20261018T124851161Z-8486aa33",
+        "repository": "forma-studio",
+        "branch": "codex/ingest-outstanding-requirements-20261018",
+        "commit": "ba6981bf9655a717265774f67c89f931b6d4437e",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio.git"
+        },
+        "remoteBranch": "codex/ingest-outstanding-requirements-20261018",
+        "remoteCommit": "ba6981bf9655a717265774f67c89f931b6d4437e",
+        "summary": "Forma Studio Design by Construction source ingested with canonical requirement and follow-up work",
+        "nextAction": "Complete the ingestion work item and open the review PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-18T12:59:02.093Z",
+      "conclusion": "All authorized source documents for this repository were canonically ingested; implementation requirements remain open."
+    },
+    {
+      "id": "PRAXIS-EXECUTIONS-COMPAT-20261018",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-18T13:03:46.706Z",
+      "telemetryExecutionIds": [
+        "EXE-20261018T130141704Z-25fc7427"
+      ],
+      "latestCheckpoint": {
+        "id": "a369a9faa17e442d3401f1b2",
+        "recordedAt": "2026-10-18T13:03:27.681Z",
+        "executionId": "EXE-20261018T130141704Z-25fc7427",
+        "repository": "forma-studio",
+        "branch": "codex/ingest-outstanding-requirements-20261018",
+        "commit": "68488596fc519a3528b5c1180f7a7b5b3981d845",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio.git"
+        },
+        "remoteBranch": "codex/ingest-outstanding-requirements-20261018",
+        "remoteCommit": "68488596fc519a3528b5c1180f7a7b5b3981d845",
+        "summary": "Aligned attribution policy with Praxis-managed execution state and verified pinned/current validators",
+        "nextAction": "Complete compatibility work and verify PR checks",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-18T13:03:46.706Z",
+      "conclusion": "Praxis-managed .ros/executions state is excluded from product attribution; pinned and current validator behavior was checked."
+    },
+    {
+      "id": "WI-0014",
+      "type": "task",
+      "state": "active",
+      "semanticState": "active",
+      "evidence": [],
+      "updatedAt": "2026-10-27T20:13:17Z",
+      "telemetryExecutionIds": [
+        "EXE-20261027T201319001Z-3ea651c6"
+      ],
+      "latestCheckpoint": {
+        "id": "efaee91c150d348acaccf0b8",
+        "recordedAt": "2026-10-27T20:13:40Z",
+        "executionId": "EXE-20261027T201319001Z-3ea651c6",
+        "repository": "forma-studio",
+        "branch": "claude/adopt-forma-0.10.0",
+        "commit": "6684420ad1e01019268575f1d10743ac2861b883",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio.git"
+        },
+        "remoteBranch": "claude/adopt-forma-0.10.0",
+        "remoteCommit": "6684420ad1e01019268575f1d10743ac2861b883",
+        "summary": "Forma 0.10.0 / forma-workflow 1.1.0 vendored; LayoutCheck surfaced on workflow export; all local checks pass.",
+        "nextAction": "Review and merge the draft PR; move .conditor with conditor upgrade --current once echelon-current 1.30.0 is approved.",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
+    },
+    {
+      "id": "WI-0015",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/FormaStudio.Engine.fsproj"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/FormaStudio.Engine.Tests.fsproj"
+        }
+      ],
+      "updatedAt": "2026-11-25T13:10:49.930Z",
+      "telemetryExecutionIds": [
+        "EXE-20261125T121730653Z-f0071c74"
+      ],
+      "latestCheckpoint": {
+        "id": "cea22eadbbbbe42497259ef9",
+        "recordedAt": "2026-11-25T13:10:35.842Z",
+        "executionId": "EXE-20261125T121730653Z-f0071c74",
+        "repository": "forma-studio",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "7c81975748bb7cf56738c7a8b34a44cacdbfd1cb",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "7c81975748bb7cf56738c7a8b34a44cacdbfd1cb",
+        "summary": "Aegis pins retargeted 2.0.0 -> 2.0.1; restore, build and tests green on the global.json SDK",
+        "nextAction": "Complete WI-0015; update PR to 2.0.1 and confirm CI",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "blockReason": "Blocked on Aegis 2.0.1: Aegis 2.0.0 nuspec requires FSharp.Core >= 11.0.101, so restore fails with NU1605 against the repository FSharp.Core pin; pins will be retargeted to 2.0.1",
+      "completedAt": "2026-11-25T13:10:49.930Z"
+    },
+    {
+      "id": "WI-0016",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/FormaStudio.Engine.fsproj"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/FormaStudio.Engine.Tests.fsproj"
+        }
+      ],
+      "updatedAt": "2026-11-25T15:49:17Z",
+      "telemetryExecutionIds": [
+        "EXE-20261125T154737202Z-de39798e"
+      ],
+      "latestCheckpoint": {
+        "id": "e080066b7b1cf72ef991191d",
+        "recordedAt": "2026-11-25T15:49:16Z",
+        "executionId": "EXE-20261125T154737202Z-de39798e",
+        "repository": "forma-studio",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "da0e86b9efeb30ea8305edd6508638c5896de337",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "da0e86b9efeb30ea8305edd6508638c5896de337",
+        "summary": "Aegis retargeted 2.0.1 -> 2.0.2 (pin, comment, README, CURRENT-STATE); build green on SDK 10.0.404; 113 engine tests pass",
+        "nextAction": "Complete WI-0016; update PR to 2.0.2 and confirm CI",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-25T15:49:17Z"
+    },
+    {
+      "id": "WI-0017",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "package.json"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/editor.spec.mjs"
+        }
+      ],
+      "updatedAt": "2026-11-25T19:02:23.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261125T183640165Z-31f37696"
+      ],
+      "latestCheckpoint": {
+        "id": "0ea8676a5de709b19667737f",
+        "recordedAt": "2026-11-25T19:02:22.000Z",
+        "executionId": "EXE-20261125T183640165Z-31f37696",
+        "repository": "forma-studio",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "72e9030625731c982806f6333d959d4271d2e583",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "72e9030625731c982806f6333d959d4271d2e583",
+        "summary": "Conditor upgraded Praxis 3.25.0 and Ordo 1.20.0 (echelon-current 1.42.0). Forma 1.0.1/forma-workflow 2.0.0 re-vendored, Limen 0.9.1 and echelon-theme 1.1.0 pinned by hand (no committed lockfile); namespace migration across engine, kernel, examples, site, tests; Echelon export brand removed (Forma 1.x ships none); theme on editor and site; CI moved off npx sde@1.3.0. Engine 113/113; Playwright 75 passed (incl. new theme test); ui:conformance 15; html:check, check, vendor:release, ros verify --strict, ordo verify, limen verify --strict passed.",
+        "nextAction": "Open a draft PR and watch CI",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-25T19:02:23.000Z"
+    },
+    {
+      "id": "WI-0018",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/engine/FormaStudio.Engine/HtmlExport.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/FormaStudio.Engine.Tests/WorkflowStudioTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/browser/workflow.spec.mjs"
+        }
+      ],
+      "updatedAt": "2026-11-25T20:50:05Z",
+      "telemetryExecutionIds": [
+        "EXE-20261125T203736174Z-8a04622d"
+      ],
+      "completedAt": "2026-11-25T20:50:05Z",
+      "conclusion": "The HTML export offers Echelon again, backed by the released echelon-theme 1.1.0 with recorded provenance and digests."
+    },
+    {
+      "id": "WI-0019",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "conditor.json"
+        },
+        {
+          "type": "tests",
+          "path": ".conditor/lock.json"
+        }
+      ],
+      "updatedAt": "2026-11-26T00:38:12Z",
+      "telemetryExecutionIds": [
+        "EXE-20261126T002730078Z-c4a6b708"
+      ],
+      "latestCheckpoint": {
+        "id": "df800eebcae40e66ee0447b0",
+        "recordedAt": "2026-11-26T00:38:11Z",
+        "executionId": "EXE-20261126T002730078Z-c4a6b708",
+        "repository": "forma-studio",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "5adff369183d23c9c5c35500c1936af19156c232",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "5adff369183d23c9c5c35500c1936af19156c232",
+        "summary": "Conditor upgrade to echelon-current 1.43.0 applied (Praxis 3.26.0); F# 120/120, browser 80/80, validate passed",
+        "nextAction": "Complete WI-0019 and open draft PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-26T00:38:12Z"
+    },
+    {
+      "id": "WI-0020",
+      "type": "implementation",
+      "state": "active",
+      "semanticState": "active",
+      "evidence": [],
+      "updatedAt": "2026-12-23T13:32:56.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261223T133256807Z-2be033f8"
+      ],
+      "latestCheckpoint": {
+        "id": "7c6cf23800e8d5d8847107a9",
+        "recordedAt": "2026-12-23T13:33:14.000Z",
+        "executionId": "EXE-20261223T133256807Z-2be033f8",
+        "repository": "forma-studio",
+        "branch": "claude/relaxed-johnson-wkgogn",
+        "commit": "4fd7579611f4b5732f2f99c3b1ae92b526c6c5fa",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/forma-studio"
+        },
+        "remoteBranch": "claude/relaxed-johnson-wkgogn",
+        "remoteCommit": "4fd7579611f4b5732f2f99c3b1ae92b526c6c5fa",
+        "summary": "Pages build publishes the Studio editor under app/ and the site links to it. Verified locally: the assembled site serves the editor at /app/ with no failed requests or page errors. Not yet deployed: Pages deploys only from main.",
+        "nextAction": "Owner merges the pull request; then confirm the live address loads.",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
+    }
+  ]
+}
