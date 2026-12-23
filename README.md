@@ -112,6 +112,8 @@ npm run site:build
 
 The Pages workflow publishes site-dist and preserves site/CNAME for forma-studio.echelonfoundry.com.
 
+The Studio editor is published with the site, under `app/` (forma-studio.echelonfoundry.com/app/). `npm run pages:build` builds the site and the editor and places the editor in `site-dist/app`; it needs the .NET SDK that `global.json` names. The editor is static files and needs no server.
+
 ## Architecture
 
 Start with:
