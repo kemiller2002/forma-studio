@@ -1,0 +1,79 @@
+<page lang="en" theme="dark" brand="echelon" title="Forma Studio | Echelon Foundry" description="Forma Studio is a visual application specification environment built on real Forma components.">
+<skip-link href="#main">Skip to content</skip-link>
+<site-header mark="EF" name="Echelon / Foundry" tagline="Forma Studio" href="#top" label="Forma Studio home">
+  <nav-link href="#why">Why</nav-link>
+  <nav-link href="#workflow">Workflow</nav-link>
+  <nav-link href="#architecture">Architecture</nav-link>
+  <nav-link href="#status">Status</nav-link>
+  <nav-link href="./app/">Open Studio</nav-link>
+  <nav-link href="https://forma.echelonfoundry.com/" variant="action">Forma ↗</nav-link>
+</site-header>
+<site-main id="main">
+  <hero id="top" title-id="top-title" eyebrow="Visual application specification" lead="Forma Studio lets people compose real Forma components into pages, connect those pages into flows, preview the actual responsive browser result, and save the design as a machine-readable specification.">
+    <fragment slot="title">Design the application.<br><em>Specify the implementation.</em></fragment>
+    <actions><link-button href="./app/" variant="primary">Open Studio</link-button><link-button href="#workflow">See how it works</link-button><link-button href="https://github.com/kemiller2002/forma-studio">View source ↗</link-button></actions>
+    <facts>
+      <fact term="Artifact">Typed project specification</fact>
+      <fact term="Canvas">Real Forma HTML + CSS</fact>
+      <fact term="Application authority">F# + Ordo</fact>
+      <fact term="Browser boundary">Limen</fact>
+    </facts>
+  </hero>
+  <band id="why" title-id="why-title" tone="inverse" bleed="full" eyebrow="Why this exists" title="Stop handing implementation teams a picture of an application." aside="A visual mockup is useful to humans, but it leaves component identity, responsive behavior, tokens, navigation, accessibility intent, and implementation boundaries open to interpretation. Forma Studio makes those things explicit.">
+    <card-grid columns="3" label="What Forma Studio makes explicit">
+      <card eyebrow="01" title="Real components"><p>The preview uses the same Forma patterns and CSS the implementation consumes. Studio does not maintain a second visual copy.</p></card>
+      <card eyebrow="02" title="Linked pages"><p>Pages have stable identities and routes. Links form an explicit navigation graph that can be previewed and validated before application code exists.</p></card>
+      <card eyebrow="03" title="Machine-readable handoff"><p>The saved artifact describes pages, components, properties, tokens, links, scenarios, obligations, and validation findings without requiring screenshot interpretation.</p></card>
+    </card-grid>
+  </band>
+  <band id="workflow" title-id="workflow-title" eyebrow="Workflow" title="From composition to specification">
+    <index-list label="Workflow steps">
+      <index-item marker="01" title="Create pages">Give each page a stable ID and, when appropriate, an application route.</index-item>
+      <index-item marker="02" title="Compose with Forma">Add canonical components, configure legal properties, bind tokens, and use named slots instead of arbitrary canvas pixels.</index-item>
+      <index-item marker="03" title="Connect the flow">Link component actions to target pages or external destinations. Studio validates broken and unreachable paths.</index-item>
+      <index-item marker="04" title="Stress the design">Preview at 320px through desktop widths, switch themes, and apply loading, empty, error, and long-content scenarios.</index-item>
+      <index-item marker="05" title="Hand off structure, not pixels">Export the typed project for developers, agents, CI, and future tooling.</index-item>
+    </index-list>
+  </band>
+  <band id="canvas" title-id="canvas-title" tone="inverse" bleed="full" title="A different canvas">
+    <card-grid columns="2" label="A general design canvas compared with Forma Studio">
+      <code-card id="canvas-general" caption="General design canvas">Rectangle
+  + text
+  + color
+  + click prototype
+  ↓
+developer interprets intent</code-card>
+      <code-card id="canvas-studio" caption="Forma Studio">Page: Detail
+  Forma / Record Header
+  Forma / Data Grid
+  navigation → /edit
+  ↓
+typed implementation contract</code-card>
+    </card-grid>
+  </band>
+  <band id="architecture" title-id="architecture-title" eyebrow="Architecture" title="Each layer owns one kind of truth." aside="The browser renders and performs browser capabilities. It does not own the document. Presentation comes from Forma. Studio state and legal editing transitions live in F#. Limen is the threshold between them.">
+    <index-list label="Layers, from presentation down to the project specification">
+      <index-item marker="Layer 1" title="Forma">HTML · CSS · tokens · accessibility presentation</index-item>
+      <index-item marker="Layer 2" title="Limen">DOM · storage · clipboard · navigation · HTTP</index-item>
+      <index-item marker="Layer 3" title="F# Studio Engine">state · legal transitions · undo · validation · projections</index-item>
+      <index-item marker="Layer 4" title="Project Specification">pages · components · links · scenarios · obligations</index-item>
+    </index-list>
+  </band>
+  <band id="not" title-id="not-title" tone="inverse" bleed="full" title="What it is not">
+    <card-grid columns="4" label="What Forma Studio is not">
+      <card title="Not Illustrator"><p>No goal of becoming a freehand vector or photo editor.</p></card>
+      <card title="Not a second Forma"><p>Canonical component internals stay in Forma rather than being forked inside Studio.</p></card>
+      <card title="Not hidden business logic"><p>A convincing prototype never licenses Studio to invent application rules.</p></card>
+      <card title="Not screenshot handoff"><p>Images may communicate a design, but the typed specification remains authoritative.</p></card>
+    </card-grid>
+  </band>
+  <cta id="status" title-id="status-title" tone="surface" eyebrow="Current status" title="The contract is being built first.">
+    <p>Forma Studio is in greenfield development. The repository begins with explicit requirements, a versioned project schema, a linked-page fixture, and the Echelon engineering capability stack before editor implementation starts.</p>
+    <link-button slot="actions" href="https://github.com/kemiller2002/forma-studio" variant="primary">Follow development ↗</link-button>
+  </cta>
+</site-main>
+<site-footer name="Echelon / Foundry" statement="Systems architecture &amp; applied research" nav-label="Footer">
+  <footer-link href="https://echelonfoundry.com/">echelonfoundry.com ↗</footer-link>
+  <footer-link href="https://forma.echelonfoundry.com/">Forma ↗</footer-link>
+</site-footer>
+</page>

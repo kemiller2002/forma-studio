@@ -101,9 +101,9 @@ npm run vendor:release   # ... and the published Forma 1.0.1 / forma-workflow 2.
 
 ## Marketing site
 
-site/ contains the static public marketing source.
+`site/index.forma` is the marketing page's source. It is not HTML: Forma's presentation tool compiles it from the marketing composition library of the pinned Forma release (2.1.0, installed as `@echelon-foundry/design-system-next`; the editor still uses 1.0.1), then checks the result against that release's registry. `site/forma.policy.json` pins the registry and every stylesheet the page may load by SHA-256. The site has no stylesheet of its own.
 
-It consumes the pinned Forma CSS during build and uses a small local shell stylesheet for page composition.
+The build needs the .NET SDK that `global.json` names: the tool is F# and builds the first time it runs.
 
 ~~~bash
 npm install --ignore-scripts

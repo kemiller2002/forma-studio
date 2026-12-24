@@ -43,18 +43,21 @@ const pinProblems = (m) => {
 /**
  * Copies the verified theme into `target` (dist files at its root, as the theme's own
  * relative font URLs expect). Throws, copying nothing, if the installed package drifts.
+ * `wanted` chooses which recorded files to copy (by their path under dist/); every recorded
+ * file is verified either way. A build copies only what its pages load.
  */
-export const copyVerifiedTheme = (target) => {
+export const copyVerifiedTheme = (target, wanted = () => true) => {
   const m = manifest();
   if (!existsSync(join(installed, "package.json"))) throw new Error(`${m.package} is not installed; run npm install first.`);
   const problems = [...pinProblems(m), ...drift(installed, m.files).map((f) => `${f} differs from ${m.package}@${m.version}`)];
   if (problems.length) throw new Error(problems.join("\n"));
-  for (const file of Object.keys(m.files)) {
-    const to = join(target, file.replace(/^dist\//, ""));
+  const copied = Object.keys(m.files).map((file) => [file, file.replace(/^dist\//, "")]).filter(([, name]) => wanted(name));
+  copied.forEach(([file, name]) => {
+    const to = join(target, name);
     mkdirSync(dirname(to), { recursive: true });
     cpSync(join(installed, file), to);
-  }
-  return Object.keys(m.files).length;
+  });
+  return copied.length;
 };
 
 const run = () => {
