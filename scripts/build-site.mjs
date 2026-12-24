@@ -1,32 +1,42 @@
+// Builds the marketing site (site-dist) from site/index.forma.
+// The page is not written as HTML: Forma's presentation tool compiles it from the marketing
+// composition library of the pinned Forma release, then checks the result against that release's
+// registry and site/forma.policy.json, which pins every stylesheet the page may load by SHA-256.
+// The tool, the library and the registry all come from the installed package; nothing is copied
+// into this repository. The build needs the .NET SDK 10.0 (the tool is F# and builds on first use).
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { copyVerifiedTheme } from "./echelon-theme.mjs";
 
 const source = path.resolve("site");
 const output = path.resolve("site-dist");
-const forma = path.resolve("node_modules/@echelon-foundry/design-system/dist/all.css");
+const forma = path.resolve("node_modules/@echelon-foundry/design-system-next");
+const policy = path.join(source, "forma.policy.json");
+const registry = path.join(forma, "dist/presentation/registry.json");
+const tool = path.join(forma, "tools/Presentation/cli.mjs");
 
-if (!fs.existsSync(forma)) {
-  throw new Error("Forma CSS is missing. Install the pinned package before building the site.");
-}
+const presentation = (...args) => execFileSync(process.execPath, [tool, ...args, "--registry", registry, "--policy", policy], { stdio: "inherit" });
+const require = (condition, message) => { if (!condition) throw new Error(message); };
+
+require(fs.existsSync(tool) && fs.existsSync(registry), "The pinned Forma release with the presentation tool is missing. Run npm install first.");
 
 fs.rmSync(output, { recursive: true, force: true });
-fs.mkdirSync(path.join(output, "assets"), { recursive: true });
+fs.mkdirSync(path.join(output, "assets/forma"), { recursive: true });
+fs.copyFileSync(path.join(source, "CNAME"), path.join(output, "CNAME"));
+fs.copyFileSync(path.join(forma, "dist/marketing/forma-marketing.css"), path.join(output, "assets/forma/forma-marketing.css"));
+// The Echelon brand, from the installed, pinned @echelon-foundry/echelon-theme: only the files
+// vendor/echelon-theme/MANIFEST.json records, each verified against its digest, and of those only
+// what this page loads. The check below refuses any stylesheet in site-dist the policy does not name.
+copyVerifiedTheme(path.join(output, "assets/theme"), (name) => name.startsWith("fonts/") || ["echelon-marketing.css", "echelon-fonts.css"].includes(name));
 
-for (const name of ["index.html", "styles.css", "CNAME"]) {
-  fs.copyFileSync(path.join(source, name), path.join(output, name));
-}
-fs.copyFileSync(forma, path.join(output, "assets/forma.css"));
-// The Echelon brand for Forma 1.x, from the installed, pinned @echelon-foundry/echelon-theme:
-// only the files vendor/echelon-theme/MANIFEST.json records (echelon.css, echelon-fonts.css with
-// the self-hosted fonts it loads and their licenses, echelon-app.css), each verified against its digest.
-copyVerifiedTheme(path.join(output, "assets/echelon-theme"));
+presentation("compile", path.join(source, "index.forma"), "--lib", path.join(forma, "compositions/marketing.forma"), "--out", output);
+presentation("check", output);
 
 const html = fs.readFileSync(path.join(output, "index.html"), "utf8");
-if (!html.includes("forma-studio.echelonfoundry.com") && fs.readFileSync(path.join(output, "CNAME"), "utf8").trim() !== "forma-studio.echelonfoundry.com") {
-  throw new Error("custom domain contract missing");
-}
-if (!html.includes("./assets/forma.css")) throw new Error("marketing site does not consume Forma CSS");
-if (!html.includes('name="viewport"')) throw new Error("mobile viewport metadata missing");
+require(fs.readFileSync(path.join(output, "CNAME"), "utf8").trim() === "forma-studio.echelonfoundry.com", "custom domain contract missing");
+require(html.includes("assets/forma/forma-marketing.css"), "marketing site does not consume Forma CSS");
+require(html.includes('name="viewport"'), "mobile viewport metadata missing");
+require(html.includes('href="./app/"'), "the site does not link to the editor at ./app/");
 
 console.log("Forma Studio marketing site built at site-dist/");

@@ -12,6 +12,7 @@
   "files": {
     "dist/echelon-app.css": "d65759e601af7bef107a60ab04567939a305f36d61df757c78f58bdf85917669",
     "dist/echelon-fonts.css": "b8c81581c682e877f73bca84c927167ba5d8476f732dd9381215ca896f99e629",
+    "dist/echelon-marketing.css": "b682315e10fcb052e956566ba378ce1bffb45977a23f4de19c334eed8b0cc944",
     "dist/echelon.css": "4ccb9dd28cab52d0225a1d0b40599b195f5e636b5bcfe9c5faa5f47195663d92",
     "dist/fonts/ibm-plex-mono-latin-400-normal.woff2": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
     "dist/fonts/ibm-plex-mono-latin-500-normal.woff2": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22",
