@@ -64,7 +64,7 @@
     </div>
     <ol class="forma-item-list" role="list" aria-label="Page structure">
       <template data-each="layoutItems" data-key="key">
-        <li class="forma-item-list__row"><button type="button" class="forma-item-list__action" data-event="layout-select" data-bind-aria-current="current"><template data-if="iconShown"><img class="forma-item-list__icon" alt="" width="24" height="24" data-bind-src="iconSrc"></template><strong data-text="title"></strong> <small data-text="place"></small></button></li>
+        <li class="forma-item-list__row"><button type="button" class="forma-item-list__action" data-event="layout-select" data-bind-aria-current="current"><template data-if="iconShown"><img class="forma-item-list__icon" alt="" width="24" height="24" data-bind-src="iconSrc"></template><span class="forma-item-list__text"><strong class="forma-item-list__title" data-text="title"></strong> <span class="forma-item-list__meta" data-text="place"></span></span></button></li>
       </template>
     </ol>
     <p data-bind-hidden="editShown">Choose an item in the page structure, or add one, to edit it here.</p>

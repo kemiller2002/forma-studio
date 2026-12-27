@@ -1,0 +1,40 @@
+{
+  "schema": "forma.known-findings/1",
+  "findings": [
+    {
+      "rule": "FORMA-P024",
+      "file": "application.html",
+      "message": "Button has no effect: it is not a form submit or reset and has no declared action.",
+      "count": 1,
+      "reason": "A design records a button's label, look and type, not what it does, and Studio has no form component. The export invents no action (docs/HTML-EXPORT.md, Buttons) and names these buttons in its notes. Goes when a design can declare an action."
+    },
+    {
+      "rule": "FORMA-P024",
+      "file": "application.embedded.html",
+      "message": "Button has no effect: it is not a form submit or reset and has no declared action.",
+      "count": 1,
+      "reason": "A design records a button's label, look and type, not what it does, and Studio has no form component. The export invents no action (docs/HTML-EXPORT.md, Buttons) and names these buttons in its notes. Goes when a design can declare an action."
+    },
+    {
+      "rule": "FORMA-P024",
+      "file": "branded.html",
+      "message": "Button has no effect: it is not a form submit or reset and has no declared action.",
+      "count": 1,
+      "reason": "A design records a button's label, look and type, not what it does, and Studio has no form component. The export invents no action (docs/HTML-EXPORT.md, Buttons) and names these buttons in its notes. Goes when a design can declare an action."
+    },
+    {
+      "rule": "FORMA-P024",
+      "file": "echelon.html",
+      "message": "Button has no effect: it is not a form submit or reset and has no declared action.",
+      "count": 1,
+      "reason": "A design records a button's label, look and type, not what it does, and Studio has no form component. The export invents no action (docs/HTML-EXPORT.md, Buttons) and names these buttons in its notes. Goes when a design can declare an action."
+    },
+    {
+      "rule": "FORMA-P024",
+      "file": "responsive.html",
+      "message": "Button has no effect: it is not a form submit or reset and has no declared action.",
+      "count": 1,
+      "reason": "A design records a button's label, look and type, not what it does, and Studio has no form component. The export invents no action (docs/HTML-EXPORT.md, Buttons) and names these buttons in its notes. Goes when a design can declare an action."
+    }
+  ]
+}

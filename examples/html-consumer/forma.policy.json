@@ -2,7 +2,7 @@
   "schema": "forma.presentation-policy/1",
   "registry": {
     "forma": "2.2.0",
-    "sha256": "8cfc9a43096cfe7f454958eea7f99f0e90a09dc7d2140407d81ffc4f5dba07f7"
+    "sha256": "e1ea8e2843c9dd052fa1391753ecf1af32aa1911d5ec956612b167da33e61739"
   },
   "stylesheets": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "href": "assets/forma/components.css",
-      "sha256": "2cc6ec857a2c2b87bf6e910ae20063500066b6bb6cc51cebfd3fb371f0d3154a"
+      "sha256": "8002d967aca49f334957c042a3c623387bb1d5e2c609d692c8ff03db840cb43a"
     },
     {
       "href": "assets/forma/marketing.css",

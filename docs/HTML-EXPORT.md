@@ -120,18 +120,15 @@ pinned Forma release's own checker (`forma-presentation check`) on it.
 [`forma.policy.json`](../examples/html-consumer/forma.policy.json) names the
 stylesheets the site may load, with their digests. CI runs it after `html:check`.
 
-`scripts/check-html-presentation.mjs` lists the findings that are expected, with
-the reason for each. The result must match the list exactly, so a new finding
-fails and so does an expected one that has gone. The list has two entries:
+[`forma.known.json`](../examples/html-consumer/forma.known.json) lists the
+findings that are known, with the reason for each. The result must match the
+list exactly, so a new finding fails and so does a known one that has gone. The
+list has one kind: **FORMA-P024**, five buttons with no action, the gap
+described under [Buttons](#buttons).
 
-- **FORMA-P024**, five buttons with no action: the gap described under
-  [Buttons](#buttons).
-- **FORMA-P004**, 15 workflow nodes that set `--forma-diagram-h`: believed to be a
-  fault in Forma 2.1.1's checker, because Forma's renderer sets the property and
-  its `components.css` reads it.
-
-After a Forma or theme upgrade, update the digests in the policy file. The
-check reports a stale one as `FORMA-P041`.
+After a Forma or theme upgrade, build everything and run `npm run forma:pin`,
+which records the new digests in the three policy files. The check reports a
+stale one as `FORMA-P041`.
 
 ## Consumer proof
 

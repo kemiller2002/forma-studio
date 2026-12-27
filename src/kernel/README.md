@@ -57,8 +57,8 @@ browser the editor is tested in.
 `npm run editor:presentation` checks the built page with Forma's own checker
 under `forma.policy.json`, which pins the Forma release and every stylesheet by
 SHA-256. Its findings must be exactly the ones listed, each with its reason, in
-`scripts/check-editor-presentation.mjs`. After a Forma upgrade, run
-`node scripts/check-editor-presentation.mjs --pin` and review the change.
+`forma.known.json`. After a Forma upgrade, build and run `npm run forma:pin`,
+and review the change.
 
 Build and test:
 

@@ -30,12 +30,13 @@
     "vendor:release": "node scripts/sync-forma.mjs --release && node scripts/echelon-theme.mjs --release",
     "html:export": "node scripts/export-reference-html.mjs",
     "view:check": "node scripts/check-view-contract.mjs",
-    "editor:presentation": "node scripts/check-editor-presentation.mjs",
+    "editor:presentation": "forma-presentation check app-dist/index.html --registry node_modules/@echelon-foundry/design-system/dist/presentation/registry.json --policy src/kernel/forma.policy.json --known src/kernel/forma.known.json",
     "html:check": "node scripts/export-reference-html.mjs --check",
     "html:consumer": "node examples/html-consumer/build.mjs node_modules/@echelon-foundry/design-system/dist node_modules/@echelon-foundry/echelon-theme/dist",
-    "html:presentation": "npm run -s html:consumer && node scripts/check-html-presentation.mjs",
+    "html:presentation": "npm run -s html:consumer && forma-presentation check examples/html-consumer/site --registry node_modules/@echelon-foundry/design-system/dist/presentation/registry.json --policy examples/html-consumer/forma.policy.json --known examples/html-consumer/forma.known.json",
     "proof:external": "node scripts/proof-external.mjs",
-    "ui:conformance": "npm run html:consumer && playwright test --grep @uli"
+    "ui:conformance": "npm run html:consumer && playwright test --grep @uli",
+    "forma:pin": "forma-presentation pin src/kernel/forma.policy.json --registry node_modules/@echelon-foundry/design-system/dist/presentation/registry.json --asset-root app-dist && forma-presentation pin examples/html-consumer/forma.policy.json --registry node_modules/@echelon-foundry/design-system/dist/presentation/registry.json --asset-root examples/html-consumer/site && forma-presentation pin site/forma.policy.json --registry node_modules/@echelon-foundry/design-system/dist/presentation/registry.json --asset-root site-dist"
   },
   "license": "PolyForm-Noncommercial-1.0.0"
 }
