@@ -43,7 +43,7 @@ module EditorApp =
                 match eventOf message with
                 | Some(name, args) ->
                     match EditorEvent.tryParse name with
-                    | Some event -> update event args state
+                    | Some event -> LayoutSelection.around update event args state
                     | None -> noEffects (Interaction.unrecognized name state)
                 | None -> noEffects state
             | Some(JString "Initialize") -> IconInteraction.initialize state

@@ -34,7 +34,7 @@ An icon that fails is refused on its own and not offered; the collection is unav
 
 Every change goes through the F# engine; the page binds native controls through Limen.
 
-- Layout: each item with a place for an icon has a "Choose icon for …" button. Diagram: the inspector shows the selected node's icon in text and a "Choose icon" button.
+- Layout: choose an item in the page structure; if it has a place for an icon, its edit panel has a "Choose icon for …" button. Diagram: the inspector shows the selected node's icon in text and a "Choose icon" button.
 - The picker is a labelled region with the current icon in text, a search field (names, categories, keywords; Enter searches), a group of toggle buttons named by the icon's label (`aria-pressed`, decorative preview images), and Remove icon, Copy icon HTML and Done.
 - Choosing or removing is one `SetIcon` command: undo, redo, review, merge and save treat it like any other presentation edit.
 - Icons never name a control: buttons keep their text, and previews use `alt=""`.

@@ -40,6 +40,7 @@ export const ACTION_INVENTORY = [
   { surface: "layout", name: /^(relaxed|standard|compact|analytical)$/, owner: engine, outcome: "project", evidence: "editor.spec: spacing" },
   { surface: "layout", name: /^Add (heading|text|button|link-button|text-field|actions|surface|responsive-grid|alert|metric-card|workflow)$/, owner: engine, outcome: "project", evidence: "ui-conformance: declared form row; rapid repeated activation" },
   { surface: "layout", name: /^Add into .+$/, owner: engine, outcome: "view", evidence: "ui-conformance: declared form row (pressed target)" },
+  { surface: "layout", name: /^\S+ page-\d+-\S+ (On the page|Inside )/, owner: engine, outcome: "view", evidence: "ui-conformance: Layout actions change authoritative state (selects what the edit panel shows)" },
   { surface: "layout", name: /^(Move earlier|Move later|Remove): .+$/, owner: engine, outcome: "project", evidence: "ui-conformance: Layout actions change authoritative state" },
   { surface: "layout", name: /^Export as HTML: .+$/, owner: engine, outcome: "export", evidence: "WorkflowStudioTests: component tree export" },
   { surface: "layout", name: /^Choose icon for .+$/, owner: engine, outcome: "view", evidence: "icons.spec: a Layout button gets an icon by keyboard alone" },
@@ -65,6 +66,13 @@ const structureSelect = async (page, name) => {
   await control.and(page.locator("[aria-current=true]")).waitFor();
 };
 
+const layoutSelect = async (page, id) => {
+  const control = page.getByRole("list", { name: "Page structure" }).getByRole("button", { name: new RegExp(`^\\S+ ${id} `) });
+  await control.focus();
+  await control.press("Enter");
+  await control.and(page.locator("[aria-current=true]")).waitFor();
+};
+
 /** Surfaces and the states that expose their conditional controls. */
 export const SURFACES = [
   { id: "flow", enter: async () => {} },
@@ -78,6 +86,9 @@ export const SURFACES = [
       await page.getByRole("list", { name: "Page structure" }).getByRole("listitem").nth(10).waitFor();
     }
   },
+  // Every component's own fields, properties and actions.
+  ...["heading", "text", "button", "link-button", "text-field", "actions", "surface", "responsive-grid", "alert", "metric-card", "workflow"]
+    .map((kind) => ({ id: "layout", enter: (page) => layoutSelect(page, `page-1-${kind}`) })),
   {
     id: "workflows",
     enter: async (page) => {

@@ -44,7 +44,7 @@ module internal LayoutComponentEdits =
                 let removed = run (Layout(RemoveComponent(page.Id, id))) (sprintf "Removed %s." (Id.value id)) state
                 // A removed container can no longer receive new components.
                 let onPageNow t = EditorState.openPage removed |> Option.exists (fun p -> ProjectOps.componentIds p.Nodes |> List.exists (fun c -> Id.value c = t))
-                { removed with LayoutTarget = removed.LayoutTarget |> Option.filter onPageNow })
+                { removed with Layout = { removed.Layout with Target = removed.Layout.Target |> Option.filter onPageNow } })
 
     let reorder (key: string) (earlier: bool) (state: EditorState) =
         onPage state key (fun page _ ->

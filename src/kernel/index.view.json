@@ -22,7 +22,8 @@
     "densities": {
       "list": {
         "key": "string",
-        "label": "string"
+        "label": "string",
+        "pressed": "string"
       }
     },
     "density": "string",
@@ -49,6 +50,34 @@
         "stroke": "string"
       }
     },
+    "editChoices": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "pressed": "string"
+      }
+    },
+    "editChoicesLabel": "string",
+    "editExportLabel": "string",
+    "editFields": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "text": "string"
+      }
+    },
+    "editHasChoices": "boolean",
+    "editIconLineHidden": "boolean",
+    "editIconPickHidden": "boolean",
+    "editIconPickLabel": "string",
+    "editIconShown": "boolean",
+    "editIconSrc": "string",
+    "editIconText": "string",
+    "editMoveEarlierLabel": "string",
+    "editMoveLaterLabel": "string",
+    "editRemoveLabel": "string",
+    "editShown": "boolean",
+    "editTitle": "string",
     "endpoints": {
       "list": {
         "key": "string",
@@ -196,24 +225,14 @@
     "layoutHidden": "boolean",
     "layoutItems": {
       "list": {
-        "choicesLabel": "string",
-        "exportLabel": "string",
-        "hasChoices": "boolean",
-        "iconLineHidden": "boolean",
-        "iconPickHidden": "boolean",
-        "iconPickLabel": "string",
+        "current": "string",
         "iconShown": "boolean",
         "iconSrc": "string",
-        "iconText": "string",
         "isHeading": "boolean",
         "key": "string",
         "kind": "string",
-        "label": "string",
-        "moveEarlierLabel": "string",
-        "moveLaterLabel": "string",
         "notHeading": "boolean",
         "place": "string",
-        "removeLabel": "string",
         "text": "string",
         "title": "string"
       }
@@ -532,28 +551,27 @@
     "open-diagram": {},
     "layout-add-heading": {},
     "layout-set-text": {
-      "item": "layoutItems",
+      "item": "editFields",
       "value": true
     },
     "layout-target": {
       "item": "layoutTargets"
     },
+    "layout-select": {
+      "item": "layoutItems"
+    },
     "layout-add-component": {
       "item": "componentChoices"
     },
-    "layout-move-up": {
-      "item": "layoutItems"
-    },
-    "layout-move-down": {
-      "item": "layoutItems"
-    },
+    "layout-move-up": {},
+    "layout-move-down": {},
     "layout-density": {
       "item": "densities"
     },
-    "layout-set-property": {},
-    "layout-remove": {
-      "item": "layoutItems"
+    "layout-set-property": {
+      "item": "editChoices"
     },
+    "layout-remove": {},
     "open-workflows": {},
     "workflow-new": {},
     "workflow-opened": {
@@ -575,9 +593,7 @@
       "item": "exportBrands"
     },
     "export-page": {},
-    "export-component": {
-      "item": "layoutItems"
-    },
+    "export-component": {},
     "export-workflow": {},
     "copy-export": {},
     "save": {},
@@ -591,9 +607,7 @@
     },
     "merge-cancel": {},
     "merge-apply": {},
-    "icon-pick": {
-      "item": "layoutItems"
-    },
+    "icon-pick": {},
     "icon-pick-selected": {},
     "icon-search": {
       "value": true

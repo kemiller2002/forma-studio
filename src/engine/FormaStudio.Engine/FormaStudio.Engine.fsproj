@@ -52,6 +52,7 @@
     <Compile Include="Designs.fs" />
     <Compile Include="EditorIntents.fs" />
     <Compile Include="IconSession.fs" />
+    <Compile Include="LayoutFocus.fs" />
     <Compile Include="EditorState.fs" />
     <Compile Include="EditorState.Templates.fs" />
     <Compile Include="EditorEvent.Wire.fs" />
@@ -68,12 +69,14 @@
     <Compile Include="Interaction.Inspector.fs" />
     <Compile Include="Interaction.Definitions.fs" />
     <Compile Include="Interaction.Layout.Components.fs" />
+    <Compile Include="Interaction.Layout.Selection.fs" />
     <Compile Include="Interaction.Layout.fs" />
     <Compile Include="Interaction.Workflows.fs" />
     <Compile Include="Interaction.Export.fs" />
     <Compile Include="Interaction.Review.fs" />
     <Compile Include="Interaction.Icons.fs" />
     <Compile Include="EditorView.Icons.fs" />
+    <Compile Include="EditorView.Layout.Edit.fs" />
     <Compile Include="EditorView.Layout.fs" />
     <Compile Include="EditorView.fs" />
     <Compile Include="EditorApp.fs" />

@@ -267,17 +267,23 @@ test("Layout and Flow share one session: stack, heading, edit, reorder, spacing,
   await expect(page.getByRole("heading", { name: "Layout: Page 1" })).toBeVisible();
   await page.getByRole("button", { name: "Add heading" }).click();
   await page.getByRole("button", { name: "Add heading" }).click();
-  const fields = page.getByRole("list", { name: "Page structure" }).getByRole("textbox");
-  await fields.nth(0).fill("Welcome");
-  await fields.nth(0).press("Tab");
-  await fields.nth(1).fill("Details");
-  await fields.nth(1).press("Tab");
+  const items = page.getByRole("list", { name: "Page structure" }).getByRole("button");
+  const setHeading = async (index, id, text) => {
+    await items.nth(index).click();
+    await expect(items.nth(index)).toHaveAttribute("aria-current", "true");
+    const input = page.getByRole("textbox", { name: `Heading text for ${id}`, exact: true });
+    await input.fill(text);
+    await input.press("Tab");
+  };
+  await setHeading(0, "page-1-heading", "Welcome");
+  await setHeading(1, "page-1-heading-2", "Details");
   const preview = page.getByRole("region", { name: "Page preview" });
   await expect(preview.getByRole("heading")).toHaveText(["Welcome", "Details"]);
-  await page.getByRole("list", { name: "Page structure" }).getByRole("listitem").nth(1).getByRole("button", { name: "Move earlier" }).click();
+  await page.getByRole("button", { name: "Move earlier: heading page-1-heading-2" }).click();
   await expect(preview.getByRole("heading")).toHaveText(["Details", "Welcome"]);
   await page.getByRole("group", { name: "Stack spacing" }).getByRole("button", { name: "compact" }).click();
   await expect(preview).toHaveAttribute("data-density", "compact");
+  await expect(page.getByRole("group", { name: "Stack spacing" }).getByRole("button", { pressed: true })).toHaveText("compact");
   const layoutEntries = Number(await history(page).textContent());
   // Switch surface, edit the Flow diagram, then undo across both surfaces.
   await page.getByRole("button", { name: "Flow: Purchase request" }).click();

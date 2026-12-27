@@ -48,7 +48,7 @@
     <p>Layout is semantic composition: items stack in order and spacing comes from the Forma stack's density, never from x/y positions.</p>
     <div class="forma-toolbar" role="group" aria-label="Stack spacing">
       <template data-each="densities" data-key="key">
-        <button type="button" data-event="layout-density" data-text="label"></button>
+        <button type="button" data-event="layout-density" data-bind-aria-pressed="pressed" data-text="label"></button>
       </template>
     </div>
     <div class="forma-actions"><button type="button" data-event="layout-add-heading">Add heading</button></div>
@@ -62,26 +62,29 @@
         <button type="button" data-event="layout-target" data-bind-aria-pressed="pressed" data-text="label"></button>
       </template>
     </div>
-    <ol class="forma-stack" role="list" aria-label="Page structure">
+    <ol class="forma-item-list" role="list" aria-label="Page structure">
       <template data-each="layoutItems" data-key="key">
-        <li class="forma-stack">
-          <p><strong data-text="title"></strong> <span data-text="place"></span></p>
-          <div class="forma-field"><label class="forma-field__label"><span data-text="label"></span><input type="text" data-event="layout-set-text" data-bind-value="text"></label></div>
-          <template data-each="contentFields" data-key="key">
-            <div class="forma-field"><label class="forma-field__label"><span data-text="label"></span><input type="text" data-event="layout-set-text" data-bind-value="text"></label></div>
-          </template>
-          <div class="forma-cluster" data-bind-hidden="iconLineHidden"><template data-if="iconShown"><img class="forma-icon" alt="" width="24" height="24" data-bind-src="iconSrc"></template><span data-text="iconText"></span></div>
-          <template data-if="hasChoices">
-            <div class="forma-toolbar" role="group" data-bind-aria-label="choicesLabel">
-              <template data-each="propertyChoices" data-key="key">
-                <button type="button" data-event="layout-set-property" data-bind-aria-pressed="pressed" data-text="label"></button>
-              </template>
-            </div>
-          </template>
-          <div class="forma-actions"><button type="button" data-event="layout-move-up" data-bind-aria-label="moveEarlierLabel">Move earlier</button><button type="button" data-event="layout-move-down" data-bind-aria-label="moveLaterLabel">Move later</button><button type="button" data-event="export-component" data-bind-aria-label="exportLabel">Export as HTML</button><button type="button" data-event="icon-pick" data-bind-aria-label="iconPickLabel" data-bind-hidden="iconPickHidden">Choose icon</button><button type="button" data-event="layout-remove" data-bind-aria-label="removeLabel">Remove</button></div>
-        </li>
+        <li class="forma-item-list__row"><button type="button" class="forma-item-list__action" data-event="layout-select" data-bind-aria-current="current"><template data-if="iconShown"><img class="forma-item-list__icon" alt="" width="24" height="24" data-bind-src="iconSrc"></template><strong data-text="title"></strong> <small data-text="place"></small></button></li>
       </template>
     </ol>
+    <p data-bind-hidden="editShown">Choose an item in the page structure, or add one, to edit it here.</p>
+    <template data-if="editShown">
+      <section class="forma-surface forma-stack" aria-labelledby="layout-edit-heading">
+        <h3 id="layout-edit-heading">Edit <span data-text="editTitle"></span></h3>
+        <template data-each="editFields" data-key="key">
+          <div class="forma-field"><label class="forma-field__label"><span data-text="label"></span><input type="text" data-event="layout-set-text" data-bind-value="text"></label></div>
+        </template>
+        <div class="forma-cluster" data-bind-hidden="editIconLineHidden"><template data-if="editIconShown"><img class="forma-icon" alt="" width="24" height="24" data-bind-src="editIconSrc"></template><span data-text="editIconText"></span></div>
+        <template data-if="editHasChoices">
+          <div class="forma-toolbar" role="group" data-bind-aria-label="editChoicesLabel">
+            <template data-each="editChoices" data-key="key">
+              <button type="button" data-event="layout-set-property" data-bind-aria-pressed="pressed" data-text="label"></button>
+            </template>
+          </div>
+        </template>
+        <div class="forma-actions"><button type="button" data-event="layout-move-up" data-bind-aria-label="editMoveEarlierLabel">Move earlier</button><button type="button" data-event="layout-move-down" data-bind-aria-label="editMoveLaterLabel">Move later</button><button type="button" data-event="export-component" data-bind-aria-label="editExportLabel">Export as HTML</button><button type="button" data-event="icon-pick" data-bind-aria-label="editIconPickLabel" data-bind-hidden="editIconPickHidden">Choose icon</button><button type="button" data-event="layout-remove" data-bind-aria-label="editRemoveLabel">Remove</button></div>
+      </section>
+    </template>
     <section aria-labelledby="layout-checks-heading">
       <h3 id="layout-checks-heading">Checks before export</h3>
       <p data-text="layoutCheckSummary"></p>

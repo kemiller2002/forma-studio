@@ -66,6 +66,7 @@ export const editorEvents = Object.freeze({
   layoutAddHeading: "layout-add-heading", // Layout
   layoutSetText: "layout-set-text", // Layout
   layoutTarget: "layout-target", // Layout
+  layoutSelect: "layout-select", // Layout
   layoutAddComponent: "layout-add-component", // Layout
   layoutMoveUp: "layout-move-up", // Layout
   layoutMoveDown: "layout-move-down", // Layout

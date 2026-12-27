@@ -18,7 +18,18 @@ const properties = (page, component) => page.getByRole("group", { name: `Propert
 const exported = (page) => page.getByRole("textbox", { name: "Exported HTML" });
 const checks = (page) => page.getByRole("list", { name: "Checks before export" });
 
+/** The Page structure row of a component, by id. */
+const row = (page, id) => structure(page).getByRole("button", { name: new RegExp(`^\\S+ ${id} `) });
+
+/** Selects a component in the page structure, so the edit panel shows it. */
+const edit = async (page, id) => {
+  await press(row(page, id));
+  await expect(row(page, id)).toHaveAttribute("aria-current", "true");
+};
+
+/** Labels end in "for <component id>": selects that component, then edits the field. */
 const setText = async (page, label, text) => {
+  await edit(page, label.split(" for ")[1]);
   const input = field(page, label);
   await input.fill(text);
   await input.press("Tab");
@@ -38,6 +49,7 @@ const formRow = async (page, { first = "First name", second = "Email", align = "
   await setText(page, "text-field label for page-1-text-field", first);
   await setText(page, "text-field label for page-1-text-field-2", second);
   if (align) {
+    await edit(page, "page-1-responsive-grid");
     const choice = button(properties(page, "responsive-grid page-1-responsive-grid"), `alignment: ${align}`);
     await expectActionOutcome({ control: choice, read: () => choice.getAttribute("aria-pressed"), expected: "true" });
   }
@@ -123,26 +135,34 @@ test("@uli ULI-A01/A02 Layout actions change authoritative state: every content 
   await setText(page, "text-field name for page-1-text-field-2", "contact-email");
   await expect(field(page, "text-field name for page-1-text-field-2")).toHaveValue("contact-email");
   // Properties: set, then clear, each one command with an observable pressed state.
+  await edit(page, "page-1-responsive-grid");
   const grid = properties(page, "responsive-grid page-1-responsive-grid");
   const top = button(grid, "alignment: top");
   await expectActionOutcome({ control: top, read: () => top.getAttribute("aria-pressed"), expected: "true" });
   const none = button(grid, "alignment: none");
   await expectActionOutcome({ control: none, read: () => top.getAttribute("aria-pressed"), expected: "false" });
+  await edit(page, "page-1-text-field");
   const required = button(properties(page, "text-field page-1-text-field"), "required: true");
   await expectActionOutcome({ control: required, read: () => required.getAttribute("aria-pressed"), expected: "true" });
   // Nested reorder: the second field moves before the first inside the grid.
   const order = () => preview.getByRole("paragraph").allTextContents();
   await expect.poll(order).toEqual(["responsive-grid: Summary", "text-field: First name", "text-field: Email"]);
+  await edit(page, "page-1-text-field-2");
   await expectActionOutcome({
     control: button(page, "Move earlier: text-field page-1-text-field-2"), read: order,
     expected: ["responsive-grid: Summary", "text-field: Email", "text-field: First name"]
   });
-  // Removal, then undo restores it.
+  // Removal selects the item that takes its place, keeps keyboard focus on Remove, and undo restores the item.
+  await edit(page, "page-1-text-field");
   await expectActionOutcome({ control: button(page, "Remove: text-field page-1-text-field"), read: () => structure(page).getByRole("listitem").count(), expected: 2 });
   await expect(status(page)).toHaveText("Removed page-1-text-field.");
+  await expect(row(page, "page-1-text-field-2")).toHaveAttribute("aria-current", "true");
+  await expect(button(page, "Remove: text-field page-1-text-field-2")).toBeFocused();
   await expectActionOutcome({ control: button(page, "Undo"), read: () => structure(page).getByRole("listitem").count(), expected: 3 });
+  await edit(page, "page-1-responsive-grid");
   // Removing a container removes its contents and clears it as the insertion target.
   await expectActionOutcome({ control: button(page, "Remove: responsive-grid page-1-responsive-grid"), read: () => structure(page).getByRole("listitem").count(), expected: 0 });
+  await expect(page.getByText("Choose an item in the page structure, or add one, to edit it here.")).toBeVisible();
   await expect(button(page, "Add into page")).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("button", { name: "Add into responsive-grid page-1-responsive-grid" })).toHaveCount(0);
 });
@@ -171,9 +191,10 @@ test("@uli ULI-A07 rapid repeated activation adds exactly one item per activatio
   await add.focus();
   for (let i = 0; i < 6; i += 1) await page.keyboard.press("Enter");
   await expect(structure(page).getByRole("listitem")).toHaveCount(6);
-  const ids = await structure(page).getByRole("textbox").evaluateAll((els) => els.map((el) => el.closest("li").textContent.trim().split(" ")[1]));
+  const ids = await structure(page).getByRole("button").evaluateAll((els) => els.map((el) => el.textContent.trim().split(" ")[1]));
   expect(new Set(ids).size).toBe(6);
   // Rapid Move earlier at the top is clamped: the order never changes.
+  await edit(page, "page-1-heading");
   const first = button(page, "Move earlier: heading page-1-heading");
   await first.focus();
   for (let i = 0; i < 4; i += 1) await page.keyboard.press("Enter");

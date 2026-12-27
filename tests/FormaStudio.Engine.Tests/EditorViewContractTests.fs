@@ -42,13 +42,7 @@ let private kind value =
 
 let private members value = match value with JObject m -> m | _ -> []
 
-/// Lists inside a list row. Limen's protocol has no nested lists ("ViewItem admits only primitives"), so the
-/// contract cannot state them, although the 0.9.1 kernel happens to render them. Known, and to be removed by
-/// flattening the Layout editor; the test below fails if one is added or when these are gone.
-let private knownNestedLists = [ "layoutItems[].contentFields"; "layoutItems[].propertyChoices" ]
-
 let private isList value = match value with JArray _ -> true | _ -> false
-let private flat = List.filter (snd >> isList >> not)
 
 let private projections =
     lazy (EditorCharacterizationTests.scenarios () |> List.map (fun s -> s.Name, EditorCharacterizationTests.projectedViews s))
@@ -65,7 +59,7 @@ let private observed () =
         let rows = values |> List.collect (function JArray items -> items | _ -> [])
         key,
         if List.exists isList values then
-            rows |> List.collect (members >> flat) |> List.groupBy fst |> List.map (fun (f, vs) -> f, vs |> List.choose (snd >> kind) |> merged) |> Map.ofList |> Items
+            rows |> List.collect members |> List.groupBy fst |> List.map (fun (f, vs) -> f, vs |> List.choose (snd >> kind) |> merged) |> Map.ofList |> Items
         else values |> List.choose kind |> merged |> Scalar)
     |> Map.ofList
 
@@ -106,7 +100,7 @@ let private departures (contract: Map<string, Entry>) view =
         | Items fields, JArray rows ->
             rows
             |> List.collect (fun row ->
-                let cells = members row |> flat |> Map.ofList
+                let cells = members row |> Map.ofList
                 exact (key + "[].") fields cells
                 @ [ for KeyValue(f, expected) in fields do
                         match cells.TryFind f with
@@ -136,15 +130,14 @@ let eventsAreTheEngines =
         equal [] (expected - events |> Set.toList) "engine events the contract lacks"
         equal [] (events - expected |> Set.toList) "contract events the engine does not take from the page")
 
-let nestedListsAreKnown =
-    test "View contract: the lists nested in list rows are exactly the known ones Limen cannot declare" (fun () ->
+let noNestedLists =
+    test "View contract: no list row holds a list (Limen's protocol: a row holds only simple values)" (fun () ->
         let nested =
             projections.Value
             |> List.collect (snd >> List.collect members)
-            |> List.collect (fun (key, value) ->
-                match value with
-                | JArray rows -> rows |> List.collect members |> List.filter (snd >> isList) |> List.map (fun (f, _) -> sprintf "%s[].%s" key f)
+            |> List.collect (function
+                | key, JArray rows -> rows |> List.collect members |> List.filter (snd >> isList) |> List.map (fun (f, _) -> sprintf "%s[].%s" key f)
                 | _ -> [])
-        equal knownNestedLists (nested |> List.distinct |> List.sort) "nested lists")
+        equal [] (List.distinct nested) "nested lists")
 
-let all = [ everyProjectionConforms; nestedListsAreKnown; everyListIsExercised; eventsAreTheEngines ]
+let all = [ everyProjectionConforms; noNestedLists; everyListIsExercised; eventsAreTheEngines ]

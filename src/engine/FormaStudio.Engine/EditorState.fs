@@ -59,8 +59,8 @@ type EditorState =
       WorkflowVisible: bool
       /// HTML export settings and the last result (view state, never in the project).
       Export: ExportView
-      /// Where new Layout components go: a container on the open page, or its root stack.
-      LayoutTarget: string option
+      /// Where new Layout components go, and which one is selected for editing.
+      Layout: LayoutFocus
       /// The pinned Forma icon collection and the icon picker (view state, never in the project).
       Icons: IconSession }
 
@@ -101,7 +101,7 @@ module EditorState =
           Workflows = WorkflowLibrary.empty
           WorkflowVisible = false
           Export = { Target = HtmlFragment; Brand = None; InteractiveWorkflow = false; Text = ""; FileName = "export.html"; Omitted = []; Summary = "Nothing exported yet." }
-          LayoutTarget = None
+          Layout = LayoutFocus.none
           Icons = IconSession.initial }
 
     let project (state: EditorState) = state.Session.Project

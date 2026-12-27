@@ -96,7 +96,7 @@ let snapshot (state: EditorState) (response: JsonValue) =
       sprintf "history: undo=%d redo=%d" state.Session.Undo.Length state.Session.Redo.Length
       "selection: " + (state.Session.Selection |> List.map refText |> String.concat ",")
       "pending: " + pendingText state.Pending
-      sprintf "surface: page=%s workflows=%b layoutTarget=%s" (opt Id.value state.Page) state.WorkflowVisible (opt id state.LayoutTarget)
+      sprintf "surface: page=%s workflows=%b layoutTarget=%s" (opt Id.value state.Page) state.WorkflowVisible (opt id state.Layout.Target)
       sprintf "canvas: zoom=%d snap=%b addKind=%s field=%s template=%s clipboard=%s"
           state.Zoom state.Snap state.AddKind (opt Id.value state.Field) (opt id state.Template) (opt (fun (f: DiagramFragment) -> sprintf "%d/%d" f.Nodes.Length f.Edges.Length) state.Clipboard)
       sprintf "drafts: name=%s type=%s options=%s scope=%A slot=%s color=%s mapValue=%s mapSlot=%s"
@@ -369,6 +369,10 @@ let scenarios () : Scenario list =
       scenario "layout-add-component into a container"
           (page1 @ [ evk "layout-add-component" "surface"; evk "layout-target" "page-1-surface" ])
           (evk "layout-add-component" "text")
+      scenario "layout-select" (withHeading @ [ evk "layout-add-component" "text" ]) (evk "layout-select" "page-1-heading")
+      scenario "layout-select unknown" withHeading (evk "layout-select" "nothing")
+      scenario "layout-remove the selected one" withButton (ev "layout-remove")
+      scenario "layout-move-up the selected one" (withHeading @ [ evk "layout-add-component" "text" ]) (ev "layout-move-up")
       scenario "layout-add-component missing target falls back to root"
           (page1 @ [ evk "layout-target" "page-1-nothing" ])
           (evk "layout-add-component" "text")

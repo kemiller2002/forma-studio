@@ -1,8 +1,7 @@
 namespace FormaStudio.Engine
 
-/// Layout pages and surface navigation. Part of the editor's event vocabulary
-/// (EditorEvent.fs); routed like every other area. Component keys are
-/// "<component id>|..." as the Layout view projects them.
+/// Layout pages and surface navigation, part of the editor's event vocabulary (EditorEvent.fs). Component keys
+/// are "<component id>|..."; moving and removing without a key act on the selected component (LayoutSelection).
 [<RequireQualifiedAccess>]
 type LayoutEvent =
     | AddPage
@@ -12,6 +11,7 @@ type LayoutEvent =
     /// Sets one content value (key "<component id>" or "<component id>|<content key>").
     | LayoutSetText
     | LayoutTarget
+    | LayoutSelect // Shows one component in the edit panel (key "<component id>").
     | LayoutAddComponent
     | LayoutMoveUp
     | LayoutMoveDown

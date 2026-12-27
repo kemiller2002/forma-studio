@@ -42,6 +42,11 @@ application shell, toolbar, item list, workspace shell, key-value list and the
 diagram editing parts (selection, resize and endpoint handles, alignment
 guides). A missing piece is added to Forma, not here.
 
+The Layout surface lists the page's components and edits the selected one in a
+panel beside the list. The two are separate because a Limen list row holds only
+simple values, so a row cannot repeat its own list of fields. The panel's
+buttons carry no key; the engine applies them to the selected component.
+
 The canvas binds no inline style: Limen 0.7.0 refuses `data-bind-style`
 (limen#18, Limen `docs/29-binding-security.md`). The engine projects geometry
 and colors as the `data-forma-diagram-*` attributes Forma reads. A color is
