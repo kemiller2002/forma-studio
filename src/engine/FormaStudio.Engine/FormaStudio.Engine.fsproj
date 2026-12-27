@@ -55,6 +55,7 @@
     <Compile Include="EditorState.fs" />
     <Compile Include="EditorState.Templates.fs" />
     <Compile Include="EditorEvent.Wire.fs" />
+    <Compile Include="EditorEvent.Inspector.fs" />
     <Compile Include="EditorEvent.Icons.fs" />
     <Compile Include="EditorEvent.Layout.fs" />
     <Compile Include="EditorEvent.fs" />
@@ -63,6 +64,7 @@
     <Compile Include="Interaction.Canvas.fs" />
     <Compile Include="Interaction.Templates.fs" />
     <Compile Include="Interaction.History.fs" />
+    <Compile Include="Interaction.Inspector.Selection.fs" />
     <Compile Include="Interaction.Inspector.fs" />
     <Compile Include="Interaction.Definitions.fs" />
     <Compile Include="Interaction.Layout.Components.fs" />

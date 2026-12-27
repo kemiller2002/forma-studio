@@ -12,7 +12,7 @@ const open = async (page, width = 1400) => {
 const history = (page) => page.locator('[data-text="historyCount"]');
 const node = (page, label) => page.locator(".forma-diagram__canvas .forma-diagram-node", { has: page.locator(".forma-diagram-node__label", { hasText: label }) });
 const structure = (page) => page.getByRole("navigation", { name: "Structure" });
-const outlineItem = (page, text) => structure(page).locator("button[data-event=select]").filter({ hasText: text });
+const outlineItem = (page, text) => structure(page).locator("button[data-event=select-outline]").filter({ hasText: text });
 const status = (page) => page.getByRole("status");
 // Geometry and colors arrive as data-* values that studio-projection.css maps onto
 // Forma's custom properties (Limen 0.7.0 refuses inline style): read what CSS computed.
@@ -40,7 +40,7 @@ test("the editor wears the Echelon theme over Forma 1.x, loaded after Forma in t
 test("the sample renders with Forma contracts and hides source-only metadata on the canvas", async ({ page }) => {
   await open(page);
   await expect(page.locator("path.forma-diagram-connector")).toHaveCount(7);
-  await expect(structure(page).locator("button[data-event=select]")).toHaveCount(14);
+  await expect(structure(page).locator("button[data-event=select-outline]")).toHaveCount(14);
   await expect(page.locator(".forma-diagram__canvas")).not.toContainText("CC-7731");
   await expect(page.locator(".forma-diagram__canvas")).not.toContainText("Cost center");
   await expect(node(page, "Within budget?")).toHaveAttribute("data-forma-shape", "diamond");

@@ -29,6 +29,7 @@
     "vendor:check": "node scripts/sync-forma.mjs --check && node scripts/echelon-theme.mjs --check",
     "vendor:release": "node scripts/sync-forma.mjs --release && node scripts/echelon-theme.mjs --release",
     "html:export": "node scripts/export-reference-html.mjs",
+    "view:check": "node scripts/check-view-contract.mjs",
     "html:check": "node scripts/export-reference-html.mjs --check",
     "html:consumer": "node examples/html-consumer/build.mjs vendor/forma node_modules/@echelon-foundry/echelon-theme/dist",
     "proof:external": "node scripts/proof-external.mjs",

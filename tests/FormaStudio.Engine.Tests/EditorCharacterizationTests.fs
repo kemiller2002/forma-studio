@@ -118,6 +118,12 @@ let snapshot (state: EditorState) (response: JsonValue) =
       "view: " + sha (Json.serialize view)
       "effects: " + Json.serialize (compact effects) ]
 
+/// Every view the engine projects while a scenario runs, from the hosted start state.
+let projectedViews (s: Scenario) =
+    s.Setup @ [ s.Act ]
+    |> List.scan (fun (state, _) m -> EditorApp.handle (toJson m) state) (let start = EditorApp.start () in start, JObject [ "view", EditorApp.view start ])
+    |> List.map (snd >> Json.field "view" >> Option.defaultValue JNull)
+
 /// Replays a scenario from the hosted start state; returns the final snapshot.
 let replay (s: Scenario) =
     let setupState = s.Setup |> List.fold (fun st m -> EditorApp.handle (toJson m) st |> fst) (EditorApp.start ())
@@ -184,6 +190,7 @@ let scenarios () : Scenario list =
     [ // selection and connection
       scenario "select node" [] sel
       scenario "select edge" [] selEdge
+      scenario "select-outline" [] (evk "select-outline" "node:prepare")
       scenario "select group" [] (evk "select" "group:lane-finance")
       scenario "select unreadable key" [] (evk "select" "bogus")
       scenario "select completes a connection" [ sel; ev "connect-start" ] (evk "select" "node:approve")
@@ -292,6 +299,8 @@ let scenarios () : Scenario list =
       scenario "reset-fill without selection" [] (ev "reset-fill")
       scenario "choose-style" [ sel ] (evk "choose-style" "decision-emphasis")
       scenario "choose-style none" [ evk "select" "node:budget-check" ] (evk "choose-style" "")
+      scenario "clear-style" [ evk "select" "node:budget-check" ] (ev "clear-style")
+      scenario "clear-style without selection" [] (ev "clear-style")
       scenario "choose-style without selection" [] (evk "choose-style" "decision-emphasis")
       // field definition
       scenario "draft-field-name" [] (evv "draft-field-name" "Risk")
@@ -333,6 +342,8 @@ let scenarios () : Scenario list =
       // lanes
       scenario "assign-lane" [ sel ] (evk "assign-lane" "lane-finance")
       scenario "assign-lane none" [ sel ] (evk "assign-lane" "")
+      scenario "clear-lane" [ sel ] (ev "clear-lane")
+      scenario "clear-lane without selection" [] (ev "clear-lane")
       scenario "assign-lane without selection" [] (evk "assign-lane" "lane-finance")
       // Layout pages
       scenario "add-page" [] (ev "add-page")
@@ -437,6 +448,7 @@ let scenarios () : Scenario list =
       scenario "export-brand echelon" [] (evk "export-brand" "echelon")
       scenario "export-page document with echelon brand" (withHeading @ [ evk "export-target" "document"; evk "export-brand" "echelon" ]) (ev "export-page")
       scenario "export-page falls back to first page" (withHeading @ [ ev "open-diagram" ]) (ev "export-page")
+      scenario "export-page with an item left out" (page1 @ [ evk "layout-add-component" "workflow" ]) (ev "export-page")
       scenario "export-page without pages" [] (ev "export-page")
       scenario "export-component" withHeading (evk "export-component" "page-1-heading|text")
       scenario "export-component gone" withHeading (evk "export-component" "page-1-nothing|text")
@@ -455,6 +467,7 @@ let scenarios () : Scenario list =
       scenario "effect icon assets complete" (List.take (iconsLoaded.Length - 1) iconsLoaded) (List.last iconsLoaded)
       scenario "effect icon asset with a tampered digest" (List.take (iconsLoaded.Length - 1) iconsLoaded) (http "icon-html:test-dot" 200 "<forma-icon></forma-icon>")
       scenario "icon-pick selected node" (iconsLoaded @ [ sel ]) (ev "icon-pick")
+      scenario "icon-pick-selected" (iconsLoaded @ [ sel ]) (ev "icon-pick-selected")
       scenario "icon-pick without selection" [] (ev "icon-pick")
       scenario "icon-pick layout item" withButton (evk "icon-pick" "page-1-button|label")
       scenario "icon-pick layout item without an icon property" withHeading (evk "icon-pick" "page-1-heading|text")

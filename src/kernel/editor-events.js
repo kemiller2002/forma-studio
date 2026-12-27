@@ -4,6 +4,7 @@
 // Every semantic event the Studio engine handles, by wire name (forma-studio#18).
 export const editorEvents = Object.freeze({
   select: "select", // Canvas
+  selectOutline: "select-outline", // Canvas
   clearSelection: "clear-selection", // Canvas
   toggleSelect: "toggle-select", // Canvas
   connectStart: "connect-start", // Canvas
@@ -43,10 +44,12 @@ export const editorEvents = Object.freeze({
   chooseFillPalette: "choose-fill-palette", // Inspector
   resetFill: "reset-fill", // Inspector
   chooseStyle: "choose-style", // Inspector
+  clearStyle: "clear-style", // Inspector
   mappingValue: "mapping-value", // Inspector
   mappingSlot: "mapping-slot", // Inspector
   createMappingRule: "create-mapping-rule", // Inspector
   assignLane: "assign-lane", // Inspector
+  clearLane: "clear-lane", // Inspector
   draftFieldName: "draft-field-name", // Definitions
   draftFieldType: "draft-field-type", // Definitions
   draftFieldOptions: "draft-field-options", // Definitions
@@ -92,6 +95,7 @@ export const editorEvents = Object.freeze({
   mergeCancel: "merge-cancel", // Review
   mergeApply: "merge-apply", // Review
   iconPick: "icon-pick", // Icons
+  iconPickSelected: "icon-pick-selected", // Icons
   iconSearch: "icon-search", // Icons
   iconChoose: "icon-choose", // Icons
   iconClear: "icon-clear", // Icons

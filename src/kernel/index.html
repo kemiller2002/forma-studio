@@ -210,7 +210,7 @@
         <p>Every item and connector, in canvas order. Choose one to select it without using the canvas.</p>
         <ol class="studio-list">
           <template data-each="outline" data-key="key">
-            <li class="studio-outline-row"><button type="button" data-event="select" data-bind-aria-current="current" data-text="text"></button><button type="button" class="studio-toggle" data-event="toggle-select" data-bind-aria-label="toggleLabel" data-bind-aria-pressed="inSelection">±</button></li>
+            <li class="studio-outline-row"><button type="button" data-event="select-outline" data-bind-aria-current="current" data-text="text"></button><button type="button" class="studio-toggle" data-event="toggle-select" data-bind-aria-label="toggleLabel" data-bind-aria-pressed="inSelection">±</button></li>
           </template>
         </ol>
       </nav>
@@ -301,7 +301,7 @@
             <template data-if="selectionIsNode">
               <div class="studio-icon-line">
                 <span data-text="nodeIconText"></span>
-                <button type="button" data-event="icon-pick">Choose icon</button>
+                <button type="button" data-event="icon-pick-selected">Choose icon</button>
               </div>
             </template>
             <template data-if="iconPickerNode">
@@ -331,7 +331,7 @@
                 <template data-each="lanes" data-key="key">
                   <button type="button" data-event="assign-lane" data-bind-aria-pressed="pressed" data-text="label"></button>
                 </template>
-                <button type="button" data-event="assign-lane">No lane</button>
+                <button type="button" data-event="clear-lane">No lane</button>
               </div>
             </template>
 
@@ -401,7 +401,7 @@
               <template data-each="styles" data-key="key">
                 <button type="button" data-event="choose-style" data-text="label"></button>
               </template>
-              <button type="button" data-event="choose-style">No style</button>
+              <button type="button" data-event="clear-style">No style</button>
             </div>
           </div>
         </template>

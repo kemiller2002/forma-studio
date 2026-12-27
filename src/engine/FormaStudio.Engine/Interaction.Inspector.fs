@@ -14,16 +14,6 @@ module internal InspectorInteraction =
         | [], _ -> status "Select an item first." state
         | _, None -> status "Choose a metadata field first." state
 
-    let private createMappingRule (state: EditorState) =
-        let p = EditorState.project state
-        match state.Field |> Option.bind (fun k -> ProjectOps.tryField k p), state.Drafts.MappingValue, state.Drafts.MappingSlot with
-        | Some({ Type = EnumField options } as field), Some value, Some slotKey ->
-            match options |> List.tryFind (fun o -> o.Id = value), Id.create<PaletteKind> slotKey with
-            | Some option, Ok slot -> run (EditorIntents.mappingRule p field option slot) (sprintf "Items whose %s is %s now take this fill." field.Name option.Label) state
-            | _ -> status "Choose a value and a palette slot." state
-        | Some _, _, _ -> status "Mappings work on choice fields: choose a value and a palette slot." state
-        | None, _, _ -> status "Choose a metadata field first." state
-
     let update (event: InspectorEvent) (args: EventArgs) (state: EditorState) : EditorState =
         let key, value = args.Key, args.Value
         match event with
@@ -52,18 +42,10 @@ module internal InspectorInteraction =
             match state.Session.Selection with
             | _ :: _ as targets -> run (AppearanceCmd(ResetOverride(targets, [ FillProperty ]))) "Fill override removed; the next layer shows through." state
             | [] -> status "Select an item first." state
-        | InspectorEvent.ChooseStyle ->
-            match EditorState.selectedRef state with
-            | Some target ->
-                let style = if key = "" then None else Id.create<StyleKind> key |> Result.toOption
-                run (AppearanceCmd(ApplyStyle([ target ], style))) (if style.IsSome then "Style applied." else "Style removed.") state
-            | None -> status "Select an item first." state
+        | InspectorEvent.ChooseStyle -> SelectionEdits.applyStyle key state
+        | InspectorEvent.ClearStyle -> SelectionEdits.applyStyle "" state
         | InspectorEvent.MappingValue -> { state with Drafts = { state.Drafts with MappingValue = Some key } }
         | InspectorEvent.MappingSlot -> { state with Drafts = { state.Drafts with MappingSlot = Some key } }
-        | InspectorEvent.CreateMappingRule -> createMappingRule state
-        | InspectorEvent.AssignLane ->
-            match EditorState.selectedNode state with
-            | Some node ->
-                let lane = if key = "" then None else Id.create<GroupKind> key |> Result.toOption
-                run (Flow(AssignLane(state.Diagram, node.Id, lane))) "Lane changed." state
-            | None -> status "Select an item to change its lane." state
+        | InspectorEvent.CreateMappingRule -> SelectionEdits.createMappingRule state
+        | InspectorEvent.AssignLane -> SelectionEdits.assignLane key state
+        | InspectorEvent.ClearLane -> SelectionEdits.assignLane "" state

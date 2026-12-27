@@ -1,0 +1,608 @@
+{
+  "doc": "What the F# engine projects to the editor page, and the events it accepts from it. view is generated from the engine (FORMA_STUDIO_UPDATE_GENERATED=1); events is maintained by hand. Checked against the engine by EditorViewContractTests and against the page by scripts/check-view-contract.mjs.",
+  "view": {
+    "canvasHeight": "number",
+    "canvasWidth": "number",
+    "changeCount": "string",
+    "changes": {
+      "list": {
+        "category": "string",
+        "key": "string",
+        "summary": "string"
+      }
+    },
+    "componentChoices": {
+      "list": {
+        "key": "string",
+        "label": "string"
+      }
+    },
+    "connectDisabled": "boolean",
+    "connecting": "boolean",
+    "densities": {
+      "list": {
+        "key": "string",
+        "label": "string"
+      }
+    },
+    "density": "string",
+    "diagramName": "string",
+    "draftFieldIsChoice": "boolean",
+    "draftFieldName": "string",
+    "draftFieldOptions": "string",
+    "draftSlotColor": "string",
+    "draftSlotName": "string",
+    "edgeLabels": {
+      "list": {
+        "key": "string",
+        "text": "string",
+        "x": "number",
+        "y": "number"
+      }
+    },
+    "edges": {
+      "list": {
+        "classes": "string",
+        "d": "string",
+        "key": "string",
+        "line": "string",
+        "stroke": "string"
+      }
+    },
+    "endpoints": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "pressed": "string",
+        "x": "number",
+        "y": "number"
+      }
+    },
+    "exportBrands": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "pressed": "string"
+      }
+    },
+    "exportCheckSummary": "string",
+    "exportChecks": {
+      "list": {
+        "key": "string",
+        "text": "string"
+      }
+    },
+    "exportEmpty": "boolean",
+    "exportFile": "string",
+    "exportInteractive": "string",
+    "exportOmitted": {
+      "list": {
+        "key": "string",
+        "text": "string"
+      }
+    },
+    "exportSummary": "string",
+    "exportTargets": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "pressed": "string"
+      }
+    },
+    "exportText": "string",
+    "fieldChoices": {
+      "list": {
+        "key": "string",
+        "label": "string"
+      }
+    },
+    "fieldChosen": "boolean",
+    "fieldHelp": "string",
+    "fieldIsEnum": "boolean",
+    "fieldName": "string",
+    "fieldScopes": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "pressed": "string"
+      }
+    },
+    "fieldTypes": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "pressed": "string"
+      }
+    },
+    "fields": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "pressed": "string"
+      }
+    },
+    "fillSource": "string",
+    "fillValue": "string",
+    "findingCount": "number",
+    "findings": {
+      "list": {
+        "key": "string",
+        "text": "string"
+      }
+    },
+    "flowCurrent": "string",
+    "flowHidden": "boolean",
+    "flowLabel": "string",
+    "flowVisible": "boolean",
+    "groups": {
+      "list": {
+        "accent": "string",
+        "fill": "string",
+        "foreground": "string",
+        "h": "number",
+        "key": "string",
+        "kind": "string",
+        "label": "string",
+        "stroke": "string",
+        "variant": "string",
+        "w": "number",
+        "x": "number",
+        "y": "number"
+      }
+    },
+    "hasSelection": "boolean",
+    "heightValue": "string",
+    "historyCount": "number",
+    "iconAvailability": "string",
+    "iconChoices": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "pressed": "string",
+        "src": "string"
+      }
+    },
+    "iconChoicesLabel": "string",
+    "iconClearDisabled": "boolean",
+    "iconCopyDisabled": "boolean",
+    "iconCurrent": "string",
+    "iconPickerLayout": "boolean",
+    "iconPickerNode": "boolean",
+    "iconQuery": "string",
+    "iconSearchDisabled": "boolean",
+    "iconTargetLabel": "string",
+    "kinds": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "pressed": "string"
+      }
+    },
+    "labelValue": "string",
+    "lanes": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "pressed": "string"
+      }
+    },
+    "layoutCheckSummary": "string",
+    "layoutChecks": {
+      "list": {
+        "key": "string",
+        "text": "string"
+      }
+    },
+    "layoutHidden": "boolean",
+    "layoutItems": {
+      "list": {
+        "choicesLabel": "string",
+        "exportLabel": "string",
+        "hasChoices": "boolean",
+        "iconLineHidden": "boolean",
+        "iconPickHidden": "boolean",
+        "iconPickLabel": "string",
+        "iconShown": "boolean",
+        "iconSrc": "string",
+        "iconText": "string",
+        "isHeading": "boolean",
+        "key": "string",
+        "kind": "string",
+        "label": "string",
+        "moveEarlierLabel": "string",
+        "moveLaterLabel": "string",
+        "notHeading": "boolean",
+        "place": "string",
+        "removeLabel": "string",
+        "text": "string",
+        "title": "string"
+      }
+    },
+    "layoutTargets": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "pressed": "string"
+      }
+    },
+    "layoutVisible": "boolean",
+    "mappingAvailable": "boolean",
+    "mappingSlots": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "pressed": "string"
+      }
+    },
+    "mappingValues": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "pressed": "string"
+      }
+    },
+    "mappings": {
+      "list": {
+        "key": "string",
+        "text": "string"
+      }
+    },
+    "mergeConflicts": {
+      "list": {
+        "blocking": "boolean",
+        "choosable": "boolean",
+        "key": "string",
+        "minePressed": "string",
+        "savedPressed": "string",
+        "text": "string"
+      }
+    },
+    "mergeIncoming": {
+      "list": {
+        "key": "string",
+        "text": "string"
+      }
+    },
+    "mergeOpen": "boolean",
+    "metadataRows": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "state": "string",
+        "text": "string"
+      }
+    },
+    "multiSelection": "boolean",
+    "noSelection": "boolean",
+    "nodeIconText": "string",
+    "nodes": {
+      "list": {
+        "accent": "string",
+        "classes": "string",
+        "fill": "string",
+        "foreground": "string",
+        "h": "number",
+        "iconShown": "boolean",
+        "iconSrc": "string",
+        "id": "string",
+        "key": "string",
+        "kind": "string",
+        "label": "string",
+        "m1Hidden": "boolean",
+        "m1Label": "string",
+        "m1Note": "string",
+        "m1NoteHidden": "boolean",
+        "m1State": "string",
+        "m1Value": "string",
+        "m2Hidden": "boolean",
+        "m2Label": "string",
+        "m2Note": "string",
+        "m2NoteHidden": "boolean",
+        "m2State": "string",
+        "m2Value": "string",
+        "m3Hidden": "boolean",
+        "m3Label": "string",
+        "m3Note": "string",
+        "m3NoteHidden": "boolean",
+        "m3State": "string",
+        "m3Value": "string",
+        "m4Hidden": "boolean",
+        "m4Label": "string",
+        "m4Note": "string",
+        "m4NoteHidden": "boolean",
+        "m4State": "string",
+        "m4Value": "string",
+        "name": "string",
+        "pressed": "string",
+        "shape": "string",
+        "stroke": "string",
+        "w": "number",
+        "x": "number",
+        "y": "number"
+      }
+    },
+    "outline": {
+      "list": {
+        "current": "string",
+        "inSelection": "string",
+        "key": "string",
+        "ref": "string",
+        "text": "string",
+        "toggleLabel": "string"
+      }
+    },
+    "pageName": "string",
+    "pages": {
+      "list": {
+        "current": "string",
+        "key": "string",
+        "label": "string"
+      }
+    },
+    "palette": {
+      "list": {
+        "key": "string",
+        "label": "string"
+      }
+    },
+    "paletteRows": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "uses": "string",
+        "value": "string"
+      }
+    },
+    "profileName": "string",
+    "reconnecting": "boolean",
+    "redoDisabled": "boolean",
+    "selectedKind": "string",
+    "selectedLabel": "string",
+    "selectionCount": "number",
+    "selectionIsNode": "boolean",
+    "snapPressed": "string",
+    "status": "string",
+    "strokeSource": "string",
+    "styleName": "string",
+    "styles": {
+      "list": {
+        "key": "string",
+        "label": "string"
+      }
+    },
+    "templateChosen": "boolean",
+    "templateDescription": "string",
+    "templatePlan": {
+      "list": {
+        "key": "string",
+        "text": "string"
+      }
+    },
+    "templates": {
+      "list": {
+        "key": "string",
+        "label": "string",
+        "pressed": "string"
+      }
+    },
+    "undoDisabled": "boolean",
+    "viewBox": "string",
+    "widthValue": "string",
+    "workflowCount": "string",
+    "workflowDocument": "string",
+    "workflowDownloadDisabled": "boolean",
+    "workflowFile": "string",
+    "workflowHidden": "boolean",
+    "workflowNone": "boolean",
+    "workflowRevision": "string",
+    "workflows": {
+      "list": {
+        "current": "string",
+        "file": "string",
+        "key": "string",
+        "label": "string",
+        "validity": "string"
+      }
+    },
+    "workflowsCurrent": "string",
+    "zoomFactor": "string",
+    "zoomInDisabled": "boolean",
+    "zoomLabel": "string",
+    "zoomOutDisabled": "boolean"
+  },
+  "events": {
+    "select": {
+      "item": "nodes"
+    },
+    "select-outline": {
+      "item": "outline"
+    },
+    "toggle-select": {
+      "item": "outline"
+    },
+    "connect-start": {},
+    "cancel": {},
+    "choose-kind": {
+      "item": "kinds"
+    },
+    "add-node": {},
+    "set-label": {
+      "value": true
+    },
+    "delete": {},
+    "move-left": {},
+    "move-right": {},
+    "move-up": {},
+    "move-down": {},
+    "gesture-move": {
+      "value": true
+    },
+    "gesture-resize": {
+      "value": true
+    },
+    "set-width": {
+      "value": true
+    },
+    "set-height": {
+      "value": true
+    },
+    "reconnect-end": {
+      "item": "endpoints"
+    },
+    "gesture-reconnect": {
+      "value": true
+    },
+    "zoom-in": {},
+    "zoom-out": {},
+    "zoom-reset": {},
+    "toggle-snap": {},
+    "align-left": {},
+    "align-top": {},
+    "distribute-horizontally": {},
+    "copy-selection": {},
+    "choose-template": {
+      "item": "templates"
+    },
+    "insert-template": {},
+    "undo": {},
+    "redo": {},
+    "choose-field": {
+      "item": "fields"
+    },
+    "set-field-value": {
+      "value": true
+    },
+    "set-field-option": {
+      "item": "fieldChoices"
+    },
+    "set-field-unknown": {},
+    "clear-field": {},
+    "set-fill": {
+      "value": true
+    },
+    "choose-fill-palette": {
+      "item": "palette"
+    },
+    "reset-fill": {},
+    "choose-style": {
+      "item": "styles"
+    },
+    "clear-style": {},
+    "mapping-value": {
+      "item": "mappingValues"
+    },
+    "mapping-slot": {
+      "item": "mappingSlots"
+    },
+    "create-mapping-rule": {},
+    "assign-lane": {
+      "item": "lanes"
+    },
+    "clear-lane": {},
+    "draft-field-name": {
+      "value": true
+    },
+    "draft-field-type": {
+      "item": "fieldTypes"
+    },
+    "draft-field-options": {
+      "value": true
+    },
+    "draft-field-scope": {
+      "item": "fieldScopes"
+    },
+    "create-field": {},
+    "draft-slot-name": {
+      "value": true
+    },
+    "draft-slot-color": {
+      "value": true
+    },
+    "create-slot": {},
+    "delete-slot": {
+      "item": "paletteRows"
+    },
+    "materialize-slot": {
+      "item": "paletteRows"
+    },
+    "add-page": {},
+    "open-page": {
+      "item": "pages"
+    },
+    "open-diagram": {},
+    "layout-add-heading": {},
+    "layout-set-text": {
+      "item": "layoutItems",
+      "value": true
+    },
+    "layout-target": {
+      "item": "layoutTargets"
+    },
+    "layout-add-component": {
+      "item": "componentChoices"
+    },
+    "layout-move-up": {
+      "item": "layoutItems"
+    },
+    "layout-move-down": {
+      "item": "layoutItems"
+    },
+    "layout-density": {
+      "item": "densities"
+    },
+    "layout-set-property": {},
+    "layout-remove": {
+      "item": "layoutItems"
+    },
+    "open-workflows": {},
+    "workflow-new": {},
+    "workflow-opened": {
+      "value": true
+    },
+    "workflow-changed": {
+      "value": true
+    },
+    "workflow-select": {
+      "item": "workflows"
+    },
+    "workflow-save": {},
+    "workflow-load": {},
+    "export-target": {
+      "item": "exportTargets"
+    },
+    "export-interactive": {},
+    "export-brand": {
+      "item": "exportBrands"
+    },
+    "export-page": {},
+    "export-component": {
+      "item": "layoutItems"
+    },
+    "export-workflow": {},
+    "copy-export": {},
+    "save": {},
+    "load": {},
+    "check-saved": {},
+    "merge-take-saved": {
+      "item": "mergeConflicts"
+    },
+    "merge-keep-mine": {
+      "item": "mergeConflicts"
+    },
+    "merge-cancel": {},
+    "merge-apply": {},
+    "icon-pick": {
+      "item": "layoutItems"
+    },
+    "icon-pick-selected": {},
+    "icon-search": {
+      "value": true
+    },
+    "icon-choose": {
+      "item": "iconChoices"
+    },
+    "icon-clear": {},
+    "icon-copy": {},
+    "icon-close": {}
+  }
+}

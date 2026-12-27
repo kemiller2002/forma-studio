@@ -66,6 +66,9 @@ jobs:
       - name: Test F# engine (commands, history, persistence, appearance, disclosure)
         run: dotnet run --project tests/FormaStudio.Engine.Tests/FormaStudio.Engine.Tests.fsproj -c Release
 
+      - name: Check the editor page against its view contract
+        run: npm run view:check
+
       - name: HTML export is deterministic (reference designs, workflows)
         run: npm run html:check
 

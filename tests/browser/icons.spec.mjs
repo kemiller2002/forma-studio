@@ -49,7 +49,7 @@ const tabTo = async (page, target, limit = 80) => {
   throw new Error("not reachable with Tab");
 };
 
-const structureItem = (page, text) => page.getByRole("navigation", { name: "Structure" }).locator("button[data-event=select]").filter({ hasText: text });
+const structureItem = (page, text) => page.getByRole("navigation", { name: "Structure" }).locator("button[data-event=select-outline]").filter({ hasText: text });
 
 test.beforeEach(async ({ page }) => {
   page.on("console", (message) => {

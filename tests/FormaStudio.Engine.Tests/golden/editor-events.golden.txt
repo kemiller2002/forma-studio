@@ -34,6 +34,22 @@ project: 399cbfd55e4ef174
 view: 3c1486c28108cf73
 effects: []\n
 
+## select-outline
+status: Selected.
+history: undo=0 redo=0
+selection: node:prepare
+pending: none
+surface: page=- workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: 399cbfd55e4ef174
+view: e5257047be5634eb
+effects: []\n
+
 ## select group
 status: Selected.
 history: undo=0 redo=0
@@ -1634,6 +1650,38 @@ project: 463ad637ffad10bf
 view: d58b85cf7c3a127e
 effects: []\n
 
+## clear-style
+status: Style removed.
+history: undo=1 redo=0
+selection: node:budget-check
+pending: none
+surface: page=- workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: 463ad637ffad10bf
+view: d58b85cf7c3a127e
+effects: []\n
+
+## clear-style without selection
+status: Select an item first.
+history: undo=0 redo=0
+selection: 
+pending: none
+surface: page=- workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: 399cbfd55e4ef174
+view: 20c6e0a60d48f204
+effects: []\n
+
 ## choose-style without selection
 status: Select an item first.
 history: undo=0 redo=0
@@ -2192,6 +2240,38 @@ review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: bcf3559321020124
 view: e938c10a235f9b3c
+effects: []\n
+
+## clear-lane
+status: Lane changed. Responsibility for 'Prepare request' changes from Requester to no lane.
+history: undo=1 redo=0
+selection: node:prepare
+pending: none
+surface: page=- workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: bcf3559321020124
+view: e938c10a235f9b3c
+effects: []\n
+
+## clear-lane without selection
+status: Select an item to change its lane.
+history: undo=0 redo=0
+selection: 
+pending: none
+surface: page=- workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: 399cbfd55e4ef174
+view: fd57b6cff14b6658
 effects: []\n
 
 ## assign-lane without selection
@@ -3778,6 +3858,22 @@ project: 904485c9832ded8b
 view: fb38b7831b13628b
 effects: []\n
 
+## export-page with an item left out
+status: Exported page-1; 1 item(s) were left out (listed below).
+history: undo=2 redo=0
+selection: 
+pending: none
+surface: page=page-1 workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=d9578b723fca2578 omitted=1 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: f55f15e169ef9e99
+view: fd2907d062ed531b
+effects: []\n
+
 ## export-page without pages
 status: Add a Layout page to export it.
 history: undo=0 redo=0
@@ -4003,6 +4099,22 @@ view: c8694767be7e638f
 effects: []\n
 
 ## icon-pick selected node
+status: Icon picker opened. Choose an icon below.
+history: undo=0 redo=0
+selection: node:prepare
+pending: none
+surface: page=- workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=diagram:purchase-request/node:prepare query=
+project: 399cbfd55e4ef174
+view: ac22554aa5157049
+effects: []\n
+
+## icon-pick-selected
 status: Icon picker opened. Choose an icon below.
 history: undo=0 redo=0
 selection: node:prepare

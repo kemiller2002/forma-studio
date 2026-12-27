@@ -36,7 +36,7 @@ for (const colorScheme of ["light", "dark"]) {
       await page.waitForFunction(() => document.documentElement.dataset.studioReady === "true");
       await expect(page.locator(".forma-diagram__canvas .forma-diagram-node")).toHaveCount(7);
       expect(await audit(page)).toEqual([]);
-      await page.getByRole("navigation", { name: "Structure" }).locator("button[data-event=select]").filter({ hasText: "Activity: Approve spend" }).click();
+      await page.getByRole("navigation", { name: "Structure" }).locator("button[data-event=select-outline]").filter({ hasText: "Activity: Approve spend" }).click();
       await expect(page.locator(".forma-diagram__canvas .studio-selected")).toHaveCount(1);
       expect(await audit(page)).toEqual([]);
     });
