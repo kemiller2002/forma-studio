@@ -37,9 +37,9 @@ const emitReconnect = (root, end, nodeId) => emit(root, editorEvents.gestureReco
 
 const minimumSize = 24;
 // Pointer deltas are screen pixels; the engine works in logical units.
-const zoomOf = (element) => Number(element.closest(".forma-diagram__canvas")?.dataset.zoom) || 1;
-// The engine projects each node's logical geometry as data-x/-y/-w/-h.
-const logical = (node, name) => Number(node.dataset[name]) || 0;
+const zoomOf = (element) => Number(element.closest(".forma-diagram__canvas")?.dataset.formaDiagramZoom) || 1;
+// The engine projects each node's logical geometry as data-forma-diagram-x/-y/-w/-h.
+const logical = (node, name) => Number(node.dataset[`formaDiagram${name.toUpperCase()}`]) || 0;
 const guideReach = 6;
 
 const rectOf = (node) => ({
@@ -66,18 +66,18 @@ const alignmentFor = (drag, dx, dy) => {
 
 const showGuides = (canvas, { alignX, alignY }) => {
   const guide = (axis, line) => {
-    const element = canvas.querySelector(`.studio-guide[data-axis="${axis}"]`) ?? canvas.appendChild(Object.assign(document.createElement("div"), { className: "studio-guide", ariaHidden: "true" }));
-    element.dataset.axis = axis;
+    const element = canvas.querySelector(`.forma-diagram-guide[data-forma-axis="${axis}"]`) ?? canvas.appendChild(Object.assign(document.createElement("div"), { className: "forma-diagram-guide", ariaHidden: "true" }));
+    element.dataset.formaAxis = axis;
     element.hidden = line === undefined;
-    if (line !== undefined) element.style.setProperty("--studio-guide", `${line}px`);
+    if (line !== undefined) element.style.setProperty("--forma-diagram-guide", `${line}px`);
   };
   guide("x", alignX?.line);
   guide("y", alignY?.line);
 };
-const clearGuides = (canvas) => canvas?.querySelectorAll(".studio-guide").forEach((g) => g.remove());
+const clearGuides = (canvas) => canvas?.querySelectorAll(".forma-diagram-guide").forEach((g) => g.remove());
 
 const nodeOf = (target) => target instanceof Element ? target.closest(".forma-diagram__canvas .forma-diagram-node[data-node-id]") : null;
-const endpointOf = (target) => target instanceof Element ? target.closest(".studio-endpoint") : null;
+const endpointOf = (target) => target instanceof Element ? target.closest('[data-forma-handle="endpoint"]') : null;
 
 export const installGestures = (root = document) => {
   let drag = null;
@@ -92,7 +92,7 @@ export const installGestures = (root = document) => {
     }
     const node = nodeOf(event.target);
     if (!node || event.button !== 0) return;
-    const resizing = event.target instanceof Element && event.target.classList.contains("studio-resize-handle");
+    const resizing = event.target instanceof Element && event.target.dataset.formaHandle === "resize";
     const canvas = node.closest(".forma-diagram__canvas");
     const guided = !resizing && canvas?.dataset.snap !== "true";
     const others = guided ? [...canvas.querySelectorAll(".forma-diagram-node[data-node-id]")].filter((n) => n !== node).map(rectOf) : [];
@@ -113,12 +113,12 @@ export const installGestures = (root = document) => {
     const dx = screenDx / zoom;
     const dy = screenDy / zoom;
     drag.moved = true;
-    drag.node.classList.add("studio-dragging");
+    drag.node.dataset.formaDragging = "true";
     if (drag.endpoint) {
-      drag.node.style.translate = `calc(-50% + ${dx}px) calc(-50% + ${dy}px)`;
+      drag.node.style.translate = `${dx}px ${dy}px`;
     } else if (drag.resizing) {
-      drag.node.style.setProperty("--studio-preview-w", `${Math.max(minimumSize, drag.w + dx)}px`);
-      drag.node.style.setProperty("--studio-preview-h", `${Math.max(minimumSize, drag.h + dy)}px`);
+      drag.node.style.setProperty("--forma-diagram-w", `${Math.max(minimumSize, drag.w + dx)}px`);
+      drag.node.style.setProperty("--forma-diagram-h", `${Math.max(minimumSize, drag.h + dy)}px`);
     } else if (drag.guided) {
       const aligned = alignmentFor(drag, dx, dy);
       showGuides(drag.canvas, aligned);
@@ -134,10 +134,10 @@ export const installGestures = (root = document) => {
     const { node, id, x, y, moved, resizing, w, h, endpoint } = current;
     clearGuides(current.canvas);
     drag = null;
-    node.classList.remove("studio-dragging");
+    delete node.dataset.formaDragging;
     node.style.translate = "";
-    node.style.removeProperty("--studio-preview-w");
-    node.style.removeProperty("--studio-preview-h");
+    node.style.removeProperty("--forma-diagram-w");
+    node.style.removeProperty("--forma-diagram-h");
     if (!moved) return;
     suppressClick = true;
     const zoom = zoomOf(node);

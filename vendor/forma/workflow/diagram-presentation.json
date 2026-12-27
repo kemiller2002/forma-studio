@@ -1,22 +1,22 @@
 {
   "schemaVersion": "1.0.0",
   "contract": "forma.diagram-presentation",
-  "contractVersion": "2.1.0",
+  "contractVersion": "2.2.0",
   "stylesheet": "components.css",
   "decision": "docs/decisions/ADR-0004-diagram-presentation-boundary.md",
   "requirements": "requirements/OBJECT-METADATA-AND-DIAGRAM-PRESENTATION.md",
   "ownership": {
-    "forma": ["surface", "node", "group", "connector", "connectorLabel", "marker", "relations", "legend", "valueState", "port", "status", "description", "membership"],
+    "forma": ["surface", "node", "group", "connector", "connectorLabel", "marker", "relations", "legend", "valueState", "port", "status", "description", "membership", "icon", "wireLayer", "editingAffordances"],
     "consumer": ["geometry", "routing", "semanticKind", "metadataValues", "metadataVisibility", "namedStyles", "paletteSlots", "metadataMappings", "appearancePrecedence", "membership", "portPlacement", "statusValues"],
-    "editorOnly": ["selection", "handles", "guides", "routePreview", "marquee", "dragTargets", "connectionTargets", "minimap", "validationOverlay"],
-    "editorOnlyRule": "Editor-only adorners never use forma-diagram* classes and never appear in exported output."
+    "editorOnly": ["selectionBehavior", "dragging", "routePreview", "marquee", "dragTargets", "connectionTargets", "minimap", "validationOverlay"],
+    "editorOnlyRule": "Forma paints the affordances under \"editing\" when the figure has data-forma-editing. Every other adorner is the editor's own and never uses forma-diagram* classes. Exported output carries neither data-forma-editing nor handles nor guides."
   },
   "elements": {
-    "surface": { "element": "figure", "class": "forma-diagram", "parts": { "viewport": "forma-diagram__viewport", "canvas": "forma-diagram__canvas", "wires": "forma-diagram__wires" } },
+    "surface": { "element": "figure", "class": "forma-diagram", "parts": { "viewport": "forma-diagram__viewport", "canvas": "forma-diagram__canvas", "wires": "forma-diagram__wires", "wireLayer": "forma-diagram__wire-layer" } },
     "node": {
       "element": "article",
       "class": "forma-diagram-node",
-      "regions": { "kind": "forma-diagram-node__kind", "label": "forma-diagram-node__label", "description": "forma-diagram-node__description", "metadata": "forma-diagram-node__meta" },
+      "regions": { "icon": "forma-diagram-node__icon", "kind": "forma-diagram-node__kind", "label": "forma-diagram-node__label", "description": "forma-diagram-node__description", "metadata": "forma-diagram-node__meta" },
       "statusAttribute": "data-forma-status",
       "statusCues": { "active": "outer ring", "blocked": "double border", "failed": "double border", "skipped": "dashed border", "cancelled": "dashed border", "pending": "dotted border", "waiting": "dotted border" },
       "statusRule": "Status is text in the node metadata (dt Status, dd label). data-forma-status selects only a secondary non-colour cue; other values render no cue.",
@@ -72,6 +72,28 @@
     "connectorStroke": { "customProperty": "--forma-diagram-connector-stroke", "appliesTo": ["connector"], "syntax": "color", "default": { "connector": "--forma-color-border-functional" }, "contrast": "consumer" },
     "connectorWidth": { "customProperty": "--forma-diagram-connector-width", "appliesTo": ["connector"], "syntax": "number", "range": [1, 8], "default": { "connector": "2" } }
   },
+  "editing": {
+    "optInAttribute": "data-forma-editing",
+    "optInOn": "surface",
+    "media": "screen",
+    "rule": "State is an attribute the application's engine owns; Forma paints it and provides no behavior.",
+    "states": {
+      "selected": { "attributes": { "aria-pressed": "true", "data-forma-selected": "true" }, "appliesTo": ["node", "group", "connector"], "note": "aria-pressed on a node button; data-forma-selected on a connector, a group or any other element." },
+      "connectionSource": { "attributes": { "data-forma-connecting": "source" }, "appliesTo": ["node"] },
+      "dragging": { "attributes": { "data-forma-dragging": "true" }, "appliesTo": ["node", "handle"], "preview": "inline translate, or inline --forma-diagram-w and --forma-diagram-h while resizing" }
+    },
+    "handle": { "class": "forma-diagram-handle", "kindAttribute": "data-forma-handle", "kinds": { "resize": "span, aria-hidden, child of a node or group; shown while it is selected", "endpoint": "button with a name and aria-pressed, child of the canvas; geometry x, y" }, "target": "44px on screen at any zoom" },
+    "guide": { "class": "forma-diagram-guide", "axisAttribute": "data-forma-axis", "axes": ["x", "y"], "position": "--forma-diagram-guide" }
+  },
+  "projectionAttributes": {
+    "rule": "data-forma-diagram-<name> sets --forma-diagram-<name> on the same element, for renderers that may not write inline styles. An inline property wins. Empty or invalid values restore the Forma default.",
+    "length": ["x", "y", "w", "h", "canvas-w", "canvas-h"],
+    "number": ["zoom", "connector-width"],
+    "color": ["fill", "stroke", "accent", "foreground", "connector-stroke"],
+    "lengthSyntax": "plain number of canvas px",
+    "colorSyntax": "a CSS color, or a token reference written var(--forma-color-...)",
+    "pairedForeground": "Without an authored foreground, a #rrggbb fill takes fixed near-black text, and a secondary or inverse surface token takes its paired text token."
+  },
   "geometryProperties": {
     "x": "--forma-diagram-x",
     "y": "--forma-diagram-y",
@@ -80,6 +102,8 @@
     "canvasWidth": "--forma-diagram-canvas-w",
     "canvasHeight": "--forma-diagram-canvas-h",
     "portOffset": "--forma-diagram-port-offset",
+    "zoom": "--forma-diagram-zoom",
+    "guide": "--forma-diagram-guide",
     "unit": "px",
     "unitNote": "Any CSS length is accepted. Forma.Workflow emits rem (1rem = 16 canvas px), so diagram geometry scales with enlarged text (LCE-001).",
     "axes": "physical (does not mirror in right-to-left documents)"

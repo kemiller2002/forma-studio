@@ -191,7 +191,7 @@ let exportTests =
       test "Fragments declare their assets; documents are complete and link exactly the declared assets" (fun () ->
           let p, lib = designs (), workflowLibrary ()
           let fragment = HtmlExport.page HtmlExport.defaults lib (pageOf p "application")
-          expect (fragment.Html.StartsWith "<!-- Requires @echelon-foundry/design-system@0.4.0/tokens.css") fragment.Html
+          expect (fragment.Html.StartsWith "<!-- Requires @echelon-foundry/design-system@2.2.0/tokens.css") fragment.Html
           let doc = HtmlExport.page { HtmlExport.defaults with Target = HtmlDocument; FormaBase = "/assets/forma/"; Brand = Some "example-harbor" } lib (pageOf p "application")
           for part in [ "<!doctype html>"; "<html lang=\"en\" data-forma-brand=\"example-harbor\">"; "<meta charset=\"utf-8\">"; "<meta name=\"viewport\""; "<title>Crew scheduling</title>"; "<main>"
                         "href=\"/assets/forma/components.css\""; "href=\"/assets/forma/brands/example-harbor.css\"" ] do

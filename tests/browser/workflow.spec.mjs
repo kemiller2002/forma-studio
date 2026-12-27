@@ -28,18 +28,18 @@ test("external producer -> Forma validation -> Studio open -> Studio edit -> sav
   // 3. Studio opens the file as a first-class document.
   await openStudio(page);
   await page.locator("#workflow-file").setInputFiles(produced);
-  await expect(page.locator(".studio-status")).toContainText("Opened Mission handoff");
+  await expect(page.locator("main > [role=status]")).toContainText("Opened Mission handoff");
   await expect(component(page).locator(".forma-workflow-editor")).toBeVisible();
   // 4. Studio edits it through the public component.
   await component(page).locator(".forma-workflow-editor__list button", { hasText: "Task: Handoff checklist" }).click();
   const name = component(page).getByLabel("Name", { exact: true });
   await name.fill("Handoff checklist (rev 2)");
   await name.press("Tab");
-  await expect(page.locator(".studio-status")).toContainText("change kept");
+  await expect(page.locator("main > [role=status]")).toContainText("change kept");
   await component(page).getByRole("button", { name: "Add step" }).click();
-  await expect(page.locator(".studio-status")).toContainText("change kept");
+  await expect(page.locator("main > [role=status]")).toContainText("change kept");
   await component(page).getByRole("button", { name: "Arrange" }).click();
-  await expect(page.locator(".studio-status")).toContainText("change kept");
+  await expect(page.locator("main > [role=status]")).toContainText("change kept");
   // 5. Save the file.
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download file" }).click()]);
   expect(download.suggestedFilename()).toBe("mission-handoff.forma-workflow.json");
@@ -77,15 +77,15 @@ test("a workflow persists in the browser and reopens unchanged", async ({ page }
   await openStudio(page);
   await page.getByRole("button", { name: "New workflow" }).click();
   await component(page).getByRole("button", { name: "Add step" }).click();
-  await expect(page.locator(".studio-status")).toContainText("change kept");
+  await expect(page.locator("main > [role=status]")).toContainText("change kept");
   const before = await component(page).evaluate((el) => el.getWorkflow());
   await page.getByRole("button", { name: "Save workflows in browser" }).click();
-  await expect(page.locator(".studio-status")).toContainText("Saved 1 workflow");
+  await expect(page.locator("main > [role=status]")).toContainText("Saved 1 workflow");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-studio-workflow-ready", "true", { timeout: 60_000 });
   await page.getByRole("button", { name: /^Workflows/ }).click();
   await page.getByRole("button", { name: "Open saved workflows" }).click();
-  await expect(page.locator(".studio-status")).toContainText("Opened 1 saved workflow");
+  await expect(page.locator("main > [role=status]")).toContainText("Opened 1 saved workflow");
   await expect(component(page).locator("article[data-fw-key='node:task-1']")).toBeVisible();
   expect(await component(page).evaluate((el) => el.getWorkflow())).toEqual(before);
 });
@@ -108,8 +108,8 @@ test("Studio exports the current workflow as Forma HTML with no script", async (
   expect(interactive).toContain('<script type="module" src="node_modules/@echelon-foundry/forma-workflow/dist/forma-workflow.js"></script>');
   // The document may name its producer in provenance; no Studio class, asset or path may appear.
   expect(interactive).not.toMatch(/studio-|studio\.css|forma-studio\//i);
-  // The runtime the pinned Forma.Workflow declares (Render.workflowPackageVersion, 1.2.0 in Forma v1.0.1).
-  await expect(page.locator("p", { hasText: "@echelon-foundry/forma-workflow@1.2.0/forma-workflow.js" })).toBeVisible();
+  // The runtime the pinned Forma.Workflow declares (Render.workflowPackageVersion, 2.1.0 in Forma 2.2.0).
+  await expect(page.locator("p", { hasText: "@echelon-foundry/forma-workflow@2.1.0/forma-workflow.js" })).toBeVisible();
 });
 
 test("the Echelon export brand declares and links the released Echelon theme, and the export renders with it", async ({ page }) => {
@@ -151,7 +151,7 @@ test("the workflow surface is keyboard operable and passes automated accessibili
   await item.focus();
   await page.keyboard.press("Enter");
   await item.press("ArrowRight");
-  await expect(page.locator(".studio-status")).toContainText("change kept");
+  await expect(page.locator("main > [role=status]")).toContainText("change kept");
   const result = await new AxeBuilder({ page }).include("#studio-workflow").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   expect(result.violations.map((v) => v.id)).toEqual([]);
 });
@@ -162,11 +162,11 @@ test("on a phone-sized touch screen the workflow surface needs no drag and does 
   await openStudio(page);
   await page.getByRole("button", { name: "New workflow" }).tap();
   await component(page).getByRole("button", { name: "Add step" }).tap();
-  await expect(page.locator(".studio-status")).toContainText("change kept");
+  await expect(page.locator("main > [role=status]")).toContainText("change kept");
   await component(page).locator(".forma-workflow-editor__list button", { hasText: "Start: Start" }).tap();
   await component(page).getByRole("button", { name: "Connect", exact: true }).first().tap();
   await component(page).locator(".forma-workflow-editor__list button", { hasText: "Task: New task" }).tap();
-  await expect(page.locator(".studio-status")).toContainText("change kept");
+  await expect(page.locator("main > [role=status]")).toContainText("change kept");
   // The mobile contract: no page-level horizontal scrolling (the canvas scrolls inside its own region).
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);

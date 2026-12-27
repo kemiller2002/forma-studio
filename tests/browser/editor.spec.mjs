@@ -14,8 +14,8 @@ const node = (page, label) => page.locator(".forma-diagram__canvas .forma-diagra
 const structure = (page) => page.getByRole("navigation", { name: "Structure" });
 const outlineItem = (page, text) => structure(page).locator("button[data-event=select-outline]").filter({ hasText: text });
 const status = (page) => page.getByRole("status");
-// Geometry and colors arrive as data-* values that studio-projection.css maps onto
-// Forma's custom properties (Limen 0.7.0 refuses inline style): read what CSS computed.
+// Geometry and colors arrive as data-forma-diagram-* values that Forma reads into its
+// own custom properties (Limen 0.7.0 refuses inline style): read what CSS computed.
 const computed = (locator, name) => locator.evaluate((el, property) => getComputedStyle(el).getPropertyValue(property).trim(), name);
 const position = async (locator) => ({ x: parseInt(await computed(locator, "--forma-diagram-x")), y: parseInt(await computed(locator, "--forma-diagram-y")) });
 
@@ -44,8 +44,8 @@ test("the sample renders with Forma contracts and hides source-only metadata on 
   await expect(page.locator(".forma-diagram__canvas")).not.toContainText("CC-7731");
   await expect(page.locator(".forma-diagram__canvas")).not.toContainText("Cost center");
   await expect(node(page, "Within budget?")).toHaveAttribute("data-forma-shape", "diamond");
-  const adornerClasses = await page.locator(".forma-diagram__canvas [class*='studio-']").evaluateAll((els) => els.map((el) => el.getAttribute("class")));
-  expect(adornerClasses.every((c) => !/\bforma-diagram-(?!node|connector)\S*studio/.test(c))).toBe(true);
+  const foreign = await page.locator("body [class]").evaluateAll((els) => els.flatMap((el) => [...el.classList]).filter((c) => !c.startsWith("forma-")));
+  expect(foreign, "every class on the page is Forma's").toEqual([]);
 });
 
 test("the Structure list selects without the canvas and the inspector renames through a command", async ({ page }) => {
@@ -129,14 +129,14 @@ test("fill color accepts text entry, records its source and resets to the next l
   const fill = page.getByLabel("Fill color (#rrggbb)");
   await fill.fill("#FFE0B2");
   await fill.press("Tab");
-  await expect(node(page, "Request submitted")).toHaveAttribute("data-fill", "#ffe0b2");
+  await expect(node(page, "Request submitted")).toHaveAttribute("data-forma-diagram-fill", "#ffe0b2");
   await expect.poll(() => computed(node(page, "Request submitted"), "--forma-diagram-fill")).toBe("rgb(255, 224, 178)");
   await expect(page.locator("#inspector-fill-source")).toContainText("literal #ffe0b2 (set on this item)");
   await fill.fill("teal-ish");
   await fill.press("Tab");
   await expect(status(page)).toContainText("Not changed");
   await page.getByRole("button", { name: "Reset fill" }).click();
-  await expect(node(page, "Request submitted")).toHaveAttribute("data-fill", "");
+  await expect(node(page, "Request submitted")).toHaveAttribute("data-forma-diagram-fill", "");
   await expect.poll(() => computed(node(page, "Request submitted"), "--forma-diagram-fill")).toBe("");
 });
 
@@ -195,7 +195,7 @@ test("an ordinary user defines a choice field, sets it and colors by it without 
   // Prepare request keeps its authored highlight: an override beats a mapping.
   await expect(page.locator("#inspector-fill-source")).toContainText("set on this item");
   await page.getByRole("button", { name: "Reset fill" }).click();
-  await expect(node(page, "Prepare request")).toHaveAttribute("data-fill", "#fbd3e9");
+  await expect(node(page, "Prepare request")).toHaveAttribute("data-forma-diagram-fill", "#fbd3e9");
   await expect.poll(() => computed(node(page, "Prepare request"), "--forma-diagram-fill")).toBe("rgb(251, 211, 233)");
   await expect(page.locator("#inspector-fill-source")).toContainText("Risk level is High");
 });
@@ -208,7 +208,7 @@ test("an in-use palette slot cannot be deleted silently; materializing keeps the
   await expect(page.getByRole("status")).toContainText("Not changed");
   await row.getByRole("button", { name: "Delete, keep colors" }).click();
   await expect(page.getByRole("list", { name: "Palette slots" })).not.toContainText("Author highlight");
-  await expect(node(page, "Prepare request")).toHaveAttribute("data-fill", "#efe6fb");
+  await expect(node(page, "Prepare request")).toHaveAttribute("data-forma-diagram-fill", "#efe6fb");
   await expect.poll(() => computed(node(page, "Prepare request"), "--forma-diagram-fill")).toBe("rgb(239, 230, 251)");
 });
 
@@ -236,8 +236,8 @@ test("forced colors keep selection and boundaries visible", async ({ page }) => 
   await page.emulateMedia({ forcedColors: "active" });
   await outlineItem(page, "Activity: Approve spend").click();
   const selected = node(page, "Approve spend");
-  await expect(selected).toHaveClass(/studio-selected/);
-  expect(await selected.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe("dashed");
+  await expect(selected).toHaveAttribute("aria-pressed", "true");
+  expect(await selected.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe("solid");
   expect(await node(page, "Prepare request").evaluate((el) => getComputedStyle(el).borderTopStyle)).toBe("solid");
 });
 
@@ -247,7 +247,7 @@ test("multi-selection edits metadata atomically, shows mixed values and arranges
   await structure(page).getByRole("button", { name: "Add Revise request to selection" }).click();
   await structure(page).getByRole("button", { name: "Add Issue purchase order to selection" }).click();
   await expect(status(page)).toHaveText("3 selected.");
-  await expect(page.locator(".studio-meta")).toContainText("Mixed");
+  await expect(page.locator(".forma-key-value-list")).toContainText("Mixed");
   const before = await history(page).textContent();
   await page.getByRole("group", { name: "Field to edit" }).getByRole("button", { name: "Status" }).click();
   await page.getByRole("group", { name: "Value", exact: true }).getByRole("button", { name: "Done" }).click();
@@ -311,12 +311,14 @@ test("Resize: the handle drag and the inspector fields are each one command", as
   await target.click();
   const before = await size(target);
   const entries = Number(await history(page).textContent());
-  const handle = target.locator(".studio-resize-handle");
+  const handle = target.locator(".forma-diagram-handle[data-forma-handle=resize]");
   const box = await handle.boundingBox();
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  // Measured from the grab point, so the test does not depend on how large Forma draws the handle.
+  const grab = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  await page.mouse.move(grab.x, grab.y);
   await page.mouse.down();
-  await page.mouse.move(box.x + 20, box.y + 10, { steps: 6 });
-  await page.mouse.move(box.x + 46, box.y + 26, { steps: 6 });
+  await page.mouse.move(grab.x + 14, grab.y + 4, { steps: 6 });
+  await page.mouse.move(grab.x + 40, grab.y + 20, { steps: 6 });
   await page.mouse.up();
   await expect.poll(() => size(target)).toEqual({ w: before.w + 40, h: before.h + 20 });
   await expect(history(page)).toHaveText(String(entries + 1));
@@ -342,10 +344,10 @@ test("Reconnect: an endpoint drag and the keyboard path are each one Reconnect c
   const structure = page.getByRole("navigation", { name: "Structure" });
   const connectors = structure.getByRole("button", { name: /^Connector:/ });
   await connectors.first().click();
-  const handles = page.locator(".studio-endpoint");
+  const handles = page.locator(".forma-diagram-handle[data-forma-handle=endpoint]");
   await expect(handles).toHaveCount(2);
   const entries = Number(await history(page).textContent());
-  const before = await page.locator("path.forma-diagram-connector.studio-selected-wire").getAttribute("d");
+  const before = await page.locator("path.forma-diagram-connector[data-forma-selected=true]").getAttribute("d");
 
   // Pointer path: drag the end handle onto another node.
   const destination = node(page, "Revise request");
@@ -357,11 +359,11 @@ test("Reconnect: an endpoint drag and the keyboard path are each one Reconnect c
   await page.mouse.up();
   await expect(status(page)).toHaveText("Reconnected.");
   await expect(history(page)).toHaveText(String(entries + 1));
-  const dragged = await page.locator("path.forma-diagram-connector.studio-selected-wire").getAttribute("d");
+  const dragged = await page.locator("path.forma-diagram-connector[data-forma-selected=true]").getAttribute("d");
   expect(dragged).not.toBe(before);
 
   // Keyboard path: press the handle, then choose a node.
-  await page.locator(".studio-endpoint[data-end='target']").focus();
+  await page.locator(".forma-diagram-handle[data-forma-handle=endpoint][data-end='target']").focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Cancel reconnecting" })).toBeVisible();
   await node(page, "Approve spend").focus();
@@ -372,13 +374,13 @@ test("Reconnect: an endpoint drag and the keyboard path are each one Reconnect c
   await page.getByRole("button", { name: "Undo" }).click();
   await page.getByRole("button", { name: "Undo" }).click();
   await connectors.first().click();
-  await expect(page.locator("path.forma-diagram-connector.studio-selected-wire")).toHaveAttribute("d", before);
+  await expect(page.locator("path.forma-diagram-connector[data-forma-selected=true]")).toHaveAttribute("d", before);
 });
 
 test("Zoom and snapping are view state; drags stay in logical units", async ({ page }) => {
   await open(page);
   const entries = Number(await history(page).textContent());
-  const view = page.getByRole("toolbar", { name: "View" });
+  const view = page.getByRole("group", { name: "View" });
   await view.getByRole("button", { name: "Zoom in" }).click();
   await view.getByRole("button", { name: "Zoom in" }).click();
   await expect(view.locator('[data-text="zoomLabel"]')).toHaveText("150%");
@@ -466,9 +468,9 @@ test("Alignment guides show while dragging and the drop lands on the aligned edg
   // 27 units right puts the left edge 3 units from "Within budget?" (x + 30).
   await page.mouse.move(box.x + box.width / 2 + 15, box.y + 20, { steps: 4 });
   await page.mouse.move(box.x + box.width / 2 + 27, box.y + 20, { steps: 4 });
-  await expect(page.locator('.studio-guide[data-axis="x"]:not([hidden])')).toHaveCount(1);
+  await expect(page.locator('.forma-diagram-guide[data-forma-axis="x"]:not([hidden])')).toHaveCount(1);
   await page.mouse.up();
-  await expect(page.locator(".studio-guide")).toHaveCount(0);
+  await expect(page.locator(".forma-diagram-guide")).toHaveCount(0);
   await expect.poll(() => position(target)).toEqual({ x: before.x + 30, y: before.y });
 });
 
@@ -515,7 +517,7 @@ test("Merge review: saved-copy changes merge with local edits; a conflict is res
   await expect(node(page, "Revise request")).toHaveCount(1);
 });
 
-test("the canvas is laid out and colored by the stylesheet from data-* values, never inline style", async ({ page }) => {
+test("the canvas is laid out and colored by Forma from data-* values, never inline style", async ({ page }) => {
   await open(page);
   const canvas = page.locator(".forma-diagram__canvas");
   // Limen 0.7.0 refuses inline style as a binding target (limen#18): nothing projected carries one.
@@ -524,31 +526,33 @@ test("the canvas is laid out and colored by the stylesheet from data-* values, n
 
   // Geometry: every node, group and connector label sits exactly at its projected logical position.
   const misplaced = await page.locator(".forma-diagram__canvas :is(.forma-diagram-node, .forma-diagram-group, .forma-diagram-connector__label)").evaluateAll((els) =>
-    els.filter((el) => el.offsetLeft !== Number(el.dataset.x) || el.offsetTop !== Number(el.dataset.y)).map((el) => el.textContent.trim().slice(0, 40)));
+    els.filter((el) => el.offsetLeft !== Number(el.dataset.formaDiagramX) || el.offsetTop !== Number(el.dataset.formaDiagramY)).map((el) => el.textContent.trim().slice(0, 40)));
   expect(misplaced).toEqual([]);
-  expect(await page.locator(".forma-diagram__canvas .forma-diagram-node").evaluateAll((els) => els.every((el) => el.offsetWidth === Number(el.dataset.w)))).toBe(true);
-  const area = await canvas.evaluate((el) => ({ w: el.offsetWidth, h: el.offsetHeight, dw: Number(el.dataset.width), dh: Number(el.dataset.height) }));
+  expect(await page.locator(".forma-diagram__canvas .forma-diagram-node").evaluateAll((els) => els.every((el) => el.offsetWidth === Number(el.dataset.formaDiagramW)))).toBe(true);
+  const area = await canvas.evaluate((el) => ({ w: el.offsetWidth, h: el.offsetHeight, dw: Number(el.dataset.formaDiagramCanvasW), dh: Number(el.dataset.formaDiagramCanvasH) }));
   expect([area.w, area.h]).toEqual([area.dw, area.dh]);
 
   // A token color stays a token (themes and brands still apply); a literal is read as a <color>.
   const decision = node(page, "Within budget?");
-  await expect(decision).toHaveAttribute("data-stroke", "--forma-color-accent-primary");
-  const token = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--forma-color-accent-primary").trim());
+  await expect(decision).toHaveAttribute("data-forma-diagram-stroke", "var(--forma-color-accent-primary)");
+  const token = await computed(page.locator("html"), "--forma-color-accent-primary");
   expect(token).not.toBe("");
-  expect(await computed(decision, "--forma-diagram-stroke")).toBe(token);
-  expect(await computed(decision, "--forma-diagram-accent")).toBe(token);
+  // Forma registers the slots as <color>, so CSS reports them as rgb(): compare the token in that form.
+  const rgb = await page.evaluate((color) => Object.assign(new Option().style, { color }).color, token);
+  expect(await computed(decision, "--forma-diagram-stroke")).toBe(rgb);
+  expect(await computed(decision, "--forma-diagram-accent")).toBe(rgb);
 
-  // Zoom is a view preference applied by CSS from data-zoom.
-  await page.getByRole("toolbar", { name: "View" }).getByRole("button", { name: "Zoom in" }).click();
-  await expect(canvas).toHaveAttribute("data-zoom", "1.25");
+  // Zoom is a view preference applied by Forma from data-forma-diagram-zoom.
+  await page.getByRole("group", { name: "View" }).getByRole("button", { name: "Zoom in" }).click();
+  await expect(canvas).toHaveAttribute("data-forma-diagram-zoom", "1.25");
   await expect(canvas).toHaveCSS("zoom", "1.25");
 
   // Endpoint handles of the selected connector sit on its first and last route points.
   await page.getByRole("navigation", { name: "Structure" }).getByRole("button", { name: /^Connector:/ }).first().click();
-  const handles = page.locator(".studio-endpoint");
+  const handles = page.locator(".forma-diagram-handle[data-forma-handle=endpoint]");
   await expect(handles).toHaveCount(2);
-  const route = (await page.locator("path.forma-diagram-connector.studio-selected-wire").getAttribute("d")).match(/-?\d+/g).map(Number);
-  const placed = await handles.evaluateAll((els) => els.map((el) => [parseInt(getComputedStyle(el).getPropertyValue("--studio-x")), parseInt(getComputedStyle(el).getPropertyValue("--studio-y"))]));
+  const route = (await page.locator("path.forma-diagram-connector[data-forma-selected=true]").getAttribute("d")).match(/-?\d+/g).map(Number);
+  const placed = await handles.evaluateAll((els) => els.map((el) => [parseInt(getComputedStyle(el).getPropertyValue("--forma-diagram-x")), parseInt(getComputedStyle(el).getPropertyValue("--forma-diagram-y"))]));
   expect(placed).toEqual([route.slice(0, 2), route.slice(-2)]);
 });
 

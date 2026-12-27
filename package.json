@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@echelon-foundry/design-system": "https://github.com/kemiller2002/forma/releases/download/v2.1.1/echelon-foundry-design-system-2.1.1.tgz",
+    "@echelon-foundry/design-system": "https://github.com/kemiller2002/forma/releases/download/v2.2.0/echelon-foundry-design-system-2.2.0.tgz",
     "@echelon-foundry/echelon-theme": "https://github.com/kemiller2002/echelon-design-system/releases/download/v1.1.0/echelon-foundry-echelon-theme-1.1.0.tgz",
     "@echelon-foundry/limen": "0.9.1"
   },
@@ -30,6 +30,7 @@
     "vendor:release": "node scripts/sync-forma.mjs --release && node scripts/echelon-theme.mjs --release",
     "html:export": "node scripts/export-reference-html.mjs",
     "view:check": "node scripts/check-view-contract.mjs",
+    "editor:presentation": "node scripts/check-editor-presentation.mjs",
     "html:check": "node scripts/export-reference-html.mjs --check",
     "html:consumer": "node examples/html-consumer/build.mjs node_modules/@echelon-foundry/design-system/dist node_modules/@echelon-foundry/echelon-theme/dist",
     "html:presentation": "npm run -s html:consumer && node scripts/check-html-presentation.mjs",

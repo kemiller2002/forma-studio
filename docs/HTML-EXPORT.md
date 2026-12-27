@@ -20,7 +20,7 @@ dotnet run --project tools/FormaStudio.Cli -c Release -- workflow-html forma/wor
 A fragment starts like this:
 
 ```html
-<!-- Requires @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css -->
+<!-- Requires @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css -->
 <div class="forma-stack" data-density="standard">
   <h1>Crew scheduling</h1>
   <section class="forma-surface forma-stack" aria-labelledby="surface-app-form">

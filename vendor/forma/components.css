@@ -70,6 +70,10 @@
      unused here. */
   .forma-form-row > .forma-field > select { contain: layout; }
 
+  /* A link to a field, as a validation summary has, scrolls its control to the
+     top edge. The margin keeps the label and description above it in view. */
+  .forma-field :is(input, select, textarea) { scroll-margin-block-start: 8rem; }
+
   /* Form contract ------------------------------------------------------- */
   .forma-form {
     container-type: inline-size;
@@ -87,7 +91,9 @@
   .forma-validation-message--when-invalid { display: none; }
   .forma-field:has(> :user-invalid) > .forma-validation-message--when-invalid,
   /* A select sits one level down, inside .forma-select; its message is the field's all the same. */
-  .forma-field:has(> .forma-select > :user-invalid) > .forma-validation-message--when-invalid { display: flex; }
+  .forma-field:has(> .forma-select > :user-invalid) > .forma-validation-message--when-invalid,
+  /* A choice sits in its card, one level below the group whose message this is. */
+  .forma-choice-group:has(> .forma-choice > :user-invalid) > .forma-validation-message--when-invalid { display: flex; }
 
   /* GET submission to the declared fragment is a real, script-free outcome.
      The status remains absent from layout and the accessibility tree until it
@@ -1236,6 +1242,9 @@
     border: 0 !important;
   }
 
+  /* Supporting text, on any element: the secondary colour, which every surface re-pairs for contrast, and no margin. */
+  .forma-secondary-text { margin: 0; color: var(--forma-color-text-secondary, #555555); }
+
   .forma-component-kicker {
     color: var(--forma-surface-accent-text-color, var(--forma-color-accent-secondary, #1d6b66));
     font-family: var(--forma-primitive-font-family-mono, ui-monospace, monospace);
@@ -2373,6 +2382,28 @@
     padding-block: 0.5rem;
     border-block-end: 1px solid var(--forma-color-border-subtle, #d8d8d8);
   }
+  /* A list can sit in a narrow column that is not a region (a form fieldset, an application's own panel). The row
+     reads its own width: from 16rem, two readable columns, it has exactly the grid's label and value widths; below,
+     the bases grow past the row, so the value wraps under a full-width label. A row that is not one label and one
+     value keeps the grid. */
+  .forma-key-value-list > div:where(:has(> dt:first-child + dd:last-child)) {
+    --forma-key-value-stack: calc((16rem - 100%) * 999);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+  .forma-key-value-list > :where(div) > :where(dt:first-child:has(+ dd:last-child)) {
+    box-sizing: border-box;
+    flex: 0 0 max(7rem, (100% - 1rem) * 0.35 / 1.35, var(--forma-key-value-stack));
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .forma-key-value-list > :where(div) > :where(dt:first-child + dd:last-child) {
+    box-sizing: border-box;
+    flex: 1 1 max(0px, var(--forma-key-value-stack));
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
 
   /* The marker must never widen the page: let it wrap below a label that
      already fills the row (200% text in a narrow column, ULI-L05). */
@@ -2730,6 +2761,7 @@
     .forma-work-queue__header { display: grid; }
     .forma-diff-row,
     .forma-key-value-list > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+    .forma-key-value-list > div { --forma-key-value-stack: 100%; }
 
     .forma-status-lozenge-set { align-items: stretch; }
     .forma-status-lozenge-set .forma-status-lozenge { flex: 1 1 100%; justify-content: center; }
@@ -2772,6 +2804,7 @@
     .forma-work-queue__header { display: grid; }
     .forma-diff-row,
     .forma-key-value-list > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+    .forma-key-value-list > div { --forma-key-value-stack: 100%; }
 
     .forma-status-lozenge-set { align-items: stretch; }
     .forma-status-lozenge-set .forma-status-lozenge { flex: 1 1 100%; justify-content: center; }
@@ -3848,13 +3881,45 @@
     --forma-workspace-nav: minmax(10rem, 14rem);
     --forma-workspace-inspector: minmax(14rem, 20rem);
     --forma-workspace-space: var(--forma-primitive-spacing-4, 1rem);
+    /* One value per named row or column, so a part that is absent (or hidden) drops its row, its column and their
+       gap. An absent part's value is empty. */
+    --forma-workspace-landmark-size: auto;
+    --forma-workspace-landmark-row: "landmark landmark landmark";
+    --forma-workspace-body-row: "navigation primary inspector";
+    --forma-workspace-columns: var(--forma-workspace-nav) minmax(0, 1fr) var(--forma-workspace-inspector);
+    --forma-workspace-stack-landmark: "landmark";
+    --forma-workspace-stack-navigation: "navigation";
+    --forma-workspace-stack-inspector: "inspector";
     display: grid;
-    grid-template:
-      "landmark landmark landmark" auto
-      "navigation primary inspector" minmax(0, 1fr)
-      / var(--forma-workspace-nav) minmax(0, 1fr) var(--forma-workspace-inspector);
+    grid-template-areas: var(--forma-workspace-landmark-row) var(--forma-workspace-body-row);
+    grid-template-rows: var(--forma-workspace-landmark-size) minmax(0, 1fr);
+    grid-template-columns: var(--forma-workspace-columns);
     gap: var(--forma-workspace-space);
     align-items: start;
+  }
+  /* A part counts when it is a child, or the child of one wrapper such as a forma-* authoring tag. A nested shell's
+     parts are deeper and do not count. */
+  .forma-workspace-shell:where(:not(:has(> .forma-workspace-shell__navigation:not([hidden]), > * > .forma-workspace-shell__navigation:not([hidden])))) {
+    --forma-workspace-landmark-row: "landmark landmark";
+    --forma-workspace-body-row: "primary inspector";
+    --forma-workspace-columns: minmax(0, 1fr) var(--forma-workspace-inspector);
+    --forma-workspace-stack-navigation: ;
+  }
+  .forma-workspace-shell:where(:not(:has(> .forma-workspace-shell__inspector:not([hidden]), > * > .forma-workspace-shell__inspector:not([hidden])))) {
+    --forma-workspace-landmark-row: "landmark landmark";
+    --forma-workspace-body-row: "navigation primary";
+    --forma-workspace-columns: var(--forma-workspace-nav) minmax(0, 1fr);
+    --forma-workspace-stack-inspector: ;
+  }
+  .forma-workspace-shell:where(:not(:has(> :is(.forma-workspace-shell__navigation, .forma-workspace-shell__inspector):not([hidden]), > * > :is(.forma-workspace-shell__navigation, .forma-workspace-shell__inspector):not([hidden])))) {
+    --forma-workspace-landmark-row: "landmark";
+    --forma-workspace-body-row: "primary";
+    --forma-workspace-columns: minmax(0, 1fr);
+  }
+  .forma-workspace-shell:where(:not(:has(> .forma-workspace-shell__landmark:not([hidden]), > * > .forma-workspace-shell__landmark:not([hidden])))) {
+    --forma-workspace-landmark-size: ;
+    --forma-workspace-landmark-row: ;
+    --forma-workspace-stack-landmark: ;
   }
   .forma-workspace-shell__landmark { grid-area: landmark; }
   .forma-workspace-shell__navigation { grid-area: navigation; display: grid; gap: var(--forma-primitive-spacing-2, 0.5rem); }
@@ -3875,12 +3940,9 @@
 
   @media (width < 48rem) {
     .forma-workspace-shell {
-      grid-template:
-        "landmark" auto
-        "navigation" auto
-        "primary" auto
-        "inspector" auto
-        / minmax(0, 1fr);
+      grid-template-areas: var(--forma-workspace-stack-landmark) var(--forma-workspace-stack-navigation) "primary" var(--forma-workspace-stack-inspector);
+      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1fr);
     }
     .forma-navigation-shell { grid-template-columns: minmax(0, 1fr); }
     .forma-navigation-shell__persistent { display: none; }
@@ -3889,12 +3951,9 @@
   }
   @container forma-region (width < 48rem) {
     .forma-workspace-shell {
-      grid-template:
-        "landmark" auto
-        "navigation" auto
-        "primary" auto
-        "inspector" auto
-        / minmax(0, 1fr);
+      grid-template-areas: var(--forma-workspace-stack-landmark) var(--forma-workspace-stack-navigation) "primary" var(--forma-workspace-stack-inspector);
+      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1fr);
     }
     .forma-navigation-shell { grid-template-columns: minmax(0, 1fr); }
     .forma-navigation-shell__persistent { display: none; }
@@ -5360,6 +5419,158 @@
   @media (forced-colors: active) {
     .forma-diagram-port, .forma-diagram-port__label { border-color: CanvasText; background: Canvas; color: CanvasText; }
     .forma-diagram-node[data-forma-status="active"] { box-shadow: none; outline: 3px solid CanvasText; outline-offset: 3px; }
+  }
+
+  /*
+   * Icon slot and per-connector layer (contract 2.2.0). The icon is decorative:
+   * the kind and label stay text.
+   */
+  .forma-diagram-node__icon { display: block; inline-size: 1.5rem; block-size: 1.5rem; }
+  .forma-diagram-node[data-forma-shape="ellipse"] .forma-diagram-node__icon,
+  .forma-diagram-node[data-forma-shape="diamond"] .forma-diagram-node__icon { justify-self: center; }
+  /* One full-canvas layer per connector, for renderers that repeat one HTML element per item. */
+  .forma-diagram__wire-layer { position: absolute; inset: 0; pointer-events: none; }
+  @media (forced-colors: active) {
+    .forma-diagram-node__icon { forced-color-adjust: none; background: Canvas; }
+  }
+
+  /*
+   * Projection attributes (contract 2.2.0; ADR-0004 addendum M3). Limen and
+   * strict content-security policies refuse an inline style as a binding
+   * target, so geometry and authored appearance may arrive as attributes
+   * instead, each named after its property: data-forma-diagram-x sets
+   * --forma-diagram-x. A rule applies only where its attribute is present, and
+   * an inline custom property still wins. Lengths are plain numbers in canvas px.
+   * A color is a CSS color or a reference to a Forma token, written
+   * "var(--forma-color-accent-primary)". An empty or invalid value leaves the
+   * property unset, so Forma's own fallback applies.
+   */
+  .forma-diagram__canvas[data-forma-diagram-canvas-w] { --forma-diagram-canvas-w: attr(data-forma-diagram-canvas-w px); }
+  .forma-diagram__canvas[data-forma-diagram-canvas-h] { --forma-diagram-canvas-h: attr(data-forma-diagram-canvas-h px); }
+  .forma-diagram__canvas[data-forma-diagram-zoom] { --forma-diagram-zoom: attr(data-forma-diagram-zoom type(<number>)); }
+  :where(.forma-diagram-node, .forma-diagram-group, .forma-diagram-connector__label, .forma-diagram-handle)[data-forma-diagram-x] { --forma-diagram-x: attr(data-forma-diagram-x px); }
+  :where(.forma-diagram-node, .forma-diagram-group, .forma-diagram-connector__label, .forma-diagram-handle)[data-forma-diagram-y] { --forma-diagram-y: attr(data-forma-diagram-y px); }
+  :where(.forma-diagram-node, .forma-diagram-group)[data-forma-diagram-w] { --forma-diagram-w: attr(data-forma-diagram-w px); }
+  :where(.forma-diagram-node, .forma-diagram-group)[data-forma-diagram-h] { --forma-diagram-h: attr(data-forma-diagram-h px); }
+  :where(.forma-diagram-node, .forma-diagram-group, .forma-diagram-legend__swatch)[data-forma-diagram-fill] { --forma-diagram-fill: attr(data-forma-diagram-fill type(<color>)); }
+  :where(.forma-diagram-node, .forma-diagram-group, .forma-diagram-legend__swatch)[data-forma-diagram-stroke] { --forma-diagram-stroke: attr(data-forma-diagram-stroke type(<color>)); }
+  :where(.forma-diagram-node, .forma-diagram-group, .forma-diagram-legend__swatch)[data-forma-diagram-accent] { --forma-diagram-accent: attr(data-forma-diagram-accent type(<color>)); }
+  :where(.forma-diagram-node, .forma-diagram-group)[data-forma-diagram-foreground] { --forma-diagram-foreground: attr(data-forma-diagram-foreground type(<color>)); }
+  .forma-diagram-connector[data-forma-diagram-connector-stroke] { --forma-diagram-connector-stroke: attr(data-forma-diagram-connector-stroke type(<color>)); }
+  .forma-diagram-connector[data-forma-diagram-connector-width] { --forma-diagram-connector-width: attr(data-forma-diagram-connector-width type(<number>)); }
+  /*
+   * The text color paired with a projected fill, when none is authored. A
+   * #rrggbb fill does not follow the theme, so its text must not either.
+   */
+  :where(.forma-diagram-node, .forma-diagram-group)[data-forma-diagram-fill^="#"] { --forma-diagram-foreground: attr(data-forma-diagram-foreground type(<color>), var(--forma-primitive-color-neutral-950, #161616)); }
+  :where(.forma-diagram-node, .forma-diagram-group)[data-forma-diagram-fill*="--forma-color-surface-secondary"] { --forma-diagram-foreground: attr(data-forma-diagram-foreground type(<color>), var(--forma-color-text-on-secondary-surface, #303030)); }
+  :where(.forma-diagram-node, .forma-diagram-group)[data-forma-diagram-fill*="--forma-color-surface-inverse"] { --forma-diagram-foreground: attr(data-forma-diagram-foreground type(<color>), var(--forma-color-text-inverse, #fafafa)); }
+
+  /*
+   * Editing affordances (contract 2.2.0; ADR-0004 addendum M3), opt-in with
+   * data-forma-editing on the figure. Without it nothing here paints: handles
+   * and guides stay hidden and zoom has no effect, so a static or exported
+   * diagram is unchanged. State is an attribute the application's engine owns.
+   * Forma paints it; it never selects, drags, routes or hit-tests.
+   *   selected   aria-pressed="true" on a node button, else data-forma-selected="true"
+   *   source     data-forma-connecting="source" (a connection is being drawn from here)
+   *   dragging   data-forma-dragging="true"; preview with an inline translate,
+   *              or an inline --forma-diagram-w / -h while resizing
+   * Selection is an outline outside the focus ring, so both show together.
+   */
+  .forma-diagram-handle,
+  .forma-diagram-guide { display: none; }
+  /* Screen only: paper shows the diagram, not the editor. */
+  @media screen {
+    .forma-diagram[data-forma-editing] .forma-diagram__canvas { zoom: var(--forma-diagram-zoom, 1); isolation: isolate; }
+    .forma-diagram[data-forma-editing] .forma-diagram-node { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .forma-diagram[data-forma-editing] .forma-diagram-node:focus-visible {
+      outline: 3px solid var(--forma-color-focus-gap, #fafafa);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px var(--forma-color-focus-ring, #161616);
+    }
+    .forma-diagram[data-forma-editing] :is(.forma-diagram-node, .forma-diagram-group)[aria-pressed="true"],
+    .forma-diagram[data-forma-editing] :is(.forma-diagram-node, .forma-diagram-group)[data-forma-selected="true"] {
+      outline: 3px solid var(--forma-color-accent-primary, #2f5fb3);
+      outline-offset: 7px;
+    }
+    .forma-diagram[data-forma-editing] .forma-diagram-node[aria-pressed="true"],
+    .forma-diagram[data-forma-editing] .forma-diagram-node[data-forma-selected="true"] { z-index: 1; }
+    .forma-diagram[data-forma-editing] .forma-diagram-node[data-forma-connecting="source"] {
+      outline: 3px dashed var(--forma-color-accent-primary, #2f5fb3);
+      outline-offset: 7px;
+      z-index: 1;
+    }
+    .forma-diagram[data-forma-editing] :is(.forma-diagram-node, .forma-diagram-handle)[data-forma-dragging="true"] { z-index: 3; cursor: grabbing; }
+    .forma-diagram[data-forma-editing] .forma-diagram-node[data-forma-dragging="true"] { opacity: 0.85; }
+    .forma-diagram[data-forma-editing] .forma-diagram-connector[data-forma-selected="true"] { stroke-width: calc((var(--forma-diagram-connector-width, 2) + 2) * 1px); }
+
+    /*
+     * A handle is its own 44px target around a smaller painted mark, and keeps
+     * both sizes on screen at any zoom. The box is centred with margins, so an
+     * inline translate is free for the drag preview. "resize" sits on a
+     * selected node's or group's bottom right corner (canvas coordinates are
+     * physical); "endpoint" sits on the canvas at --forma-diagram-x / -y.
+     */
+    .forma-diagram[data-forma-editing] .forma-diagram-handle {
+      --forma-diagram-handle-box: calc(2.75rem / var(--forma-diagram-zoom, 1));
+      position: absolute;
+      left: var(--forma-diagram-x, 0);
+      top: var(--forma-diagram-y, 0);
+      z-index: 2;
+      place-items: center;
+      box-sizing: border-box;
+      inline-size: var(--forma-diagram-handle-box);
+      block-size: var(--forma-diagram-handle-box);
+      min-inline-size: 0;
+      min-block-size: 0;
+      margin: calc(var(--forma-diagram-handle-box) / -2) 0 0 calc(var(--forma-diagram-handle-box) / -2);
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: grab;
+      touch-action: none;
+    }
+    .forma-diagram[data-forma-editing] .forma-diagram-handle::before {
+      content: "";
+      box-sizing: border-box;
+      inline-size: calc(1.25rem / var(--forma-diagram-zoom, 1));
+      block-size: calc(1.25rem / var(--forma-diagram-zoom, 1));
+      border: calc(3px / var(--forma-diagram-zoom, 1)) solid var(--forma-color-accent-primary, #2f5fb3);
+      background: var(--forma-color-surface-primary, #fafafa);
+    }
+    .forma-diagram[data-forma-editing] .forma-diagram-handle[data-forma-handle="endpoint"]::before { border-radius: 50%; }
+    .forma-diagram[data-forma-editing] .forma-diagram-handle[aria-pressed="true"]::before,
+    .forma-diagram[data-forma-editing] .forma-diagram-handle[data-forma-dragging="true"]::before { background: var(--forma-color-accent-primary, #2f5fb3); }
+    .forma-diagram[data-forma-editing] .forma-diagram-handle[data-forma-handle="resize"] { left: 100%; top: 100%; border-radius: 0; cursor: nwse-resize; }
+    .forma-diagram[data-forma-editing] .forma-diagram-handle[data-forma-handle="endpoint"],
+    .forma-diagram[data-forma-editing] :is(.forma-diagram-node, .forma-diagram-group)[aria-pressed="true"] > .forma-diagram-handle,
+    .forma-diagram[data-forma-editing] :is(.forma-diagram-node, .forma-diagram-group)[data-forma-selected="true"] > .forma-diagram-handle { display: grid; }
+
+    /* An alignment guide: a full-length line at --forma-diagram-guide on one axis. */
+    .forma-diagram[data-forma-editing] .forma-diagram-guide {
+      --forma-diagram-guide-line: calc(2px / var(--forma-diagram-zoom, 1));
+      position: absolute;
+      z-index: 4;
+      display: block;
+      background: var(--forma-color-accent-primary, #2f5fb3);
+      pointer-events: none;
+    }
+    .forma-diagram[data-forma-editing] .forma-diagram-guide[data-forma-axis="x"] { left: var(--forma-diagram-guide, 0); top: 0; inline-size: var(--forma-diagram-guide-line); block-size: 100%; }
+    .forma-diagram[data-forma-editing] .forma-diagram-guide[data-forma-axis="y"] { top: var(--forma-diagram-guide, 0); left: 0; block-size: var(--forma-diagram-guide-line); inline-size: 100%; }
+  }
+  @media screen and (forced-colors: active) {
+    /* Shadows are dropped here, so focus and selection use different outlines. */
+    .forma-diagram[data-forma-editing] :is(.forma-diagram-node, .forma-diagram-group)[aria-pressed="true"],
+    .forma-diagram[data-forma-editing] :is(.forma-diagram-node, .forma-diagram-group)[data-forma-selected="true"],
+    .forma-diagram[data-forma-editing] .forma-diagram-node[data-forma-connecting="source"] { border-color: Highlight; outline-color: Highlight; }
+    .forma-diagram[data-forma-editing] .forma-diagram-node:focus-visible { outline: 3px solid CanvasText; outline-offset: 2px; }
+    .forma-diagram[data-forma-editing] .forma-diagram-connector[data-forma-selected="true"] { stroke: Highlight; }
+    .forma-diagram[data-forma-editing] .forma-diagram-handle::before { border-color: Highlight; background: Canvas; }
+    .forma-diagram[data-forma-editing] .forma-diagram-handle[aria-pressed="true"]::before,
+    .forma-diagram[data-forma-editing] .forma-diagram-handle[data-forma-dragging="true"]::before { background: Highlight; }
+    .forma-diagram[data-forma-editing] .forma-diagram-guide { background: Highlight; }
   }
 
   /* BEGIN generated: character-grid coordinates (tools/character-grid-css.mjs) */
@@ -7228,6 +7439,56 @@
 }
 
 @layer forma.components {
+  /*
+   * Page frame. Every page needs one, so it is here as well as in the
+   * marketing layouts (tests/css-source.test.mjs keeps the two equal). A site's layout roles (marketing.css, or a brand) set
+   * the widths and the gutter; without them the primitives they come from do.
+   */
+  .forma-container {
+    inline-size: min(100%, var(--forma-container-width, var(--forma-layout-width-standard, var(--forma-primitive-size-container-standard))));
+    margin-inline: auto;
+  }
+
+  /* Directly under the page body or a plain main nothing supplies an inline
+     gutter, so the container keeps one and content never touches the viewport
+     edge. Inside the site shell, an application shell or another container
+     the parent already supplies it. */
+  :where(body, main:not(.forma-site__main, .forma-app-shell__main)) > .forma-container {
+    inline-size: min(100% - 2 * var(--forma-layout-gutter, var(--forma-primitive-size-fluid-gutter)), var(--forma-container-width, var(--forma-layout-width-standard, var(--forma-primitive-size-container-standard))));
+  }
+  /* Under a plain main the first and last container also stay off the top
+     and bottom edges. Containers between them are spaced by their own
+     content, and a viewport-filling container pads itself. */
+  :where(main:not(.forma-site__main, .forma-app-shell__main)) > .forma-container:first-child:not([data-forma-fill]) { margin-block-start: var(--forma-layout-gutter, var(--forma-primitive-size-fluid-gutter)); }
+  :where(main:not(.forma-site__main, .forma-app-shell__main)) > .forma-container:last-child:not([data-forma-fill]) { margin-block-end: var(--forma-layout-gutter, var(--forma-primitive-size-fluid-gutter)); }
+
+  .forma-container[data-forma-width="narrow"] { --forma-container-width: var(--forma-layout-width-narrow, var(--forma-primitive-size-container-narrow)); }
+  .forma-container[data-forma-width="wide"] { --forma-container-width: var(--forma-layout-width-wide, var(--forma-primitive-size-container-wide)); }
+  .forma-container[data-forma-width="max"] { --forma-container-width: var(--forma-layout-width-max, var(--forma-primitive-size-container-max)); }
+
+  /* Single-task page (opt-in): the container fills the viewport's block size
+     and centers its content in it, for a page that is one task (sign in,
+     confirm, a blocking notice). The block padding keeps content off the
+     viewport edges when it is taller than the viewport, where the page
+     scrolls normally. */
+  .forma-container[data-forma-fill="viewport"] {
+    display: grid;
+    align-content: center;
+    box-sizing: border-box;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    padding-block: var(--forma-layout-gutter, var(--forma-primitive-size-fluid-gutter));
+    /* Outside a page shell nothing supplies an inline gutter, so the fill
+       keeps one itself and the content never touches the viewport edge. */
+    inline-size: min(100% - 2 * var(--forma-layout-gutter, var(--forma-primitive-size-fluid-gutter)), var(--forma-container-width, var(--forma-layout-width-standard, var(--forma-primitive-size-container-standard))));
+  }
+
+  @media print {
+    .forma-container[data-forma-fill="viewport"] { min-block-size: 0; }
+  }
+}
+
+@layer forma.components {
   /* P0 requirement-defined components, second set (WI-0074) ------------- */
   /*
    * Avatar, application shell and progress circle. As with WI-0014, semantic
@@ -8167,12 +8428,203 @@
   }
   .forma-price__unit { color: var(--forma-color-text-secondary); font-size: 0.875em; }
 
+  /*
+   * Side navigation: grouped destinations in a column. Destinations are links, or buttons when the
+   * application changes the view in place. The current one is marked three ways (a bar, weight and a
+   * ground), so it does not depend on colour. Every group and level is native: a list, and details for
+   * a level that folds.
+   */
+  .forma-side-nav {
+    --forma-side-nav-indent: var(--forma-primitive-spacing-3, 0.75rem);
+    display: grid;
+    gap: var(--forma-primitive-spacing-4, 1rem);
+    align-content: start;
+    min-inline-size: 0;
+  }
+  .forma-side-nav__group { display: grid; gap: var(--forma-primitive-spacing-1, 0.25rem); min-inline-size: 0; }
+  .forma-side-nav__label {
+    margin: 0;
+    /* The rows' bar is 0.25rem; the label lines up with their text. */
+    padding-inline: calc(var(--forma-side-nav-indent) + 0.25rem) var(--forma-side-nav-indent);
+    color: var(--forma-color-text-secondary);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .forma-side-nav__list { display: grid; gap: 0.125rem; margin: 0; padding: 0; list-style: none; min-inline-size: 0; }
+  .forma-side-nav__list > li { min-inline-size: 0; margin: 0; }
+  .forma-side-nav__link,
+  .forma-side-nav__unavailable,
+  .forma-side-nav__nested > summary {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.125rem var(--forma-primitive-spacing-2, 0.5rem);
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    margin: 0;
+    padding: var(--forma-primitive-spacing-2, 0.5rem) var(--forma-side-nav-indent);
+    border: 0;
+    border-inline-start: 0.25rem solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1.4;
+    text-align: start;
+    text-decoration: none;
+    overflow-wrap: break-word;
+  }
+  .forma-side-nav__link:hover,
+  .forma-side-nav__nested > summary:hover { background: transparent; color: inherit; text-decoration: underline; }
+  .forma-side-nav__link[aria-current]:not([aria-current="false"]) {
+    border-inline-start-color: currentColor;
+    background: var(--forma-color-surface-secondary);
+    --forma-color-text-secondary: var(--forma-color-text-on-secondary-surface);
+    --forma-color-text-muted: var(--forma-color-text-on-secondary-surface);
+    --forma-surface-accent-text-color: var(--forma-color-text-primary);
+    color: var(--forma-color-text-on-secondary-surface);
+    font-weight: 700;
+  }
+  .forma-side-nav__meta { flex: none; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  /* Not reachable yet: plain text, never a dead link. */
+  .forma-side-nav__unavailable { color: var(--forma-color-text-secondary); }
+  .forma-side-nav__nested > summary { cursor: pointer; list-style: none; }
+  .forma-side-nav__nested > summary::-webkit-details-marker { display: none; }
+  .forma-side-nav__nested > summary::after {
+    content: "";
+    flex: none;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-block-end: 2px solid currentColor;
+    border-inline-end: 2px solid currentColor;
+    rotate: 45deg;
+  }
+  .forma-side-nav__nested[open] > summary::after { rotate: 225deg; }
+  .forma-side-nav__nested > .forma-side-nav__list { padding-inline-start: var(--forma-side-nav-indent); }
+  /* A folded level that holds the current page says so on its own row. */
+  .forma-side-nav__nested:not([open]):has(.forma-side-nav__link[aria-current]:not([aria-current="false"])) > summary {
+    border-inline-start-color: currentColor;
+    font-weight: 700;
+  }
+  @media (forced-colors: active) {
+    .forma-side-nav__link[aria-current]:not([aria-current="false"]),
+    .forma-side-nav__nested:not([open]):has(.forma-side-nav__link[aria-current]:not([aria-current="false"])) > summary { border-inline-start-color: Highlight; }
+  }
+
   @media (forced-colors: active) {
     .forma-table__detail,
     :is(.forma-feed-item, .forma-task-list__item):is([aria-current]:not([aria-current="false"]), [aria-selected="true"]),
     .forma-timeline__item[aria-current]:not([aria-current="false"]) > .forma-timeline__content { border-inline-start-color: Highlight; }
     .forma-frame:is([aria-current]:not([aria-current="false"]), [aria-selected="true"]) > .forma-frame__media,
     :is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [aria-pressed="true"]) > .forma-frame > .forma-frame__media { outline-color: Highlight; }
+  }
+
+  /* Toolbar -------------------------------------------------------------- */
+  /* A wrapping row of commands under an optional leading title. Tab order is
+     the native order of the controls: Forma adds no roving focus and no
+     collapse into an overflow menu. */
+  .forma-toolbar,
+  .forma-toolbar__group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+  .forma-toolbar { gap: var(--forma-toolbar-gap, var(--forma-primitive-spacing-2, 0.5rem)); }
+  .forma-toolbar__group { gap: var(--forma-toolbar-group-gap, var(--forma-primitive-spacing-1, 0.25rem)); }
+  :where(.forma-toolbar, .forma-toolbar__group) > :where(:not(dialog, [popover])) { max-inline-size: 100%; }
+  :where(.forma-toolbar) > :where(p, ul, .forma-actions) { margin-block: 0; }
+  /* The title takes the free space of its line, so the commands sit at the
+     end of the row, or start the next line when they do not fit. */
+  .forma-toolbar__title { margin: 0; margin-inline-end: auto; font-size: 1.25rem; line-height: 1.3; overflow-wrap: break-word; }
+  /* The row's gap already separates; the rule adds only its line. */
+  .forma-toolbar > .forma-separator[aria-orientation="vertical"] { margin-inline: 0; }
+
+  /* Item list ------------------------------------------------------------ */
+  /* Rows a person picks from: each row is one full-width button (or link), a
+     line of text, or a button beside compact controls for the same item. */
+  .forma-item-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--forma-item-list-gap, 2px);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-wrap: break-word;
+  }
+  .forma-item-list > * { min-inline-size: 0; }
+  /* Many short items, such as an icon picker: equal columns, as many as fit. */
+  .forma-item-list[data-forma-arrange="grid"] {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--forma-item-list-min, 10rem)), 1fr));
+    gap: var(--forma-item-list-gap, var(--forma-primitive-spacing-1, 0.25rem));
+  }
+  /* Trailing controls stay beside the item while it keeps a readable width,
+     then take the line under it. */
+  .forma-item-list__row { display: flex; flex-wrap: wrap; gap: var(--forma-item-list-gap, 2px); }
+  .forma-item-list__row > :is(.forma-item-list__action, .forma-item-list__text) { flex: 1 1 9rem; inline-size: auto; min-inline-size: min(100%, 9rem); }
+  .forma-item-list__action {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--forma-primitive-spacing-2, 0.5rem);
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    text-align: start;
+    /* The action's width never comes from its label, so this breaks only a word wider than the row (200% text). */
+    overflow-wrap: anywhere;
+  }
+  .forma-item-list[data-forma-arrange="grid"] .forma-item-list__action { --forma-command-inline: 0.75rem; block-size: 100%; padding-inline: 0.75rem; }
+  .forma-item-list__action > * { min-inline-size: 0; }
+  .forma-item-list__icon { flex: none; inline-size: 1.5rem; block-size: 1.5rem; }
+  .forma-item-list__icon.forma-icon { --forma-icon-size: 1.5rem; }
+  /* A one-colour SVG file in an img is drawn black whatever the theme, so it
+     keeps a light plate behind it on dark surfaces. */
+  img:is(.forma-icon, .forma-item-list__icon) { color-scheme: only light; background: Canvas; }
+  @media (forced-colors: active) and (prefers-color-scheme: dark) {
+    img:is(.forma-icon, .forma-item-list__icon) { color-scheme: only dark; forced-color-adjust: none; background: CanvasText; }
+  }
+  .forma-item-list__text { box-sizing: border-box; padding-block: var(--forma-primitive-spacing-2, 0.5rem); }
+  /* A row that is read, not pressed: a title, an optional status beside it and
+     a secondary line under both. */
+  .forma-item-list__text:where(:has(> .forma-item-list__title)) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--forma-primitive-spacing-1, 0.25rem) var(--forma-primitive-spacing-2, 0.5rem); }
+  .forma-item-list__title,
+  .forma-item-list__meta { min-inline-size: 0; max-inline-size: 100%; margin: 0; overflow-wrap: break-word; }
+  .forma-item-list__title { color: var(--forma-color-text-primary); font-size: 1rem; font-weight: 700; line-height: 1.4; }
+  .forma-item-list__meta { flex: 1 0 100%; color: var(--forma-color-text-secondary); font-size: 0.875rem; }
+  .forma-item-list__row:where(:has(> .forma-item-list__text)) { column-gap: var(--forma-primitive-spacing-3, 0.75rem); align-items: center; }
+  .forma-item-list__trailing { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--forma-item-list-gap, 2px); min-inline-size: 0; max-inline-size: 100%; margin-inline-start: auto; }
+  .forma-item-list__trailing > :where(button, .forma-button) { --forma-command-inline: 0.75rem; min-inline-size: 2.75rem; padding-inline: 0.75rem; }
+
+  /* Selected button ------------------------------------------------------ */
+  /* An ordinary button or button-styled link that is pressed or current, in a
+     row of commands or a list of items: the icon button's thick border and
+     tint. Padding gives up what the border takes, so selecting moves nothing.
+     Focus keeps its own ring: the state never uses outline. A toggle tile has
+     its own pressed face. */
+  :is(:where(.forma-toolbar, .forma-toolbar__group, .forma-command-group__commands, .forma-actions, .forma-item-list__trailing) > :where(button, .forma-button), :where(.forma-toolbar, .forma-toolbar__group, .forma-command-group__commands, .forma-actions, .forma-item-list__trailing) > :where(.forma-component-tag) > :where(button, .forma-button), .forma-item-list__action):is([aria-pressed="true"], [aria-current]:not([aria-current="false"], [aria-current=""])):where(:not([class*="forma-tile"])) {
+    --forma-color-text-secondary: var(--forma-color-text-on-secondary-surface);
+    --forma-color-text-muted: var(--forma-color-text-on-secondary-surface);
+    --forma-surface-accent-text-color: var(--forma-color-text-primary);
+    border: 3px solid var(--forma-color-border-functional);
+    background: var(--forma-color-surface-secondary);
+    color: var(--forma-color-text-on-secondary-surface);
+  }
+  :is(:where(.forma-toolbar, .forma-toolbar__group, .forma-command-group__commands, .forma-actions, .forma-item-list__trailing) > :where(button, .forma-button), :where(.forma-toolbar, .forma-toolbar__group, .forma-command-group__commands, .forma-actions, .forma-item-list__trailing) > :where(.forma-component-tag) > :where(button, .forma-button), .forma-item-list__action):is([aria-pressed="true"], [aria-current]:not([aria-current="false"], [aria-current=""])):where(:not([class*="forma-tile"])):where(:not([class*="forma-icon-button"])) {
+    padding: calc(0.65rem - 2px) calc(var(--forma-command-inline, 1rem) - 2px);
+  }
+  @media (forced-colors: active) {
+    :is(:where(.forma-toolbar, .forma-toolbar__group, .forma-command-group__commands, .forma-actions, .forma-item-list__trailing) > :where(button, .forma-button), :where(.forma-toolbar, .forma-toolbar__group, .forma-command-group__commands, .forma-actions, .forma-item-list__trailing) > :where(.forma-component-tag) > :where(button, .forma-button), .forma-item-list__action):is([aria-pressed="true"], [aria-current]:not([aria-current="false"], [aria-current=""])):where(:not([class*="forma-tile"])) {
+      border-color: Highlight;
+      background: Canvas;
+      color: CanvasText;
+    }
   }
 
   /*

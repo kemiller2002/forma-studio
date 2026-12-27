@@ -112,7 +112,8 @@ module WorkflowDocument =
                  @ [ el "meta" [ "name", "generator"; "content", $"Forma workflow renderer {Format.current}" ] [] ]
                  @ links
                  @ scripts)
-        let body = el "body" [] [ el "main" [] [ content opts w ] ]
+        // The page frame keeps the content off the screen's edge; the wide one, because a figure is one long row.
+        let body = el "body" [] [ el "main" [] [ el "div" [ "class", "forma-container"; "data-forma-width", "wide" ] [ content opts w ] ] ]
         { Html = "<!doctype html>\n" + Markup.renderAll [ el "html" htmlAttrs [ head; body ] ]; Dependencies = deps }
 
     /// A machine-readable dependency manifest for an export.

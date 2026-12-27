@@ -73,22 +73,28 @@ type ValidationReport =
 module Capabilities =
     type Capability = { Id: string; Since: SemanticVersion; Description: string }
 
-    /// The Forma release this library ships in.
-    let formaVersion = SemanticVersion.create "0.4.0"
+    let private manifest =
+        lazy
+            (use stream = typeof<Finding>.Assembly.GetManifestResourceStream("Forma.Workflow.workflow-capabilities.json")
+             use reader = new IO.StreamReader(stream)
+             match Json.parse (reader.ReadToEnd()) with
+             | Ok json -> json
+             | Result.Error e -> failwith e)
+
+    /// The Forma release this library ships in, as its capability contract states it.
+    let formaVersion =
+        match Json.field "formaVersion" manifest.Value with
+        | Some(Json.String version) -> SemanticVersion.create version
+        | _ -> failwith "capability contract has no formaVersion"
 
     let private load () =
-        use stream = typeof<Finding>.Assembly.GetManifestResourceStream("Forma.Workflow.workflow-capabilities.json")
-        use reader = new IO.StreamReader(stream)
-        match Json.parse (reader.ReadToEnd()) with
-        | Ok json ->
-            match Json.field "capabilities" json with
-            | Some(Json.Object caps) ->
-                caps
-                |> List.map (fun (id, c) ->
-                    let text name = match Json.field name c with Some(Json.String s) -> s | _ -> ""
-                    { Id = id; Since = SemanticVersion.create (text "since"); Description = text "description" })
-            | _ -> failwith "capability contract has no capabilities"
-        | Result.Error e -> failwith e
+        match Json.field "capabilities" manifest.Value with
+        | Some(Json.Object caps) ->
+            caps
+            |> List.map (fun (id, c) ->
+                let text name = match Json.field name c with Some(Json.String s) -> s | _ -> ""
+                { Id = id; Since = SemanticVersion.create (text "since"); Description = text "description" })
+        | _ -> failwith "capability contract has no capabilities"
 
     /// The published capability manifest (contracts/workflow-capabilities.json).
     let all = lazy (load ())

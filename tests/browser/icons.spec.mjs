@@ -69,17 +69,17 @@ test("the pinned Forma release's own icons are verified, offered, set and export
   await page.getByRole("button", { name: "Choose icon", exact: true }).click();
   const picker = page.getByRole("region", { name: "Icon for Prepare request" });
   await expect(picker).toContainText(`${pinnedIconCount} of ${pinnedIconCount} icons from Forma ${pinned} match.`);
-  await expect(picker.locator(".studio-icon-choice")).toHaveCount(pinnedIconCount);
+  await expect(picker.locator(".forma-item-list__action")).toHaveCount(pinnedIconCount);
   await picker.getByRole("searchbox", { name: "Search icons" }).fill("find");
   await picker.getByRole("searchbox", { name: "Search icons" }).press("Enter");
-  await expect(picker.locator(".studio-icon-choice")).toHaveCount(1);
+  await expect(picker.locator(".forma-item-list__action")).toHaveCount(1);
   await picker.getByRole("button", { name: "Search" }).click();
   await expect(page.getByRole("status")).toHaveText("Icon set to Search.");
   const node = page.locator(".forma-diagram__canvas .forma-diagram-node", { has: page.locator(".forma-diagram-node__label", { hasText: "Prepare request" }) });
-  await expect(node.locator("img.studio-node-icon")).toHaveAttribute("src", "./forma/icons/search.svg");
+  await expect(node.locator("img.forma-diagram-node__icon")).toHaveAttribute("src", "./forma/icons/search.svg");
   // The pinned static SVG is served and drawn (an SVG without width/height reports no natural size, so check the load).
   expect((await page.request.get("/forma/icons/search.svg")).headers()["content-type"]).toContain("image/svg+xml");
-  await expect.poll(() => node.locator("img.studio-node-icon").evaluate((img) => img.complete && img.getBoundingClientRect().width > 0)).toBe(true);
+  await expect.poll(() => node.locator("img.forma-diagram-node__icon").evaluate((img) => img.complete && img.getBoundingClientRect().width > 0)).toBe(true);
   // A Layout button gets the release's own inline SVG in the export.
   await page.getByRole("button", { name: "Add Layout page" }).click();
   await page.getByRole("button", { name: "Add button" }).click();
@@ -111,7 +111,7 @@ test("with an icon-less release the picker says icons are unavailable and loads 
   const picker = page.getByRole("region", { name: "Icon for Prepare request" });
   await expect(picker).toContainText("does not include the icon collection");
   await expect(picker.getByRole("searchbox", { name: "Search icons" })).toBeDisabled();
-  await expect(picker.locator(".studio-icon-choice")).toHaveCount(0);
+  await expect(picker.locator(".forma-item-list__action")).toHaveCount(0);
   await expect(picker.getByRole("button", { name: "Remove icon" })).toBeDisabled();
   await expect(picker.getByRole("button", { name: "Copy icon HTML" })).toBeDisabled();
   await expect(page.locator("img[src*='forma/icons/']")).toHaveCount(0);
@@ -130,7 +130,7 @@ test("at 320px a Layout button gets an icon by keyboard alone, and the export in
   await page.keyboard.press("Enter");
   const picker = page.getByRole("region", { name: "Icon for button page-1-button" });
   await expect(picker).toContainText("3 of 3 icons from Forma 0.0.0-test-fixture match.");
-  await expect(picker.getByRole("group", { name: "Icons in Forma 0.0.0-test-fixture" })).toBeVisible();
+  await expect(picker.getByRole("list", { name: "Icons in Forma 0.0.0-test-fixture" })).toBeVisible();
   const search = picker.getByRole("searchbox", { name: "Search icons" });
   await tabTo(page, search);
   await page.keyboard.type("line");
@@ -177,7 +177,7 @@ test("a diagram node's icon is chosen in the inspector, shown on the canvas, sav
   await expect(picker.getByRole("button", { name: "Test dot", pressed: true })).toBeVisible();
   await expect(page.getByText("Icon: Test dot (test-dot).", { exact: true })).toBeVisible();
   const node = page.locator(".forma-diagram__canvas .forma-diagram-node", { has: page.locator(".forma-diagram-node__label", { hasText: "Prepare request" }) });
-  await expect(node.locator("img.studio-node-icon")).toHaveAttribute("src", "./forma/icons/test-dot.svg");
+  await expect(node.locator("img.forma-diagram-node__icon")).toHaveAttribute("src", "./forma/icons/test-dot.svg");
   await expect(node).toHaveAttribute("aria-label", "Activity: Prepare request");
   expect(await audit(page)).toEqual([]);
   await page.getByRole("button", { name: "Save", exact: true }).click();
@@ -189,7 +189,7 @@ test("a diagram node's icon is chosen in the inspector, shown on the canvas, sav
   await page.waitForFunction(() => document.documentElement.dataset.studioReady === "true");
   await page.getByRole("button", { name: "Open saved" }).click();
   await expect(page.getByRole("status")).toContainText("Loaded the saved project");
-  await expect(node.locator("img.studio-node-icon")).toHaveAttribute("src", "./forma/icons/test-dot.svg");
+  await expect(node.locator("img.forma-diagram-node__icon")).toHaveAttribute("src", "./forma/icons/test-dot.svg");
 });
 
 test("an icon whose file does not match the registry digest is refused, and the rest are offered", async ({ page }) => {

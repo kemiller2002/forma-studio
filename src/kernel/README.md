@@ -32,24 +32,28 @@ with `FORMA_STUDIO_UPDATE_GENERATED=1 npm run engine:test`.
 
 `gestures.js` is the one piece of editor-only DOM integration. A pointer drag
 previews with a CSS translate and emits a single `gesture-move` semantic event
-when released. Canvas nodes are not text-selectable (`studio.css`): a selection
-left by one drag would turn the next drag into a native text drag, which
+when released. Forma makes nodes of an editable diagram
+(`data-forma-editing`) not text-selectable: a selection left by one drag would turn the next drag into a native text drag, which
 cancels the pointer before the move commits. Arrow keys on a focused item emit the same event. The canonical
 project changes only through that one engine command.
 
-`studio.css` holds editor chrome and adorners (`studio-*`). These never reuse
-`forma-*` classes and never appear in exported output.
+The editor has no styles of its own. `index.html` uses only Forma classes: the
+application shell, toolbar, item list, workspace shell, key-value list and the
+diagram editing parts (selection, resize and endpoint handles, alignment
+guides). A missing piece is added to Forma, not here.
 
 The canvas binds no inline style: Limen 0.7.0 refuses `data-bind-style`
 (limen#18, Limen `docs/29-binding-security.md`). The engine projects geometry
-and colors as plain `data-*` values (`data-x`/`-y`/`-w`/`-h`, `data-fill`,
-`data-stroke`, `data-accent`, `data-foreground`, `data-connector-stroke`, and
-`data-width`/`-height`/`-zoom` on the canvas). `studio-projection.css` maps
-them onto Forma's diagram custom properties. Logical pixels and `#rrggbb`
-literals go through typed `attr()`. Each public Forma color token has its own
-rule, so a token stays a `var()` and themes and brands still apply. Typed
-`attr()` needs Chromium 133 or later, the browser the editor is tested in.
-`EditorConformanceTests` checks that every token has a rule in every slot.
+and colors as the `data-forma-diagram-*` attributes Forma reads. A color is
+either a `#rrggbb` literal or `var(--forma-…)`, so a token stays a token and
+themes and brands still apply. Reading them needs Chromium 133 or later, the
+browser the editor is tested in.
+
+`npm run editor:presentation` checks the built page with Forma's own checker
+under `forma.policy.json`, which pins the Forma release and every stylesheet by
+SHA-256. Its findings must be exactly the ones listed, each with its reason, in
+`scripts/check-editor-presentation.mjs`. After a Forma upgrade, run
+`node scripts/check-editor-presentation.mjs --pin` and review the change.
 
 Build and test:
 

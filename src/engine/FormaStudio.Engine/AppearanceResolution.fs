@@ -56,11 +56,9 @@ module AppearanceResolution =
           Css = paintOf project color |> Option.map (function Choice1Of2 token -> sprintf "var(%s)" (TokenRef.value token) | Choice2Of2 hex -> HexColor.value hex)
           Palette = match color with PaletteColor id -> Some id | _ -> None }
 
-    /// A color as a binding value: the public Forma token name or the `#rrggbb`
-    /// literal. The page's stylesheet turns either into Forma's custom property,
-    /// so no projection writes inline style (Limen binding security, limen#18).
-    let colorBinding (project: Project) (color: ColorRef) =
-        paintOf project color |> Option.map (function Choice1Of2 token -> TokenRef.value token | Choice2Of2 hex -> HexColor.value hex)
+    /// A color as a binding value: a reference to a public Forma token, or the `#rrggbb` literal. Forma reads
+    /// either from a data-forma-diagram-* attribute, so no projection writes inline style (limen#18).
+    let colorBinding (project: Project) (color: ColorRef) = (colorCss project color).Css
 
     let private kindOf reference = ObjectRef.kind reference
 

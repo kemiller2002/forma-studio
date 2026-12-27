@@ -1,0 +1,45 @@
+{
+  "schema": "forma.presentation-policy/1",
+  "registry": {
+    "forma": "2.2.0",
+    "sha256": "8cfc9a43096cfe7f454958eea7f99f0e90a09dc7d2140407d81ffc4f5dba07f7"
+  },
+  "stylesheets": [
+    {
+      "href": "./forma/tokens.css",
+      "sha256": "6bb09b004af26bfb090140ffbdbd8866beaba628815da2b66cc07c92f909c327"
+    },
+    {
+      "href": "./forma/foundations.css",
+      "sha256": "25f670e9e77bb73852e20f647fa73a82da734ef8326ca5c645f4d7473ca5b86e"
+    },
+    {
+      "href": "./forma/components.css",
+      "sha256": "2cc6ec857a2c2b87bf6e910ae20063500066b6bb6cc51cebfd3fb371f0d3154a"
+    },
+    {
+      "href": "./forma-workflow/forma-workflow.css",
+      "sha256": "7e81d5e561a915564d393670f18ac4740d8c0f5ba7113f6cd45742dcfecee544"
+    },
+    {
+      "href": "./echelon-theme/echelon.css",
+      "sha256": "4ccb9dd28cab52d0225a1d0b40599b195f5e636b5bcfe9c5faa5f47195663d92"
+    },
+    {
+      "href": "./echelon-theme/echelon-fonts.css",
+      "sha256": "b8c81581c682e877f73bca84c927167ba5d8476f732dd9381215ca896f99e629"
+    },
+    {
+      "href": "./echelon-theme/echelon-app.css",
+      "sha256": "d65759e601af7bef107a60ab04567939a305f36d61df757c78f58bdf85917669"
+    }
+  ],
+  "scripts": [
+    {
+      "href": "./main.js",
+      "sha256": "f884b6d19ef0d8edadd3f68d35b939e5ebde789ab2a4f26c42ca4c70227329df"
+    }
+  ],
+  "exceptions": [],
+  "viewContract": "index.view.json"
+}

@@ -42,10 +42,10 @@
     },
     "edges": {
       "list": {
-        "classes": "string",
         "d": "string",
         "key": "string",
         "line": "string",
+        "selected": "string",
         "stroke": "string"
       }
     },
@@ -278,7 +278,7 @@
     "nodes": {
       "list": {
         "accent": "string",
-        "classes": "string",
+        "connecting": "string",
         "fill": "string",
         "foreground": "string",
         "h": "number",
