@@ -63,7 +63,7 @@ test("the Echelon composition wears the released Echelon theme after Forma, self
   await page.goto(site + "echelon.html");
   await expect(page.locator("html")).toHaveAttribute("data-forma-brand", "echelon");
   const sheets = await page.evaluate(() => [...document.styleSheets].map((s) => new URL(s.href).pathname));
-  expect(sheets).toEqual(["/assets/forma/tokens.css", "/assets/forma/foundations.css", "/assets/forma/components.css", "/assets/echelon-theme/echelon.css", "/assets/echelon-theme/echelon-fonts.css", "/assets/echelon-theme/echelon-app.css"]);
+  expect(sheets).toEqual(["/assets/forma/tokens.css", "/assets/forma/foundations.css", "/assets/forma/components.css", "/assets/forma/marketing.css", "/assets/echelon-theme/echelon.css", "/assets/echelon-theme/echelon-fonts.css", "/assets/echelon-theme/echelon-app.css"]);
   // The brand restyles Forma's tokens, and the theme's own layer applies.
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--forma-color-accent-primary").trim())).not.toBe(before);
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--echelon-surface-canvas").trim())).not.toBe("");

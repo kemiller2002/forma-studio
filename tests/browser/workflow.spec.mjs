@@ -127,12 +127,14 @@ test("the Echelon export brand declares and links the released Echelon theme, an
   const hrefs = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map((m) => m[1]);
   const forma = "node_modules/@echelon-foundry/design-system/dist/";
   const theme = "node_modules/@echelon-foundry/echelon-theme/dist/";
-  expect(hrefs).toEqual([`${forma}tokens.css`, `${forma}foundations.css`, `${forma}components.css`, `${theme}echelon.css`, `${theme}echelon-fonts.css`, `${theme}echelon-app.css`]);
+  expect(hrefs).toEqual([`${forma}tokens.css`, `${forma}foundations.css`, `${forma}components.css`, `${forma}marketing.css`, `${theme}echelon.css`, `${theme}echelon-fonts.css`, `${theme}echelon-app.css`]);
   expect(html).not.toContain("<script");
   await expect(page.locator("p", { hasText: "@echelon-foundry/echelon-theme@1.1.0/echelon.css" })).toBeVisible();
   // Rendered as a consuming project would serve it: the installed packages' files (the editor's own copies).
   const served = html.replaceAll(forma, "/forma/").replaceAll(theme, "/echelon-theme/");
   await page.route("**/exported-echelon.html", (route) => route.fulfill({ contentType: "text/html", body: served }));
+  // The editor itself does not load the page frame's stylesheet, so its copy comes from the installed package.
+  await page.route("**/forma/marketing.css", (route) => route.fulfill({ path: "node_modules/@echelon-foundry/design-system/dist/marketing.css", contentType: "text/css" }));
   const failed = [];
   page.on("response", (r) => { if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`); });
   await page.goto("/exported-echelon.html");

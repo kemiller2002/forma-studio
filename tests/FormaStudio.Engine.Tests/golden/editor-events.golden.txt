@@ -3723,11 +3723,11 @@ surface: page=page-1 workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlDocument brand=example-harbor interactive=false file=page-1.html text=1bc6fd13dd0badc6 omitted=0 summary=HTML document for page-1. Needs: @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css, @echelon-foundry/design-system@0.4.0/brands/example-harbor.css.
+export: target=HtmlDocument brand=example-harbor interactive=false file=page-1.html text=e542237de0671396 omitted=0 summary=HTML document for page-1. Needs: @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css, @echelon-foundry/design-system@0.4.0/marketing.css, @echelon-foundry/design-system@0.4.0/brands/example-harbor.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: cbddf19dff21fc4e
+view: 8a0ef8437b9c6f8b
 effects: []\n
 
 ## export-brand echelon
@@ -3755,11 +3755,11 @@ surface: page=page-1 workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlDocument brand=echelon interactive=false file=page-1.html text=796035566dcfca4b omitted=0 summary=HTML document for page-1. Needs: @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css, @echelon-foundry/echelon-theme@1.1.0/echelon.css, @echelon-foundry/echelon-theme@1.1.0/echelon-fonts.css, @echelon-foundry/echelon-theme@1.1.0/echelon-app.css.
+export: target=HtmlDocument brand=echelon interactive=false file=page-1.html text=3759006982685e5b omitted=0 summary=HTML document for page-1. Needs: @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css, @echelon-foundry/design-system@0.4.0/marketing.css, @echelon-foundry/echelon-theme@1.1.0/echelon.css, @echelon-foundry/echelon-theme@1.1.0/echelon-fonts.css, @echelon-foundry/echelon-theme@1.1.0/echelon-app.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: 2ecb13bfe5c70c35
+view: 16592b9047acc750
 effects: []\n
 
 ## export-page falls back to first page
@@ -4331,11 +4331,11 @@ surface: page=page-1 workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=0bc3425fdbdf81fe omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@0.0.0-test-fixture/tokens.css, @echelon-foundry/design-system@0.0.0-test-fixture/foundations.css, @echelon-foundry/design-system@0.0.0-test-fixture/components.css.
+export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=0bc3425fdbdf81fe omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@0.0.0-test-fixture/tokens.css, @echelon-foundry/design-system@0.0.0-test-fixture/foundations.css, @echelon-foundry/design-system@0.0.0-test-fixture/components.css. The design does not say what these buttons do, so they do nothing until your project adds their action or form: "Continue".
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=page:page-1/component:page-1-button query=
 project: 117ac15ed7fbc79c
-view: f6be8ad30cc28691
+view: 766445df0b64b318
 effects: []\n
 
 ## unknown event name
