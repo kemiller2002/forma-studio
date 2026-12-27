@@ -1,0 +1,43 @@
+{
+  "schema": "forma.presentation-policy/1",
+  "registry": {
+    "forma": "2.1.1",
+    "sha256": "5e3ccdc8a87b320b6c34e363e8c9b467f6cd003cc87214dc4e51062494931c2d"
+  },
+  "stylesheets": [
+    {
+      "href": "assets/forma/tokens.css",
+      "sha256": "6bb09b004af26bfb090140ffbdbd8866beaba628815da2b66cc07c92f909c327"
+    },
+    {
+      "href": "assets/forma/foundations.css",
+      "sha256": "25f670e9e77bb73852e20f647fa73a82da734ef8326ca5c645f4d7473ca5b86e"
+    },
+    {
+      "href": "assets/forma/components.css",
+      "sha256": "a05be25a967a24ac68f5cb3a798daa601c0e1a71d6ffa751170bf8354828e3e0"
+    },
+    {
+      "href": "assets/forma/marketing.css",
+      "sha256": "0f0f03c5a1591772b25f7e0a6afce301b6fcbb4cbcfcf7b0b3f0c758598f0c61"
+    },
+    {
+      "href": "assets/forma/brands/example-harbor.css",
+      "sha256": "723899f7c0c4ea846bf0b457b7e0326e25dab4749784561bd1db536c2761525e"
+    },
+    {
+      "href": "assets/echelon-theme/echelon.css",
+      "sha256": "4ccb9dd28cab52d0225a1d0b40599b195f5e636b5bcfe9c5faa5f47195663d92"
+    },
+    {
+      "href": "assets/echelon-theme/echelon-fonts.css",
+      "sha256": "b8c81581c682e877f73bca84c927167ba5d8476f732dd9381215ca896f99e629"
+    },
+    {
+      "href": "assets/echelon-theme/echelon-app.css",
+      "sha256": "d65759e601af7bef107a60ab04567939a305f36d61df757c78f58bdf85917669"
+    }
+  ],
+  "scripts": [],
+  "exceptions": []
+}

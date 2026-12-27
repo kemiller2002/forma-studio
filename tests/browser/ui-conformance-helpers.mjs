@@ -84,11 +84,11 @@ export const expectActionOutcome = async ({ control, read, expected, key = "Ente
   await expect.poll(read).toEqual(expected);
 };
 
-const formaDist = resolve(new URL("../..", import.meta.url).pathname, "vendor/forma");
+const formaDist = resolve(new URL("../..", import.meta.url).pathname, "node_modules/@echelon-foundry/design-system/dist");
 
 /**
  * Opens exported HTML (a complete document) as an ordinary page, serving the
- * Forma stylesheets it declares from the vendored release. Optional `dir` sets
+ * Forma stylesheets it declares from the pinned package. Optional `dir` sets
  * the consumer page's writing direction.
  */
 export const openExport = async (page, html, { width = 1280, dir } = {}) => {

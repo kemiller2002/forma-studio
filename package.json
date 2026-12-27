@@ -31,7 +31,8 @@
     "html:export": "node scripts/export-reference-html.mjs",
     "view:check": "node scripts/check-view-contract.mjs",
     "html:check": "node scripts/export-reference-html.mjs --check",
-    "html:consumer": "node examples/html-consumer/build.mjs vendor/forma node_modules/@echelon-foundry/echelon-theme/dist",
+    "html:consumer": "node examples/html-consumer/build.mjs node_modules/@echelon-foundry/design-system/dist node_modules/@echelon-foundry/echelon-theme/dist",
+    "html:presentation": "npm run -s html:consumer && node scripts/check-html-presentation.mjs",
     "proof:external": "node scripts/proof-external.mjs",
     "ui:conformance": "npm run html:consumer && playwright test --grep @uli"
   },

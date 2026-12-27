@@ -72,6 +72,9 @@ jobs:
       - name: HTML export is deterministic (reference designs, workflows)
         run: npm run html:check
 
+      - name: Exported HTML passes the pinned Forma release's presentation checker (exact expected findings)
+        run: npm run html:presentation
+
       - name: Build the Flow editor (F# engine on .NET WebAssembly + Limen kernel)
         run: npm run app:build
 

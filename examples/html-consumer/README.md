@@ -23,5 +23,6 @@ Forma Studio -> design -> HTML export -> this project -> render
 
 Regenerate with `node scripts/export-reference-html.mjs`. Check determinism
 with `node scripts/export-reference-html.mjs --check`. Build the site with
-`node examples/html-consumer/build.mjs vendor/forma node_modules/@echelon-foundry/echelon-theme/dist`. Tests are in
-`tests/browser/html-consumer.spec.mjs`.
+`npm run html:consumer`. `npm run html:presentation` builds it and runs Forma's
+presentation checker with `forma.policy.json`, which names the stylesheets the
+site may load. Tests are in `tests/browser/html-consumer.spec.mjs`.

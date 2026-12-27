@@ -6,7 +6,7 @@ Forma Studio -> design -> HTML export -> ordinary web project -> render
 
 - **Designs.** `examples/html-consumer/designs.forma-studio.json`, authored through Studio's command core (`Designs.fs`).
 - **Exports.** `node scripts/export-reference-html.mjs` writes complete documents to `examples/html-consumer/site/` and fragments to `examples/html-consumer/content/`. `--check` proves that a fresh export is byte-identical.
-- **Consumer.** `examples/html-consumer/build.mjs` installs Forma's public CSS and includes fragments in its own `layout.html`. It has no Studio code, format, classes or script.
+- **Consumer.** `examples/html-consumer/build.mjs` installs Forma's public CSS from the pinned npm package and includes fragments in its own `layout.html`. It has no Studio code, format, classes or script.
 - **Rendering.** `tests/browser/html-consumer.spec.mjs` checks every page:
   - application, responsive, workflow, branded, direct workflow, and both embedded fragments;
   - no axe WCAG A/AA violations;

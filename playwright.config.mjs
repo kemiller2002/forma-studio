@@ -2,7 +2,7 @@ import { defineConfig } from "@playwright/test";
 
 // Browser tests for the Studio editor (app-dist, `npm run app:build` first) and
 // for the ordinary web project that consumes Studio's HTML export
-// (examples/html-consumer/site, `node examples/html-consumer/build.mjs vendor/forma` first),
+// (examples/html-consumer/site, `npm run html:consumer` first),
 // and for the marketing site (site-dist, built by the web server command below).
 export default defineConfig({
   testDir: "tests/browser",

@@ -125,6 +125,7 @@ let main argv =
                 let result = HtmlExport.page (exportOptions rest) (library (flag "--workflows" rest)) page
                 write out result.Html
                 for o in result.Omitted do eprintfn "omitted: %s" o
+                for n in result.Notes do eprintfn "note: %s" n
                 0
     | "icons" :: rest ->
         match icons rest with

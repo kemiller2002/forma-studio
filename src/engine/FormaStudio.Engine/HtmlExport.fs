@@ -49,7 +49,9 @@ type HtmlExportResult =
     { Html: string
       Dependencies: Forma.Workflow.Dependency list
       /// Design content that has no public Forma contract and was left out.
-      Omitted: string list }
+      Omitted: string list
+      /// What the export contains but the consuming project must still supply.
+      Notes: string list }
 
 /// Standards-based HTML export (REQUIREMENTS.md "Standards-based HTML design
 /// export", EHA-080..084). Each Studio component maps to its public Forma
@@ -189,7 +191,7 @@ module HtmlExport =
         | "alert" ->
             one (
                 el
-                    "aside"
+                    "div"
                     [ "class", "forma-alert"; "role", "status" ]
                     [ el "div" [ "class", "forma-alert__icon"; "aria-hidden", "true" ] (if List.isEmpty icon then [ text "!" ] else icon)
                       el
@@ -232,6 +234,28 @@ module HtmlExport =
         | Some b -> [ Stylesheet(Render.formaPackage, formaVersion, $"brands/{b}.css") ]
         | None -> []
 
+    /// The stylesheet that defines Forma's page frame (`.forma-container`). components.css
+    /// does not, so a document that links only that has the class and no gutter.
+    /// Only documents have a frame; a fragment takes its page's.
+    let private frameDependencies (formaVersion: string) (target: HtmlTarget) =
+        match target with
+        | HtmlDocument -> [ Stylesheet(Render.formaPackage, formaVersion, "marketing.css") ]
+        | HtmlFragment -> []
+
+    let rec private hasDiagram (markup: Markup list) : bool =
+        markup
+        |> List.exists (function
+            | Element("figure", attributes, _) when attributes |> List.contains ("class", "forma-diagram") -> true
+            | Element(_, _, children) -> hasDiagram children
+            | _ -> false)
+
+    /// Forma's page frame around a document's content (forma:patterns/container.html): it keeps the
+    /// content off the edge of the screen (FORMA-P026) at the standard page width. A workflow figure
+    /// is laid out in one long row, so its page takes Forma's wide frame and scrolls it less.
+    let private frame (body: Markup list) =
+        let width = if hasDiagram body then [ "data-forma-width", "wide" ] else []
+        el "div" ([ "class", "forma-container" ] @ width) body
+
     let private joinUrl (baseUrl: string) (path: string) =
         if baseUrl.EndsWith "/" then baseUrl + path else baseUrl + "/" + path
 
@@ -261,7 +285,7 @@ module HtmlExport =
                  @ (description |> Option.map (fun d -> el "meta" [ "name", "description"; "content", d ] []) |> Option.toList)
                  @ links
                  @ scripts)
-        "<!doctype html>\n" + Markup.renderAll [ el "html" htmlAttrs [ head; el "body" [] [ el "main" [] body ] ] ]
+        "<!doctype html>\n" + Markup.renderAll [ el "html" htmlAttrs [ head; el "body" [] [ el "main" [] [ frame body ] ] ] ]
 
     /// The Forma release of any icon inlined in the markup (from its version stamp).
     let rec private iconRelease (markup: Markup list) =
@@ -271,20 +295,48 @@ module HtmlExport =
             | Element(_, _, children) -> iconRelease children
             | _ -> None)
 
+    /// The visible text of some markup, without the artwork of an icon.
+    let rec private visibleText (markup: Markup list) : string =
+        markup
+        |> List.map (function
+            | Text value -> value
+            | Element("forma-icon", _, _)
+            | Comment _ -> ""
+            | Element(_, _, children) -> visibleText children)
+        |> String.concat ""
+
+    let rec private buttonLabels (markup: Markup list) : string list =
+        markup
+        |> List.collect (function
+            | Element("button", _, children) -> [ visibleText children ]
+            | Element(_, _, children) -> buttonLabels children
+            | _ -> [])
+
+    /// A design holds a button's look, label and type, but not what it does, and no form for a submit
+    /// button to submit. The export invents neither; it says which buttons the project must wire.
+    let private buttonNotes (markup: Markup list) : string list =
+        match buttonLabels markup with
+        | [] -> []
+        | labels ->
+            let names = labels |> List.map (fun label -> $"\"{label}\"") |> String.concat ", "
+            [ $"The design does not say what these buttons do, so they do nothing until your project adds their action or form: {names}." ]
+
     /// Static designs declare Forma's stylesheets. A design with icons declares them
     /// at the release the icons came from, whose components.css sizes and colors them.
     let private dependencies (opts: HtmlExportOptions) (release: string option) =
         let version = release |> Option.defaultValue (Capabilities.formaVersion.ToString())
         (Render.staticDependencies |> List.map (function Stylesheet(pkg, _, path) when release.IsSome -> Stylesheet(pkg, version, path) | d -> d))
+        @ frameDependencies version opts.Target
         @ brandDependencies version opts.Brand
 
     let private wrap (opts: HtmlExportOptions) (title: string) (description: string option) (body: Markup list) (omitted: string list) =
         let deps = dependencies opts (iconRelease body)
+        let notes = buttonNotes body
         match opts.Target with
         | HtmlFragment ->
-            { Html = Markup.renderAll (Render.dependencyComment deps :: body); Dependencies = deps; Omitted = omitted }
+            { Html = Markup.renderAll (Render.dependencyComment deps :: body); Dependencies = deps; Omitted = omitted; Notes = notes }
         | HtmlDocument ->
-            { Html = document opts opts.Language None title description deps body; Dependencies = deps; Omitted = omitted }
+            { Html = document opts opts.Language None title description deps body; Dependencies = deps; Omitted = omitted; Notes = notes }
 
     /// Exports one Layout page.
     let page (opts: HtmlExportOptions) (workflows: WorkflowLibrary) (page: Page) =
@@ -314,13 +366,13 @@ module HtmlExport =
                     Theme = themeOk opts.Theme
                     Interactivity = InteractiveOutput(ViewMode, opts.WorkflowRuntimeBase) }
             let forma, runtime = WorkflowDocument.dependencies formaOpts |> List.partition (function Stylesheet(pkg, _, _) -> pkg = Render.formaPackage | RuntimeModule _ -> false)
-            let deps = forma @ EchelonTheme.dependencies @ runtime
+            let deps = forma @ frameDependencies (Capabilities.formaVersion.ToString()) opts.Target @ EchelonTheme.dependencies @ runtime
             let body = WorkflowDocument.content formaOpts w
             let direction = match w.TextDirection with Some Rtl -> Some "rtl" | Some Ltr -> Some "ltr" | _ -> None
             let html =
                 if opts.Target = HtmlDocument then document opts (w.Language |> Option.defaultValue opts.Language) direction w.Title w.Description deps [ body ]
                 else Markup.renderAll [ Render.dependencyComment deps; body ]
-            Ok { Html = html; Dependencies = deps; Omitted = [] }
+            Ok { Html = html; Dependencies = deps; Omitted = []; Notes = [] }
         | Some w when opts.InteractiveWorkflow ->
             let formaOpts =
                 { DocumentOptions.defaults with
@@ -329,7 +381,7 @@ module HtmlExport =
                     Theme = themeOk opts.Theme
                     Interactivity = InteractiveOutput(ViewMode, opts.WorkflowRuntimeBase) }
             let rendered = if opts.Target = HtmlDocument then WorkflowDocument.document formaOpts w else WorkflowDocument.fragment formaOpts w
-            Ok { Html = rendered.Html; Dependencies = rendered.Dependencies; Omitted = [] }
+            Ok { Html = rendered.Html; Dependencies = rendered.Dependencies; Omitted = []; Notes = [] }
         | Some w ->
             let figure = Render.figure RenderOptions.defaults w
             Ok(wrap { opts with Language = w.Language |> Option.defaultValue opts.Language } w.Title w.Description [ figure ] [])
