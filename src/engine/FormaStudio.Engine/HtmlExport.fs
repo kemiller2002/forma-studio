@@ -177,11 +177,12 @@ module HtmlExport =
             let declared, markup = declareAlignment node markup
             [ el "div" ([ "class", "forma-actions" ] @ declared) markup ], iconNotes @ omitted
         | "surface" ->
+            // Forma leaves the space between a surface's children to the author; without a stack they touch.
             let markup, omitted = kids ()
             let titleId = "surface-" + nodeId node
             match content "title" node with
-            | Some title -> [ el "section" [ "class", "forma-surface"; "aria-labelledby", titleId ] (el "h2" [ "id", titleId ] [ text title ] :: markup) ], iconNotes @ omitted
-            | None -> [ el "div" [ "class", "forma-surface" ] markup ], iconNotes @ omitted
+            | Some title -> [ el "section" [ "class", "forma-surface forma-stack"; "aria-labelledby", titleId ] (el "h2" [ "id", titleId ] [ text title ] :: markup) ], iconNotes @ omitted
+            | None -> [ el "div" [ "class", "forma-surface forma-stack" ] markup ], iconNotes @ omitted
         | "responsive-grid" ->
             let markup, omitted = kids ()
             let declared, markup = declareAlignment node markup

@@ -23,7 +23,7 @@ A fragment starts like this:
 <!-- Requires @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css -->
 <div class="forma-stack" data-density="standard">
   <h1>Crew scheduling</h1>
-  <section class="forma-surface" aria-labelledby="surface-app-form">
+  <section class="forma-surface forma-stack" aria-labelledby="surface-app-form">
     <h2 id="surface-app-form">Request a session</h2>
     <div class="forma-field">
       <label class="forma-field__label" for="field-app-email">Work email</label>

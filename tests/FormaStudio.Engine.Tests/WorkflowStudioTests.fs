@@ -289,7 +289,7 @@ let componentTests =
           let p = designs ()
           let page = pageOf p "application"
           let result = (HtmlExport.componentTree HtmlExport.defaults WorkflowLibrary.empty page (Samples.idOf "app-form")).Value
-          expect (result.Html.Contains "<section class=\"forma-surface\" aria-labelledby=\"surface-app-form\">") "root"
+          expect (result.Html.Contains "<section class=\"forma-surface forma-stack\" aria-labelledby=\"surface-app-form\">") "root"
           expect (result.Html.Contains "field-app-email") "children"
           expect (not (result.Html.Contains "Crew scheduling</h1>")) "siblings excluded") ]
 
