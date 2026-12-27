@@ -1,10 +1,10 @@
 {
   "source": "https://github.com/kemiller2002/forma",
-  "commit": "0ddbfc968aeb79062513da97d06d1ea959dcf02a",
+  "commit": "fb3d569a382978fd310101a73758f5955c961c28",
   "releases": [
     {
       "name": "@echelon-foundry/design-system",
-      "version": "1.0.1"
+      "version": "2.1.1"
     },
     {
       "name": "@echelon-foundry/forma-workflow",
@@ -12,10 +12,10 @@
     }
   ],
   "files": {
-    "brands/example-harbor.css": "67944695734059fa555f540b540b5aa83cf3cfdc00f9893496fb599df08381e0",
-    "components.css": "04c88c4caf3019e349ff00cfdfda7a82193c43890b3a3287575c2f352ee48ed0",
-    "foundations.css": "64b64bde304953f12f894c5e85d46168cb9e47808217d8dd7292d11ba0796c64",
-    "tokens.css": "0a3ae55e767c6935e574278dc6ef1850f7eb8c72e5a956c58f02327e6bbe081c",
+    "brands/example-harbor.css": "723899f7c0c4ea846bf0b457b7e0326e25dab4749784561bd1db536c2761525e",
+    "components.css": "a05be25a967a24ac68f5cb3a798daa601c0e1a71d6ffa751170bf8354828e3e0",
+    "foundations.css": "25f670e9e77bb73852e20f647fa73a82da734ef8326ca5c645f4d7473ca5b86e",
+    "tokens.css": "6bb09b004af26bfb090140ffbdbd8866beaba628815da2b66cc07c92f909c327",
     "workflow/browser/forma-workflow.css": "7e81d5e561a915564d393670f18ac4740d8c0f5ba7113f6cd45742dcfecee544",
     "workflow/browser/forma-workflow.js": "7cff3600c206093cc3b5c08ae96c6f8e261de2a57a8bae32e7e69ee047814634",
     "workflow/diagram-presentation.json": "903f086a4050f9b32f5c2e4bd364c4e338e36a474586ab2a3492dac41cec5caf",

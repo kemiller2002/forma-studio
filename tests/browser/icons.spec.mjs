@@ -8,7 +8,7 @@ import { join } from "node:path";
 // change; the page only binds native controls.
 //
 // Three situations are tested:
-//  - the real pin as built (Forma 0.10.0): nothing is routed; its 80 compiled icons
+//  - the real pin as built: nothing is routed; its compiled icons
 //    are verified, offered, set and exported;
 //  - an icon-less release (no registry, as Forma 0.4.1 and earlier): the registry is
 //    answered 404, and the editor must say icons are unavailable and fabricate nothing;
@@ -59,6 +59,8 @@ test.beforeEach(async ({ page }) => {
 
 const pinned = JSON.parse(readFileSync(join(process.cwd(), "node_modules/@echelon-foundry/design-system/package.json"), "utf8")).version;
 
+const pinnedIconCount = Object.keys(JSON.parse(readFileSync(join(process.cwd(), "node_modules/@echelon-foundry/design-system/dist/icons/registry.json"), "utf8")).icons).length;
+
 test("the pinned Forma release's own icons are verified, offered, set and exported", async ({ page }) => {
   const requests = [];
   page.on("request", (request) => requests.push(request.url()));
@@ -66,8 +68,8 @@ test("the pinned Forma release's own icons are verified, offered, set and export
   await structureItem(page, "Activity: Prepare request").click();
   await page.getByRole("button", { name: "Choose icon", exact: true }).click();
   const picker = page.getByRole("region", { name: "Icon for Prepare request" });
-  await expect(picker).toContainText(`80 of 80 icons from Forma ${pinned} match.`);
-  await expect(picker.locator(".studio-icon-choice")).toHaveCount(80);
+  await expect(picker).toContainText(`${pinnedIconCount} of ${pinnedIconCount} icons from Forma ${pinned} match.`);
+  await expect(picker.locator(".studio-icon-choice")).toHaveCount(pinnedIconCount);
   await picker.getByRole("searchbox", { name: "Search icons" }).fill("find");
   await picker.getByRole("searchbox", { name: "Search icons" }).press("Enter");
   await expect(picker.locator(".studio-icon-choice")).toHaveCount(1);

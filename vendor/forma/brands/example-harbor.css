@@ -29,6 +29,12 @@
   --forma-color-status-warning: #7f5200;
   --forma-color-status-danger: #a8342a;
   --forma-color-status-info: #29608f;
+  --forma-color-surface-raised: #fcfdfd;
+  --forma-color-surface-sunken: #e4ebf0;
+  --forma-color-surface-chrome: #20384a;
+  --forma-color-text-on-chrome: #f7f9fb;
+  --forma-elevation-1: 0px 1px 2px 0px rgb(22 22 22 / 0.08), 0px 8px 24px -8px rgb(22 22 22 / 0.08);
+  --forma-elevation-2: 0px 2px 4px 0px rgb(22 22 22 / 0.08), 0px 16px 40px -12px rgb(22 22 22 / 0.18);
 }
   [data-forma-theme="light"] [data-forma-brand="example-harbor"], [data-forma-brand="example-harbor"][data-forma-theme="light"] {
   --forma-color-text-primary: #15212a;
@@ -53,6 +59,12 @@
   --forma-color-status-warning: #7f5200;
   --forma-color-status-danger: #a8342a;
   --forma-color-status-info: #29608f;
+  --forma-color-surface-raised: #fcfdfd;
+  --forma-color-surface-sunken: #e4ebf0;
+  --forma-color-surface-chrome: #20384a;
+  --forma-color-text-on-chrome: #f7f9fb;
+  --forma-elevation-1: 0px 1px 2px 0px rgb(22 22 22 / 0.08), 0px 8px 24px -8px rgb(22 22 22 / 0.08);
+  --forma-elevation-2: 0px 2px 4px 0px rgb(22 22 22 / 0.08), 0px 16px 40px -12px rgb(22 22 22 / 0.18);
 }
   [data-forma-theme="dark"] [data-forma-brand="example-harbor"], [data-forma-brand="example-harbor"][data-forma-theme="dark"] {
   --forma-color-text-primary: #f7f9fb;
@@ -77,6 +89,12 @@
   --forma-color-status-warning: #e2b469;
   --forma-color-status-danger: #f0a093;
   --forma-color-status-info: #9cc1e3;
+  --forma-color-surface-raised: #1a2631;
+  --forma-color-surface-sunken: #20303d;
+  --forma-color-surface-chrome: #f7f9fb;
+  --forma-color-text-on-chrome: #101820;
+  --forma-elevation-1: 0px 1px 2px 0px rgb(0 0 0 / 0.4), 0px 8px 24px -8px rgb(0 0 0 / 0.32);
+  --forma-elevation-2: 0px 2px 4px 0px rgb(0 0 0 / 0.45), 0px 16px 40px -12px rgb(0 0 0 / 0.5);
 }
   @media (prefers-color-scheme: dark) {
     :root:not([data-forma-theme]) [data-forma-brand="example-harbor"]:not([data-forma-theme]), :root[data-forma-brand="example-harbor"]:not([data-forma-theme]) {
@@ -102,6 +120,12 @@
   --forma-color-status-warning: #e2b469;
   --forma-color-status-danger: #f0a093;
   --forma-color-status-info: #9cc1e3;
+  --forma-color-surface-raised: #1a2631;
+  --forma-color-surface-sunken: #20303d;
+  --forma-color-surface-chrome: #f7f9fb;
+  --forma-color-text-on-chrome: #101820;
+  --forma-elevation-1: 0px 1px 2px 0px rgb(0 0 0 / 0.4), 0px 8px 24px -8px rgb(0 0 0 / 0.32);
+  --forma-elevation-2: 0px 2px 4px 0px rgb(0 0 0 / 0.45), 0px 16px 40px -12px rgb(0 0 0 / 0.5);
 }
   }
 }

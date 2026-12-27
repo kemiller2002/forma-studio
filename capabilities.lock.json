@@ -31,17 +31,10 @@
     },
     "forma": {
       "package": "@echelon-foundry/design-system",
-      "version": "1.0.1",
-      "source": "https://github.com/kemiller2002/forma/releases/download/v1.0.1/echelon-foundry-design-system-1.0.1.tgz",
-      "mode": "runtime-presentation"
-    },
-    "formaPresentation": {
-      "package": "@echelon-foundry/design-system",
-      "installedAs": "@echelon-foundry/design-system-next",
-      "version": "2.1.0",
-      "source": "https://github.com/kemiller2002/forma/releases/download/v2.1.0/echelon-foundry-design-system-2.1.0.tgz",
-      "provenance": "site/forma.policy.json pins the registry and stylesheets by SHA-256; scripts/build-site.mjs checks them on every build",
-      "mode": "build-time-presentation"
+      "version": "2.1.1",
+      "source": "https://github.com/kemiller2002/forma/releases/download/v2.1.1/echelon-foundry-design-system-2.1.1.tgz",
+      "mode": "runtime-and-build-time-presentation",
+      "provenance": "vendor/forma/MANIFEST.json (verified by npm run vendor:check and vendor:release); site/forma.policy.json pins the registry and stylesheets the marketing site uses"
     },
     "aegis": {
       "package": "EchelonFoundry.Aegis.Core",
