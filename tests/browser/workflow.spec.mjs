@@ -108,8 +108,8 @@ test("Studio exports the current workflow as Forma HTML with no script", async (
   expect(interactive).toContain('<script type="module" src="node_modules/@echelon-foundry/forma-workflow/dist/forma-workflow.js"></script>');
   // The document may name its producer in provenance; no Studio class, asset or path may appear.
   expect(interactive).not.toMatch(/studio-|studio\.css|forma-studio\//i);
-  // The runtime the pinned Forma.Workflow declares (Render.workflowPackageVersion, 2.1.0 in Forma 2.2.0).
-  await expect(page.locator("p", { hasText: "@echelon-foundry/forma-workflow@2.1.0/forma-workflow.js" })).toBeVisible();
+  // The runtime the pinned Forma.Workflow declares (Render.workflowPackageVersion, 2.1.1 in Forma 2.2.1).
+  await expect(page.locator("p", { hasText: "@echelon-foundry/forma-workflow@2.1.1/forma-workflow.js" })).toBeVisible();
 });
 
 test("the Echelon export brand declares and links the released Echelon theme, and the export renders with it", async ({ page }) => {

@@ -25,7 +25,7 @@ Pinned capability versions are recorded in capabilities.lock.json:
 - Visual Engineering 1.0.1
 - Communication Engineering current 1.0.0 source pinned by commit
 - Limen 0.9.1 (`@echelon-foundry/limen`)
-- Forma 2.2.0 and forma-workflow 2.1.0 (`vendor/forma` for the app, plus the pinned package's `dist/icons`; the release tarball for the marketing site)
+- Forma 2.2.1 and forma-workflow 2.1.1 (`vendor/forma` for the app, plus the pinned package's `dist/icons`; the release tarball for the marketing site)
 - Echelon theme 1.1.0 (`@echelon-foundry/echelon-theme`, the Echelon brand for Forma 1.x: loaded by the editor and the marketing site, and declared by the HTML export's Echelon brand; provenance and digests in `vendor/echelon-theme`)
 - Aegis Core 2.0.2
 
@@ -97,12 +97,12 @@ npm run html:presentation # Forma's checker on the exported example site
 npm run app:build && npm run app:test   # editor, workflows, round trip, HTML consumer (Chromium)
 npm run proof:external   # records docs/evidence/external-workflow-roundtrip.md
 npm run vendor:check     # vendored Forma matches its recorded commit
-npm run vendor:release   # ... and the published Forma 2.2.0 / forma-workflow 2.1.0 packages (network)
+npm run vendor:release   # ... and the published Forma 2.2.1 / forma-workflow 2.1.1 packages (network)
 ~~~
 
 ## Marketing site
 
-`site/index.forma` is the marketing page's source. It is not HTML: Forma's presentation tool compiles it from the marketing composition library of the pinned Forma release (2.2.0, the same release the editor uses), then checks the result against that release's registry. `site/forma.policy.json` pins the registry and every stylesheet the page may load by SHA-256. The site has no stylesheet of its own.
+`site/index.forma` is the marketing page's source. It is not HTML: Forma's presentation tool compiles it from the marketing composition library of the pinned Forma release (2.2.1, the same release the editor uses), then checks the result against that release's registry. `site/forma.policy.json` pins the registry and every stylesheet the page may load by SHA-256. The site has no stylesheet of its own.
 
 The build needs the .NET SDK that `global.json` names: the tool is F# and builds the first time it runs.
 

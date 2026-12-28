@@ -283,6 +283,9 @@ module EmbedView =
                 { w with Nodes = w.Nodes |> List.map (fun n -> match Map.tryFind n.Id s.Runtime with Some st -> { n with Status = Some st } | None -> n) }
         w
 
+    // The inspector heading and the toolbar groups carry tabindex -1: the host script moves focus there
+    // when the focused control is replaced or becomes disabled.
+
     // -- whole view -------------------------------------------------------------
 
     let private structure (ctx: Ctx) =
@@ -321,7 +324,7 @@ module EmbedView =
             [ if ctx.Editable then
                   el
                       "div"
-                      [ "class", "forma-cluster"; "role", "group"; "aria-label", "Create" ]
+                      [ "class", "forma-cluster"; "role", "group"; "aria-label", "Create"; "tabindex", "-1" ]
                       [ selectField ctx "add-kind" "New step kind" "add-kind" "workflow" None kindOptions (Codec.nodeKindText (CoreNode(s.AddKind, None)))
                         btn "add-node" None [] "Add step"
                         btn "connect-start" None (disabled oneNode) "Connect"
@@ -329,11 +332,11 @@ module EmbedView =
                         btn "auto-layout" None [] "Arrange" ]
               else text ""
               if ctx.Editable then
-                  el "div" [ "class", "forma-cluster"; "role", "group"; "aria-label", "History" ] [ btn "undo" None (disabled canUndo) "Undo"; btn "redo" None (disabled canRedo) "Redo" ]
+                  el "div" [ "class", "forma-cluster"; "role", "group"; "aria-label", "History"; "tabindex", "-1" ] [ btn "undo" None (disabled canUndo) "Undo"; btn "redo" None (disabled canRedo) "Redo" ]
               else text ""
               el
                   "div"
-                  [ "class", "forma-cluster"; "role", "group"; "aria-label", "Zoom" ]
+                  [ "class", "forma-cluster"; "role", "group"; "aria-label", "Zoom"; "tabindex", "-1" ]
                   [ btn "zoom-out" None (disabled (s.Zoom > List.head Embed.zoomLevels)) "Zoom out"
                     el "span" [ "class", "forma-workflow-editor__zoom-level" ] [ text (string s.Zoom + "%") ]
                     btn "zoom-in" None (disabled (s.Zoom < List.last Embed.zoomLevels)) "Zoom in"
@@ -397,7 +400,7 @@ module EmbedView =
                   else text "" ],
                 "Selection"
         let headingId = ctx.Prefix + "-inspector"
-        el "section" [ "class", "forma-workflow-editor__inspector"; "aria-labelledby", headingId ] (el "h2" [ "id", headingId ] [ text title ] :: body)
+        el "section" [ "class", "forma-workflow-editor__inspector"; "aria-labelledby", headingId ] (el "h2" [ "id", headingId; "tabindex", "-1" ] [ text title ] :: body)
 
     /// Renders the component for its current state.
     let view (opts: RenderOptions) (s: EmbedState) : Markup =
