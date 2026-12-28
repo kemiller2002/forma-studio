@@ -9,7 +9,7 @@ open System
 module Render =
     let formaPackage = "@echelon-foundry/design-system"
     let workflowPackage = "@echelon-foundry/forma-workflow"
-    let workflowPackageVersion = "2.1.0"
+    let workflowPackageVersion = "2.1.1"
 
     let private el = Markup.el
     let private text = Markup.text

@@ -2719,7 +2719,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: a97a6303b6f1236a
-view: a78cbff06bff6d8b
+view: 8385ffcc6bc81c30
 effects: []\n
 
 ## layout-add-component unknown
@@ -3503,7 +3503,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 631d507d6e3bc501
+view: cc85fd1362274469
 effects: []\n
 
 ## workflow-new twice
@@ -3519,7 +3519,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 7806e59c4487ce9b
+view: 11d9d0e6293ef5d8
 effects: []\n
 
 ## workflow-opened
@@ -3599,7 +3599,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 77944a6bf4e79402
+view: af73bedaf2985a0a
 effects: []\n
 
 ## workflow-select unknown
@@ -3631,7 +3631,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: f8304e33a9980d28
+view: 9842fb0a1529e680
 effects: []\n
 
 ## workflow-save
@@ -3647,8 +3647,8 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: e40ce4aa2a82aa86
-effects: [\n  {\n    "kind": "Storage",\n    "correlationId": "workflows-save",\n    "operation": "set",\n    "key": "forma-studio.workflows",\n    "value": "<sha:12c6a31223c344f8 len:544>"\n  }\n]\n
+view: 2e81c054f737829b
+effects: [\n  {\n    "kind": "Storage",\n    "correlationId": "workflows-save",\n    "operation": "set",\n    "key": "forma-studio.workflows",\n    "value": "<sha:872a81cf73361967 len:544>"\n  }\n]\n
 
 ## workflow-load
 status: Opening saved workflows…
@@ -3679,7 +3679,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: a0086d53b7969dd4
+view: eb5b8e3df5833256
 effects: []\n
 
 ## effect workflows-load
@@ -3695,7 +3695,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 997ad17a3bb79a35
+view: a6956143e813aa83
 effects: []\n
 
 ## effect workflows-load nothing saved
@@ -3851,11 +3851,11 @@ surface: page=page-1 workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=c0807aa6980939a0 omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css.
+export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=8f2b87b124452b17 omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@2.2.1/tokens.css, @echelon-foundry/design-system@2.2.1/foundations.css, @echelon-foundry/design-system@2.2.1/components.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: cc69933060b4b4cc
+view: 822e1e369065f1d4
 effects: []\n
 
 ## export-page document with brand
@@ -3867,11 +3867,11 @@ surface: page=page-1 workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlDocument brand=example-harbor interactive=false file=page-1.html text=e542237de0671396 omitted=0 summary=HTML document for page-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css, @echelon-foundry/design-system@2.2.0/marketing.css, @echelon-foundry/design-system@2.2.0/brands/example-harbor.css.
+export: target=HtmlDocument brand=example-harbor interactive=false file=page-1.html text=e542237de0671396 omitted=0 summary=HTML document for page-1. Needs: @echelon-foundry/design-system@2.2.1/tokens.css, @echelon-foundry/design-system@2.2.1/foundations.css, @echelon-foundry/design-system@2.2.1/components.css, @echelon-foundry/design-system@2.2.1/marketing.css, @echelon-foundry/design-system@2.2.1/brands/example-harbor.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: 42ec543bc6592013
+view: 8d0422c9c80dd7b9
 effects: []\n
 
 ## export-brand echelon
@@ -3899,11 +3899,11 @@ surface: page=page-1 workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlDocument brand=echelon interactive=false file=page-1.html text=3759006982685e5b omitted=0 summary=HTML document for page-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css, @echelon-foundry/design-system@2.2.0/marketing.css, @echelon-foundry/echelon-theme@1.1.0/echelon.css, @echelon-foundry/echelon-theme@1.1.0/echelon-fonts.css, @echelon-foundry/echelon-theme@1.1.0/echelon-app.css.
+export: target=HtmlDocument brand=echelon interactive=false file=page-1.html text=3759006982685e5b omitted=0 summary=HTML document for page-1. Needs: @echelon-foundry/design-system@2.2.1/tokens.css, @echelon-foundry/design-system@2.2.1/foundations.css, @echelon-foundry/design-system@2.2.1/components.css, @echelon-foundry/design-system@2.2.1/marketing.css, @echelon-foundry/echelon-theme@1.1.0/echelon.css, @echelon-foundry/echelon-theme@1.1.0/echelon-fonts.css, @echelon-foundry/echelon-theme@1.1.0/echelon-app.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: f2258393f154efbb
+view: 219b1c82bec86d16
 effects: []\n
 
 ## export-page falls back to first page
@@ -3915,11 +3915,11 @@ surface: page=- workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=c0807aa6980939a0 omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css.
+export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=8f2b87b124452b17 omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@2.2.1/tokens.css, @echelon-foundry/design-system@2.2.1/foundations.css, @echelon-foundry/design-system@2.2.1/components.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: 5c8bc6f272737b1d
+view: c156e5eff4b589f7
 effects: []\n
 
 ## export-page with an item left out
@@ -3931,11 +3931,11 @@ surface: page=page-1 workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=145c0ab4920ce6d9 omitted=1 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css.
+export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=ca5d4a5763f2b68a omitted=1 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@2.2.1/tokens.css, @echelon-foundry/design-system@2.2.1/foundations.css, @echelon-foundry/design-system@2.2.1/components.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: f55f15e169ef9e99
-view: 7d896577a87fc820
+view: 921f22b1ca85ad16
 effects: []\n
 
 ## export-page without pages
@@ -3963,11 +3963,11 @@ surface: page=page-1 workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlFragment brand=- interactive=false file=page-1-heading.fragment.html text=02390c9264e57e38 omitted=0 summary=HTML fragment for page-1-heading. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css.
+export: target=HtmlFragment brand=- interactive=false file=page-1-heading.fragment.html text=90113277e42c81b2 omitted=0 summary=HTML fragment for page-1-heading. Needs: @echelon-foundry/design-system@2.2.1/tokens.css, @echelon-foundry/design-system@2.2.1/foundations.css, @echelon-foundry/design-system@2.2.1/components.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: fc355da9c7990abe
+view: 159e13c77ee406cc
 effects: []\n
 
 ## export-component gone
@@ -4011,11 +4011,11 @@ surface: page=- workflows=true layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=1 current=workflow-1 revision=1 unsaved=workflow-1
-export: target=HtmlFragment brand=- interactive=false file=workflow-1.fragment.html text=502288891d21e741 omitted=0 summary=HTML fragment for workflow-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css.
+export: target=HtmlFragment brand=- interactive=false file=workflow-1.fragment.html text=85033c77af110f11 omitted=0 summary=HTML fragment for workflow-1. Needs: @echelon-foundry/design-system@2.2.1/tokens.css, @echelon-foundry/design-system@2.2.1/foundations.css, @echelon-foundry/design-system@2.2.1/components.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 6d7ab0f02bd2ef9b
+view: b9424d680d659c3a
 effects: []\n
 
 ## export-workflow interactive
@@ -4027,11 +4027,11 @@ surface: page=- workflows=true layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=1 current=workflow-1 revision=1 unsaved=workflow-1
-export: target=HtmlFragment brand=- interactive=true file=workflow-1.fragment.html text=18b4bf9a3cbf5b60 omitted=0 summary=HTML fragment for workflow-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css, @echelon-foundry/forma-workflow@2.1.0/forma-workflow.css, @echelon-foundry/forma-workflow@2.1.0/forma-workflow.js.
+export: target=HtmlFragment brand=- interactive=true file=workflow-1.fragment.html text=66a64616efe2918e omitted=0 summary=HTML fragment for workflow-1. Needs: @echelon-foundry/design-system@2.2.1/tokens.css, @echelon-foundry/design-system@2.2.1/foundations.css, @echelon-foundry/design-system@2.2.1/components.css, @echelon-foundry/forma-workflow@2.1.1/forma-workflow.css, @echelon-foundry/forma-workflow@2.1.1/forma-workflow.js.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 6f6fccd5843eded0
+view: be9bbfc39a42efdb
 effects: []\n
 
 ## export-workflow without workflow
@@ -4059,12 +4059,12 @@ surface: page=page-1 workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=c0807aa6980939a0 omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css.
+export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=8f2b87b124452b17 omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@2.2.1/tokens.css, @echelon-foundry/design-system@2.2.1/foundations.css, @echelon-foundry/design-system@2.2.1/components.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: 351f370b3cab68f4
-effects: [\n  {\n    "kind": "Clipboard",\n    "correlationId": "copy-export",\n    "operation": "writeText",\n    "text": "<sha:c0807aa6980939a0 len:229>"\n  }\n]\n
+view: c128f197d9c65c49
+effects: [\n  {\n    "kind": "Clipboard",\n    "correlationId": "copy-export",\n    "operation": "writeText",\n    "text": "<sha:8f2b87b124452b17 len:229>"\n  }\n]\n
 
 ## copy-export with nothing exported
 status: Unrecognized action 'copy-export'.

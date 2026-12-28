@@ -3,7 +3,7 @@
   "contract": "forma.workflow-capabilities",
   "contractVersion": "1.0.0",
   "formatVersions": ["1.0.0"],
-  "formaVersion": "2.2.0",
+  "formaVersion": "2.2.1",
   "decision": "docs/decisions/ADR-0006-portable-workflow-capability.md",
   "requirements": "requirements/PORTABLE-WORKFLOW-INTERCHANGE.md",
   "rule": "A workflow targeting a Forma version earlier than a capability's 'since' version, or requiring a capability this list does not contain, is valid format using unavailable Forma capabilities.",

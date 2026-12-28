@@ -31,8 +31,8 @@
     },
     "forma": {
       "package": "@echelon-foundry/design-system",
-      "version": "2.2.0",
-      "source": "https://github.com/kemiller2002/forma/releases/download/v2.2.0/echelon-foundry-design-system-2.2.0.tgz",
+      "version": "2.2.1",
+      "source": "https://github.com/kemiller2002/forma/releases/download/v2.2.1/echelon-foundry-design-system-2.2.1.tgz",
       "mode": "runtime-and-build-time-presentation",
       "provenance": "vendor/forma/MANIFEST.json (verified by npm run vendor:check and vendor:release); site/forma.policy.json pins the registry and stylesheets the marketing site uses"
     },
@@ -44,7 +44,7 @@
     },
     "formaWorkflow": {
       "package": "@echelon-foundry/forma-workflow",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "source": "vendor/forma (verified against the published package)",
       "mode": "runtime-presentation"
     },
