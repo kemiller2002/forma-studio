@@ -94,7 +94,9 @@
 
   :where(button, .forma-button) {
     min-block-size: 2.75rem;
-    padding: 0.65rem 1rem;
+    /* The share of the window holds the sides back when large text meets a
+       narrow screen, so they never take the room a word needs. */
+    padding: 0.65rem min(1rem, 5vw);
     border: 1px solid var(--forma-color-border-functional, #555555);
     border-radius: var(--forma-primitive-radius-none, 0);
     background: var(--forma-color-surface-primary, #fafafa);
@@ -333,6 +335,16 @@
   :where(button, .forma-button) {
     overflow-wrap: break-word;
     max-inline-size: 100%;
+  }
+
+  /* In a row of actions a link button is a block, as the row makes a button.
+     Its own flex layout would hold its words at the longest one's width, past
+     the cap above and off the screen at 320px or with large text. The cap
+     still keeps an ordinary word whole. */
+  :where(.forma-cluster, .forma-actions) > a.forma-button {
+    display: block;
+    align-content: center;
+    text-align: center;
   }
 
   /* A native control is never wider than its container: a select otherwise

@@ -152,6 +152,8 @@ test("the workflow surface is keyboard operable and passes automated accessibili
   await page.keyboard.press("Enter");
   await item.press("ArrowRight");
   await expect(page.locator("main > [role=status]")).toContainText("change kept");
+  // The panel fades in; contrast is judged on the settled colors.
+  await expect.poll(() => page.evaluate(() => document.getAnimations().filter(a => a.playState === "running").length)).toBe(0);
   const result = await new AxeBuilder({ page }).include("#studio-workflow").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   expect(result.violations.map((v) => v.id)).toEqual([]);
 });
