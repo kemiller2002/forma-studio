@@ -22,13 +22,12 @@ module LayoutEditView =
     let summary (n: ComponentNode) = contentKeys n |> List.tryHead |> Option.map (fun key -> contentText key n) |> Option.defaultValue ""
 
     let private field (n: ComponentNode) key =
-        let label = if n.Component = "heading" then sprintf "Heading %s for %s" key (Id.value n.Id) else sprintf "%s %s for %s" n.Component key (Id.value n.Id)
-        JObject [ "key", str (sprintf "%s|%s" (Id.value n.Id) key); "label", str label; "text", str (contentText key n) ]
+        JObject [ "key", str (sprintf "%s|%s" (Id.value n.Id) key); "label", str (LayoutWords.field key); "text", str (contentText key n) ]
 
     let private choices (n: ComponentNode) (property, _) =
         let choice text value =
             JObject
-                [ "key", str (sprintf "%s|%s|%s" (Id.value n.Id) property value); "label", str (sprintf "%s: %s" property text)
+                [ "key", str (sprintf "%s|%s|%s" (Id.value n.Id) property value); "label", str (sprintf "%s: %s" (LayoutWords.sentence property) text)
                   "pressed", str (if propertyText property n = value then "true" else "false") ]
         match Components.propertyChoices property with
         | [] -> []

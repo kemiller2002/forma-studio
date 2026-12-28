@@ -48,12 +48,12 @@ module LayoutView =
           "density", str density
           "layoutItems", page |> Option.map LayoutTree.entries |> Option.defaultValue [] |> List.map (layoutItem state) |> JArray
           "componentChoices",
-          Components.catalog |> List.filter (fun c -> c.Id <> "stack" && c.Id <> "heading") |> List.map (fun c -> item [ "key", str c.Id; "label", str ("Add " + c.Id) ]) |> JArray
+          Components.catalog |> List.filter (fun c -> c.Id <> "stack" && c.Id <> "heading") |> List.map (fun c -> item [ "key", str c.Id; "label", str ("Add " + c.Id.Replace("-", " ")) ]) |> JArray
           "layoutTargets",
           ("root", "page") :: (containers |> List.map (fun n -> Id.value n.Id, LayoutTree.name n))
           |> List.map (fun (k, label) -> item [ "key", str k; "label", str ("Add into " + label); "pressed", str (if (state.Layout.Target |> Option.defaultValue "root") = k then "true" else "false") ])
           |> JArray
-          "densities", Components.densities |> List.map (fun d -> item [ "key", str d; "label", str d; "pressed", str (if d = density then "true" else "false") ]) |> JArray
+          "densities", Components.densities |> List.map (fun d -> item [ "key", str d; "label", str (LayoutWords.sentence d); "pressed", str (if d = density then "true" else "false") ]) |> JArray
           "layoutChecks", JArray layoutChecks
           "layoutCheckSummary", str (checkCount layoutChecks)
           "exportChecks", JArray exportChecks

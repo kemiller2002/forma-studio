@@ -27,9 +27,9 @@ const edit = async (page, id) => {
   await expect(row(page, id)).toHaveAttribute("aria-current", "true");
 };
 
-/** Labels end in "for <component id>": selects that component, then edits the field. */
-const setText = async (page, label, text) => {
-  await edit(page, label.split(" for ")[1]);
+/** Selects a component, then edits one of its fields in the edit panel. */
+const setText = async (page, id, label, text) => {
+  await edit(page, id);
   const input = field(page, label);
   await input.fill(text);
   await input.press("Tab");
@@ -40,17 +40,17 @@ const setText = async (page, label, text) => {
 const formRow = async (page, { first = "First name", second = "Email", align = "top" } = {}) => {
   await press(button(page, "Add Layout page"));
   await expect(page.getByRole("heading", { name: "Layout: Page 1" })).toBeVisible();
-  await press(button(page, "Add responsive-grid"));
+  await press(button(page, "Add responsive grid"));
   await press(button(page, "Add into responsive-grid page-1-responsive-grid"));
   await expect(button(page, "Add into responsive-grid page-1-responsive-grid")).toHaveAttribute("aria-pressed", "true");
-  await press(button(page, "Add text-field"));
-  await press(button(page, "Add text-field"));
+  await press(button(page, "Add text field"));
+  await press(button(page, "Add text field"));
   await expect(structure(page).getByRole("listitem")).toHaveCount(3);
-  await setText(page, "text-field label for page-1-text-field", first);
-  await setText(page, "text-field label for page-1-text-field-2", second);
+  await setText(page, "page-1-text-field", "Label", first);
+  await setText(page, "page-1-text-field-2", "Label", second);
   if (align) {
     await edit(page, "page-1-responsive-grid");
-    const choice = button(properties(page, "responsive-grid page-1-responsive-grid"), `alignment: ${align}`);
+    const choice = button(properties(page, "responsive-grid page-1-responsive-grid"), `Alignment: ${align}`);
     await expectActionOutcome({ control: choice, read: () => choice.getAttribute("aria-pressed"), expected: "true" });
   }
 };
@@ -103,7 +103,7 @@ test("@uli ULI-L01 adversarial peers: Studio warns before export, and the browse
   const long = "Given name exactly as it appears on your passport or national identity card";
   await formRow(page, { first: long });
   await expect(checks(page)).toContainText("ULI-L01: In aligned group page-1-responsive-grid the label of page-1-text-field is longer than 40 characters");
-  await setText(page, "text-field description for page-1-text-field-2", "We reply within one working day.");
+  await setText(page, "page-1-text-field-2", "Description", "We reply within one working day.");
   await expect(checks(page)).toContainText("ULI-L01: In aligned group page-1-responsive-grid some fields have a description and some do not");
   await expect(page.getByRole("list", { name: "Checks for the exported page" })).toContainText("some fields have a description");
   const html = await exportDocument(page);
@@ -116,9 +116,9 @@ test("@uli ULI-L01 adversarial peers: Studio warns before export, and the browse
   expect(verdict.deltaCssPx).toBeGreaterThan(1);
   await view.close();
   // Repair through the authoring model: give both peers help text and a short label.
-  await setText(page, "text-field label for page-1-text-field", "Given name");
-  await setText(page, "text-field description for page-1-text-field", "As on your passport.");
-  await setText(page, "text-field description for page-1-text-field-2", "We reply in a day.");
+  await setText(page, "page-1-text-field", "Label", "Given name");
+  await setText(page, "page-1-text-field", "Description", "As on your passport.");
+  await setText(page, "page-1-text-field-2", "Description", "We reply in a day.");
   await expect(checks(page).getByRole("listitem")).toHaveCount(0);
   const repaired = await exportDocument(page);
   const after = await browser.newPage();
@@ -132,17 +132,17 @@ test("@uli ULI-A01/A02 Layout actions change authoritative state: every content 
   await formRow(page, { align: null });
   const preview = page.getByRole("region", { name: "Page preview" });
   // A content value beyond the first one is editable and reaches the preview's source.
-  await setText(page, "text-field name for page-1-text-field-2", "contact-email");
-  await expect(field(page, "text-field name for page-1-text-field-2")).toHaveValue("contact-email");
+  await setText(page, "page-1-text-field-2", "Name sent with the form", "contact-email");
+  await expect(field(page, "Name sent with the form")).toHaveValue("contact-email");
   // Properties: set, then clear, each one command with an observable pressed state.
   await edit(page, "page-1-responsive-grid");
   const grid = properties(page, "responsive-grid page-1-responsive-grid");
-  const top = button(grid, "alignment: top");
+  const top = button(grid, "Alignment: top");
   await expectActionOutcome({ control: top, read: () => top.getAttribute("aria-pressed"), expected: "true" });
-  const none = button(grid, "alignment: none");
+  const none = button(grid, "Alignment: none");
   await expectActionOutcome({ control: none, read: () => top.getAttribute("aria-pressed"), expected: "false" });
   await edit(page, "page-1-text-field");
-  const required = button(properties(page, "text-field page-1-text-field"), "required: true");
+  const required = button(properties(page, "text-field page-1-text-field"), "Required: true");
   await expectActionOutcome({ control: required, read: () => required.getAttribute("aria-pressed"), expected: "true" });
   // Nested reorder: the second field moves before the first inside the grid.
   const order = () => preview.getByRole("paragraph").allTextContents();
@@ -170,14 +170,14 @@ test("@uli ULI-A01/A02 Layout actions change authoritative state: every content 
 test("@uli ULI-A01 a new link button is never a placeholder link: flagged, exported as text, then a real link once it has a destination", async ({ page }) => {
   await openStudio(page, 320);
   await press(button(page, "Add Layout page"));
-  await press(button(page, "Add link-button"));
+  await press(button(page, "Add link button"));
   await expect(checks(page)).toContainText("ULI-A01: Link button page-1-link-button has no real destination");
   const html = await exportDocument(page);
   expect(html).not.toMatch(/href="#"|javascript:/);
   await expect(page.getByRole("list", { name: "Left out of the export" })).toContainText("link target is missing");
-  await setText(page, "link-button href for page-1-link-button", "#");
+  await setText(page, "page-1-link-button", "Link address", "#");
   await expect(checks(page)).toContainText("has no real destination");
-  await setText(page, "link-button href for page-1-link-button", "/help");
+  await setText(page, "page-1-link-button", "Link address", "/help");
   await expect(checks(page)).not.toContainText("has no real destination");
   const linked = await exportDocument(page);
   expect(linked).toContain('<a class="forma-button" href="/help">Continue</a>');
@@ -237,9 +237,9 @@ for (const width of VIEWPORTS) {
     expect(await clippedControls(page.locator("main"))).toEqual([]);
     await press(button(page, "Add Layout page"));
     await press(button(page, "Add text"));
-    await press(button(page, "Add text-field"));
-    await setText(page, "text text for page-1-text", "https://example.com/an-extremely-long-unbroken-address-without-any-spaces-at-all");
-    await setText(page, "text-field label for page-1-text-field", "שם פרטי ומשפחה כפי שמופיע בדרכון — الاسم الكامل كما يظهر في جواز السفر");
+    await press(button(page, "Add text field"));
+    await setText(page, "page-1-text", "Text", "https://example.com/an-extremely-long-unbroken-address-without-any-spaces-at-all");
+    await setText(page, "page-1-text-field", "Label", "שם פרטי ומשפחה כפי שמופיע בדרכון — الاسم الكامل كما يظهر في جواز السفر");
     await expect(checks(page)).toContainText("ULI-L05:");
     expect(await pageOverflow(page), "Layout").toBe(0);
     expect(await clippedControls(page.locator("main"))).toEqual([]);
@@ -268,7 +268,7 @@ test("@uli ULI-A10 every enabled, visible control on every surface is in the dec
 test("@uli the Layout surface with nested components and checks has no automatically detectable WCAG A/AA violations", async ({ page }) => {
   await openStudio(page, 390);
   await formRow(page);
-  await setText(page, "text-field description for page-1-text-field", "Help text");
+  await setText(page, "page-1-text-field", "Description", "Help text");
   await expect(checks(page).getByRole("listitem")).toHaveCount(1);
   const result = await new AxeBuilder({ page }).include("main").analyze();
   expect(result.violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(" ")}`))).toEqual([]);

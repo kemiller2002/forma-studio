@@ -31,7 +31,7 @@ let selecting =
         let after = apply [ evk "layout-select" "page-1-heading" ] before
         equal (Some "page-1-heading") (selected after) "chosen"
         equal before.Session after.Session "no command, no history entry"
-        equal [ JString "Heading text for page-1-heading" ] (rows "editFields" "label" after) "heading fields"
+        equal [ JString "Text" ] (rows "editFields" "label" after) "heading fields"
         equal 3 (rows "editFields" "label" before |> List.length) "every content value of a text field"
         equal [ JString "true"; JString "false"; JString "false" ] (rows "layoutItems" "current" after) "one current row"
         equal before.Layout (apply [ evk "layout-select" "nothing" ] before).Layout "an unknown key is refused")

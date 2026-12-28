@@ -20,11 +20,12 @@ export default defineConfig({
   ],
   // PLAYWRIGHT_CHROMIUM_EXECUTABLE lets an environment with a preinstalled Chromium of a
   // different revision run the suite without `playwright install`; CI leaves it unset.
-  projects: [{
-    name: "chromium",
+  // STUDIO_BROWSERS="chromium firefox webkit" runs the suite in other engines too; CI runs Chromium.
+  projects: (process.env.STUDIO_BROWSERS ?? "chromium").split(/\s+/).filter(Boolean).map((browserName) => ({
+    name: browserName,
     use: {
-      browserName: "chromium",
-      launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : {}
+      browserName,
+      launchOptions: browserName === "chromium" && process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : {}
     }
-  }]
+  }))
 });

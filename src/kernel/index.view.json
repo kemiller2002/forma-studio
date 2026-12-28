@@ -366,8 +366,10 @@
     },
     "paletteRows": {
       "list": {
+        "deleteLabel": "string",
         "key": "string",
         "label": "string",
+        "materializeLabel": "string",
         "uses": "string",
         "value": "string"
       }

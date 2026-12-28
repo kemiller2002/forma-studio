@@ -35,16 +35,16 @@ export const ACTION_INVENTORY = [
   { surface: "flow", name: /^(Check the saved copy for changes|Keep mine|Use saved|Apply merge|Cancel merge)$/, owner: engine, outcome: "project", evidence: "editor.spec: Merge review; explains when nothing was saved" },
   { surface: "flow", name: /^(Copy selection as template|Approval decision|Insert template)$/, owner: engine, outcome: "project", evidence: "editor.spec: Templates insert in one step" },
   { surface: "flow", name: /^(Text|Number|Yes or no|Choice list|Date or time|Link|Tags|Printed and exported|Exported only|Editor only)$/, owner: engine, outcome: "view", evidence: "editor.spec: draft field type and scope are pressed choices" },
-  { surface: "flow", name: /^(Create field|Add palette slot|Delete|Delete, keep colors)$/, owner: engine, outcome: "project", evidence: "editor.spec: project definitions; refusals explain why" },
+  { surface: "flow", name: /^(Create field|Add palette slot|Delete .+|Delete, keep colors: .+)$/, owner: engine, outcome: "project", evidence: "editor.spec: project definitions; refusals explain why" },
   // Layout pages
-  { surface: "layout", name: /^(relaxed|standard|compact|analytical)$/, owner: engine, outcome: "project", evidence: "editor.spec: spacing" },
-  { surface: "layout", name: /^Add (heading|text|button|link-button|text-field|actions|surface|responsive-grid|alert|metric-card|workflow)$/, owner: engine, outcome: "project", evidence: "ui-conformance: declared form row; rapid repeated activation" },
+  { surface: "layout", name: /^(Relaxed|Standard|Compact|Analytical)$/, owner: engine, outcome: "project", evidence: "editor.spec: spacing" },
+  { surface: "layout", name: /^Add (heading|text|button|link button|text field|actions|surface|responsive grid|alert|metric card|workflow)$/, owner: engine, outcome: "project", evidence: "ui-conformance: declared form row; rapid repeated activation" },
   { surface: "layout", name: /^Add into .+$/, owner: engine, outcome: "view", evidence: "ui-conformance: declared form row (pressed target)" },
   { surface: "layout", name: /^\S+ page-\d+-\S+ (On the page|Inside )/, owner: engine, outcome: "view", evidence: "ui-conformance: Layout actions change authoritative state (selects what the edit panel shows)" },
   { surface: "layout", name: /^(Move earlier|Move later|Remove): .+$/, owner: engine, outcome: "project", evidence: "ui-conformance: Layout actions change authoritative state" },
   { surface: "layout", name: /^Export as HTML: .+$/, owner: engine, outcome: "export", evidence: "WorkflowStudioTests: component tree export" },
   { surface: "layout", name: /^Choose icon for .+$/, owner: engine, outcome: "view", evidence: "icons.spec: a Layout button gets an icon by keyboard alone" },
-  { surface: "layout", name: /^(alignment|type|inputType|required|level|density): .+$/, owner: engine, outcome: "project", evidence: "ui-conformance: Layout actions change authoritative state" },
+  { surface: "layout", name: /^(Alignment|Type|Input type|Required|Level|Density): .+$/, owner: engine, outcome: "project", evidence: "ui-conformance: Layout actions change authoritative state" },
   // Workflows (the component's own controls are Forma's)
   { surface: "workflows", name: /^(New workflow|Save workflows in browser|Open saved workflows)$/, owner: engine, outcome: "persistence", evidence: "workflow.spec: a workflow persists in the browser and reopens unchanged" },
   { surface: "workflows", name: /^Download file$/, owner: "Studio workflow adapter (browser download)", outcome: "export", evidence: "workflow.spec: external round trip; disabled with an explanation when no workflow is open" },
@@ -82,7 +82,7 @@ export const SURFACES = [
     enter: async (page) => {
       const add = async (name) => { const b = page.getByRole("button", { name, exact: true }); await b.focus(); await b.press("Enter"); };
       await add("Add Layout page");
-      for (const kind of ["heading", "text", "button", "link-button", "text-field", "actions", "surface", "responsive-grid", "alert", "metric-card", "workflow"]) await add(`Add ${kind}`);
+      for (const kind of ["heading", "text", "button", "link button", "text field", "actions", "surface", "responsive grid", "alert", "metric card", "workflow"]) await add(`Add ${kind}`);
       await page.getByRole("list", { name: "Page structure" }).getByRole("listitem").nth(10).waitFor();
     }
   },

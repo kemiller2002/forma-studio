@@ -51,8 +51,15 @@ The canvas binds no inline style: Limen 0.7.0 refuses `data-bind-style`
 (limen#18, Limen `docs/29-binding-security.md`). The engine projects geometry
 and colors as the `data-forma-diagram-*` attributes Forma reads. A color is
 either a `#rrggbb` literal or `var(--forma-…)`, so a token stays a token and
-themes and brands still apply. Reading them needs Chromium 133 or later, the
-browser the editor is tested in.
+themes and brands still apply. A browser reads them with typed `attr()`. The
+suite passes in Chromium 158, Firefox 155 and WebKit 26.6; an older browser
+without it shows the notice at the top of the page (`main.js`), because every
+item would sit in one corner.
+
+`focus.js` keeps the keyboard's place. When a command takes its own button away
+("Remove", "Done"), it moves focus to the closest named region that is left, never
+to another command. It knows nothing of what the command did. Limen has no focus
+support; if it gains one, this file goes.
 
 `npm run editor:presentation` checks the built page with Forma's own checker
 under `forma.policy.json`, which pins the Forma release and every stylesheet by

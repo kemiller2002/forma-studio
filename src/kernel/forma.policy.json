@@ -37,7 +37,7 @@
   "scripts": [
     {
       "href": "./main.js",
-      "sha256": "f884b6d19ef0d8edadd3f68d35b939e5ebde789ab2a4f26c42ca4c70227329df"
+      "sha256": "95768f61090596df4d47d963cf8ee0a789afeea5efb4223c35a4391201d766a3"
     }
   ],
   "exceptions": [],

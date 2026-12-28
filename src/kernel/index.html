@@ -27,6 +27,10 @@
   </header>
 
   <main class="forma-app-shell__main forma-stack" data-density="relaxed">
+  <div class="forma-alert" id="browser-notice" role="alert" data-state="blocked" hidden>
+    <div class="forma-alert__icon" aria-hidden="true">×</div>
+    <div><h2 class="forma-alert__title">This browser cannot draw the diagram</h2><p>Update it, or use a current Chrome, Edge, Firefox or Safari. The Structure list and your saved work are not affected.</p></div>
+  </div>
   <p role="status" aria-live="polite" data-text="status">Starting the editor…</p>
   <p class="forma-visually-hidden">History entries: <span data-text="historyCount">0</span></p>
   <!-- The gesture adapter writes a completed drag or arrow-key nudge here. -->
@@ -217,57 +221,6 @@
         </ol>
       </nav>
 
-      <section class="forma-stack" aria-labelledby="review-heading">
-        <h2 id="review-heading">Review changes</h2>
-        <p data-text="changeCount"></p>
-        <ul class="forma-item-list" role="list" aria-label="Changes since the last save or open">
-          <template data-each="changes" data-key="key">
-            <li><span class="forma-item-list__text"><strong data-text="category"></strong>: <span data-text="summary"></span></span></li>
-          </template>
-        </ul>
-        <div class="forma-actions"><button type="button" data-event="check-saved">Check the saved copy for changes</button></div>
-        <template data-if="mergeOpen">
-          <div class="forma-stack">
-            <h3>Changes in the saved copy</h3>
-            <ul class="forma-item-list" role="list" aria-label="Changes in the saved copy">
-              <template data-each="mergeIncoming" data-key="key"><li><span class="forma-item-list__text" data-text="text"></span></li></template>
-            </ul>
-            <h3>Conflicts</h3>
-            <ul class="forma-item-list" role="list" aria-label="Merge conflicts">
-              <template data-each="mergeConflicts" data-key="key">
-                <li class="forma-item-list__row">
-                  <span class="forma-item-list__text" data-text="text"></span>
-                  <span class="forma-item-list__trailing" data-bind-hidden="blocking">
-                    <button type="button" data-event="merge-keep-mine" data-bind-aria-pressed="minePressed">Keep mine</button>
-                    <button type="button" data-event="merge-take-saved" data-bind-aria-pressed="savedPressed">Use saved</button>
-                  </span>
-                </li>
-              </template>
-            </ul>
-            <div class="forma-actions"><button type="button" data-event="merge-apply">Apply merge</button><button type="button" data-event="merge-cancel">Cancel merge</button></div>
-          </div>
-        </template>
-      </section>
-
-      <section class="forma-stack" aria-labelledby="templates-heading">
-        <h2 id="templates-heading">Templates</h2>
-        <div class="forma-actions"><button type="button" data-event="copy-selection">Copy selection as template</button></div>
-        <div class="forma-toolbar" role="group" aria-label="Template to insert">
-          <template data-each="templates" data-key="key">
-            <button type="button" data-event="choose-template" data-bind-aria-pressed="pressed" data-text="label"></button>
-          </template>
-        </div>
-        <template data-if="templateChosen">
-          <div class="forma-stack">
-            <p data-text="templateDescription"></p>
-            <ul class="forma-item-list" role="list" aria-label="What inserting brings along">
-              <template data-each="templatePlan" data-key="key"><li><span class="forma-item-list__text" data-text="text"></span></li></template>
-            </ul>
-            <div class="forma-actions"><button type="button" data-event="insert-template">Insert template</button></div>
-          </div>
-        </template>
-      </section>
-
       <section class="forma-stack" aria-labelledby="inspector-heading">
         <h2 id="inspector-heading">Inspector</h2>
         <template data-if="noSelection"><p>Select an item on the canvas or in the Structure list.</p></template>
@@ -408,6 +361,57 @@
         </template>
       </section>
 
+      <section class="forma-stack" aria-labelledby="review-heading">
+        <h2 id="review-heading">Review changes</h2>
+        <p data-text="changeCount"></p>
+        <ul class="forma-item-list" role="list" aria-label="Changes since the last save or open">
+          <template data-each="changes" data-key="key">
+            <li><span class="forma-item-list__text"><strong data-text="category"></strong>: <span data-text="summary"></span></span></li>
+          </template>
+        </ul>
+        <div class="forma-actions"><button type="button" data-event="check-saved">Check the saved copy for changes</button></div>
+        <template data-if="mergeOpen">
+          <div class="forma-stack">
+            <h3>Changes in the saved copy</h3>
+            <ul class="forma-item-list" role="list" aria-label="Changes in the saved copy">
+              <template data-each="mergeIncoming" data-key="key"><li><span class="forma-item-list__text" data-text="text"></span></li></template>
+            </ul>
+            <h3>Conflicts</h3>
+            <ul class="forma-item-list" role="list" aria-label="Merge conflicts">
+              <template data-each="mergeConflicts" data-key="key">
+                <li class="forma-item-list__row">
+                  <span class="forma-item-list__text" data-text="text"></span>
+                  <span class="forma-item-list__trailing" data-bind-hidden="blocking">
+                    <button type="button" data-event="merge-keep-mine" data-bind-aria-pressed="minePressed">Keep mine</button>
+                    <button type="button" data-event="merge-take-saved" data-bind-aria-pressed="savedPressed">Use saved</button>
+                  </span>
+                </li>
+              </template>
+            </ul>
+            <div class="forma-actions"><button type="button" data-event="merge-apply">Apply merge</button><button type="button" data-event="merge-cancel">Cancel merge</button></div>
+          </div>
+        </template>
+      </section>
+
+      <section class="forma-stack" aria-labelledby="templates-heading">
+        <h2 id="templates-heading">Templates</h2>
+        <div class="forma-actions"><button type="button" data-event="copy-selection">Copy selection as template</button></div>
+        <div class="forma-toolbar" role="group" aria-label="Template to insert">
+          <template data-each="templates" data-key="key">
+            <button type="button" data-event="choose-template" data-bind-aria-pressed="pressed" data-text="label"></button>
+          </template>
+        </div>
+        <template data-if="templateChosen">
+          <div class="forma-stack">
+            <p data-text="templateDescription"></p>
+            <ul class="forma-item-list" role="list" aria-label="What inserting brings along">
+              <template data-each="templatePlan" data-key="key"><li><span class="forma-item-list__text" data-text="text"></span></li></template>
+            </ul>
+            <div class="forma-actions"><button type="button" data-event="insert-template">Insert template</button></div>
+          </div>
+        </template>
+      </section>
+
       <section class="forma-stack" aria-labelledby="project-heading">
         <h2 id="project-heading">Project</h2>
         <h3>New metadata field</h3>
@@ -438,7 +442,7 @@
         <ul class="forma-item-list" role="list" aria-label="Palette slots">
           <template data-each="paletteRows" data-key="key">
             <li class="forma-item-list__row"><span class="forma-item-list__text"><span data-text="label"></span> <code data-text="value"></code> (<span data-text="uses"></span>)</span>
-              <span class="forma-item-list__trailing"><button type="button" data-event="delete-slot">Delete</button><button type="button" data-event="materialize-slot">Delete, keep colors</button></span>
+              <span class="forma-item-list__trailing"><button type="button" data-event="delete-slot" data-bind-aria-label="deleteLabel">Delete</button><button type="button" data-event="materialize-slot" data-bind-aria-label="materializeLabel">Delete, keep colors</button></span>
             </li>
           </template>
         </ul>

@@ -362,7 +362,7 @@ module EditorView =
                   |> List.map (fun slot ->
                       let uses = paletteUseCount p slot.Id
                       let value = match slot.Value with PaletteLiteral h -> HexColor.value h | PaletteToken t -> TokenRef.value t
-                      item [ "key", str (Id.value slot.Id); "label", str slot.Name; "value", str value; "uses", str (sprintf "%d %s" uses (if uses = 1 then "use" else "uses")) ])
+                      item [ "key", str (Id.value slot.Id); "label", str slot.Name; "value", str value; "uses", str (sprintf "%d %s" uses (if uses = 1 then "use" else "uses")); "deleteLabel", str ("Delete " + slot.Name); "materializeLabel", str ("Delete, keep colors: " + slot.Name) ])
                   |> JArray
                   "mappingAvailable", JBool(match chosenField with Some { Type = EnumField _; Disclosure = d } -> d.DerivedPresentation | _ -> false)
                   "mappingValues",

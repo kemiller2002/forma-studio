@@ -11,6 +11,23 @@ type LayoutFocus =
 module LayoutFocus =
     let none = { Target = None; Selected = None }
 
+/// Contract names as a person reads them in the Layout surface.
+[<RequireQualifiedAccess>]
+module LayoutWords =
+    /// A contract name as words: "inputType" is "Input type", "text-field" is "Text field".
+    let sentence (name: string) =
+        name
+        |> Seq.collect (fun c -> if c = '-' then Seq.singleton ' ' elif System.Char.IsUpper c then seq { ' '; System.Char.ToLowerInvariant c } else Seq.singleton c)
+        |> Seq.mapi (fun i c -> if i = 0 then System.Char.ToUpperInvariant c else c)
+        |> System.String.Concat
+
+    /// A content value. The edit panel's heading names the component, so the label need not.
+    let field key =
+        match key with
+        | "href" -> "Link address"
+        | "name" -> "Name sent with the form"
+        | _ -> sentence key
+
 /// The open page as the Layout surface lists it.
 [<RequireQualifiedAccess>]
 module LayoutTree =
