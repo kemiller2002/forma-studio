@@ -47,7 +47,7 @@ See [`HTML-EXPORT.md`](HTML-EXPORT.md) ("Icons"). Exported icons are the release
 
 ## Pinning
 
-Forma 2.2.0 (tag v2.2.0, commit bda0c9c) is pinned in:
+Forma 2.2.0 (tag v2.2.0, commit bda0c9c, tarball sha256 `c4f82fda…d429144`) is pinned in:
 
 1. `package.json` (the v2.2.0 release tarball);
 2. `capabilities.lock.json`, `designSystem.version` in `scripts/sync-forma.mjs`, and `vendor/forma` re-vendored from the release commit (`node scripts/sync-forma.mjs <forma checkout>`; `npm run vendor:release` verifies every packaged file against the published 2.2.0 and forma-workflow 2.1.0 packages);
