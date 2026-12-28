@@ -15,7 +15,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: e5257047be5634eb
+view: 87e8ba3175c76641
 effects: []\n
 
 ## select edge
@@ -31,7 +31,23 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 3c1486c28108cf73
+view: a3756e77b86712ca
+effects: []\n
+
+## select-outline
+status: Selected.
+history: undo=0 redo=0
+selection: node:prepare
+pending: none
+surface: page=- workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: 399cbfd55e4ef174
+view: 87e8ba3175c76641
 effects: []\n
 
 ## select group
@@ -47,7 +63,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 957d5ef44099fb05
+view: 8521fccf157197b1
 effects: []\n
 
 ## select unreadable key
@@ -63,7 +79,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 7f69ef4f3313ad2f
+view: 7398094f1462b874
 effects: []\n
 
 ## select completes a connection
@@ -79,7 +95,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: b44c41dba8b1b32d
-view: 108fe91a2e14eea0
+view: 22bf0e72ae3de4fd
 effects: []\n
 
 ## select refuses an illegal connection
@@ -95,7 +111,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: a36149406cb0712c
+view: c79d5fba20bd26f3
 effects: []\n
 
 ## select completes a reconnect
@@ -111,7 +127,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 7968fab776e2b96c
-view: ce64bff12f969967
+view: ba5579b0b4d442e1
 effects: []\n
 
 ## clear-selection
@@ -127,7 +143,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: c69190cdfdb96bf2
+view: 8442254a2253761e
 effects: []\n
 
 ## toggle-select adds
@@ -143,7 +159,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: f185a99bad28d9de
+view: 373c8c20ec28af20
 effects: []\n
 
 ## toggle-select removes
@@ -159,7 +175,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 48eb0e856459cbd2
+view: 650dd61e413a17cb
 effects: []\n
 
 ## toggle-select unreadable key
@@ -175,7 +191,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: e5257047be5634eb
+view: 87e8ba3175c76641
 effects: []\n
 
 ## connect-start
@@ -191,7 +207,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 4567b065a1b9d2eb
+view: 9f9695718b64768d
 effects: []\n
 
 ## connect-start without selection
@@ -207,7 +223,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 72302bbadf4799e4
+view: b3b9a80f51defae1
 effects: []\n
 
 ## cancel
@@ -223,7 +239,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: eed40abde8b723d8
+view: ac1b4849052f976b
 effects: []\n
 
 ## choose-kind
@@ -239,7 +255,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: d3687b4f56b76dbf
+view: 5f12d30c636990f2
 effects: []\n
 
 ## add-node
@@ -255,7 +271,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: dc7914fb1e3fd33a
-view: e4207ef9221d812e
+view: 759bbe758044fea8
 effects: []\n
 
 ## add-node of chosen kind
@@ -271,7 +287,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 2bbad1b0b5286013
-view: 73c6283009f01ca8
+view: 958710959d7b7a6f
 effects: []\n
 
 ## add-node of unknown kind
@@ -287,7 +303,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 694cd6e57e20acaa
+view: 175726577d41e2bb
 effects: []\n
 
 ## add-node twice
@@ -303,7 +319,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: de4cc455977de934
-view: e8c8c105af1e9830
+view: c62f548ae0db0130
 effects: []\n
 
 ## set-label node
@@ -319,7 +335,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 35be2766db4631aa
-view: b912de897e77b7fd
+view: 9b6e7969a2fc7000
 effects: []\n
 
 ## set-label edge
@@ -335,7 +351,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 41b0d870bd3a20d1
-view: ca4bf15e0351a603
+view: b15077172297fc26
 effects: []\n
 
 ## set-label without selection
@@ -351,7 +367,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 5cb7244ef3ceb817
+view: a70fc38737f0dafc
 effects: []\n
 
 ## delete node
@@ -367,7 +383,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 05662131feba3354
-view: f9dfc8c9333da644
+view: cf1fb53c988181ad
 effects: []\n
 
 ## delete edge
@@ -383,7 +399,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 72909c0a2c953621
-view: 4358efed4931f735
+view: 448063d6060914ba
 effects: []\n
 
 ## delete group
@@ -399,7 +415,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 63a463c41b0e7e09
+view: 2d4d21d047c7a3fb
 effects: []\n
 
 ## delete without selection
@@ -415,7 +431,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 99497c6cc8136daf
+view: 05d408b8c16a7e7f
 effects: []\n
 
 ## move-left
@@ -431,7 +447,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 5158c8b08457dd17
-view: 3740a071920df975
+view: c3f3a5c3670590cf
 effects: []\n
 
 ## move-right
@@ -447,7 +463,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: db905e72eabcba36
-view: 864b220f0a2227fc
+view: b8235637ede76469
 effects: []\n
 
 ## move-up
@@ -463,7 +479,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: ccc9083b215a0751
-view: f9742955dab729cd
+view: 18edc6cf8aab826a
 effects: []\n
 
 ## move-down
@@ -479,7 +495,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: b89f281821376938
-view: 5ebaa8afa7bd4ff9
+view: de9ea0e0641880ef
 effects: []\n
 
 ## move-left without selection
@@ -495,7 +511,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: f94e3e1d9a2184ed
+view: 733311093b15de36
 effects: []\n
 
 ## gesture-move
@@ -511,7 +527,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 862ebb728d89ccd0
-view: db4a3888a7467ec1
+view: 3fd19e7482566bd5
 effects: []\n
 
 ## gesture-move snapped
@@ -527,7 +543,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 55e8838f5b6e9703
-view: c8081b662024d9cc
+view: 92666f07341f2e87
 effects: []\n
 
 ## gesture-move unreadable
@@ -543,7 +559,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 7c50a421be70106a
+view: 04bd158fa5bb9574
 effects: []\n
 
 ## gesture-move unknown node
@@ -559,7 +575,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 03e8a7053c7fd852
+view: 600e31fe2d2bf65f
 effects: []\n
 
 ## gesture-resize
@@ -575,7 +591,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: a337d2a72f618986
-view: f69696272fadd019
+view: 5b09c5a65b9e2736
 effects: []\n
 
 ## gesture-resize snapped
@@ -591,7 +607,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 9eb70fb340912f4a
-view: 8f2bc271deade788
+view: 5f857d872d9350cf
 effects: []\n
 
 ## gesture-resize unreadable
@@ -607,7 +623,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 8b6a77ffee6ed084
+view: 6d3ff1147641df52
 effects: []\n
 
 ## gesture-resize unknown node
@@ -623,7 +639,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 198defc5701e98de
+view: 081ac906f1ff66ac
 effects: []\n
 
 ## set-width
@@ -639,7 +655,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 719dbe2b6fb5e294
-view: f54dc113316a1b11
+view: b89407aaff259859
 effects: []\n
 
 ## set-width not a number
@@ -655,7 +671,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: ad46e53163addf56
+view: eb885226b11b987f
 effects: []\n
 
 ## set-width without selection
@@ -671,7 +687,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 198defc5701e98de
+view: 081ac906f1ff66ac
 effects: []\n
 
 ## set-height
@@ -687,7 +703,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 80cb3c0449a56bc7
-view: 863b5dbbbf7a2f32
+view: d31297deb714cc8e
 effects: []\n
 
 ## reconnect-end source
@@ -703,7 +719,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 1e032e115fa74824
+view: 705d8ec59d2c1d6f
 effects: []\n
 
 ## reconnect-end on a node
@@ -719,7 +735,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 15431427ee6cfcf1
+view: 4e8c3c6cc020823a
 effects: []\n
 
 ## reconnect-end unreadable end
@@ -735,7 +751,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 50ac1506a5b0bdca
+view: c188ffde7f6a760c
 effects: []\n
 
 ## gesture-reconnect
@@ -751,7 +767,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 7968fab776e2b96c
-view: ce64bff12f969967
+view: ba5579b0b4d442e1
 effects: []\n
 
 ## gesture-reconnect illegal
@@ -767,7 +783,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 0c1ed676cb964be9
+view: c30bd61aa11020d5
 effects: []\n
 
 ## gesture-reconnect unreadable
@@ -783,7 +799,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 50ac1506a5b0bdca
+view: c188ffde7f6a760c
 effects: []\n
 
 ## gesture-reconnect unreadable end
@@ -799,7 +815,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 917ac1b9470de183
+view: b5f0abaf4339e211
 effects: []\n
 
 ## gesture-reconnect without connector
@@ -815,7 +831,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 17bde4b9c2476334
+view: ae38a0ed591c1d64
 effects: []\n
 
 ## zoom-in
@@ -831,7 +847,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 8188880d3db41f49
+view: 6d8185abcfdc7d6c
 effects: []\n
 
 ## zoom-in at maximum
@@ -847,7 +863,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 6d55de9250eee077
+view: dcab8e73572ce8b3
 effects: []\n
 
 ## zoom-out
@@ -863,7 +879,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 3121663fe30a8690
+view: 71c0a08852f91fac
 effects: []\n
 
 ## zoom-out at minimum
@@ -879,7 +895,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 8abd6b1f9e7a0216
+view: 534a9bc969b3686c
 effects: []\n
 
 ## zoom-reset
@@ -895,7 +911,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: c091cf6befe172e6
+view: 0f6def1908fa0829
 effects: []\n
 
 ## toggle-snap on
@@ -911,7 +927,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: df3b884d929f659c
+view: 73dbd5a04b1cbfec
 effects: []\n
 
 ## toggle-snap off
@@ -927,7 +943,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 9ecc8b8654a21070
+view: 95ec2d0460b624bb
 effects: []\n
 
 ## align-left
@@ -943,7 +959,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: ec7fceec5ae594e6
-view: 85a57219b41c5b74
+view: bc6ac700ab7525a7
 effects: []\n
 
 ## align-left already arranged
@@ -959,7 +975,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: e3a52020767b4869
+view: 944ce2a2c4ae5f67
 effects: []\n
 
 ## align-left needs two
@@ -975,7 +991,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: e839cd587c19f89e
+view: f94b8152a84ec5be
 effects: []\n
 
 ## align-top
@@ -991,7 +1007,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: bcbd8ead89f662bc
-view: 67d263ce94607088
+view: d2b917ec8b6022f9
 effects: []\n
 
 ## distribute-horizontally
@@ -1007,7 +1023,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: fb8763624ca47e05
-view: c8000f54830fed0c
+view: 2b05c4ab0cca8e93
 effects: []\n
 
 ## distribute-horizontally needs three
@@ -1023,7 +1039,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 91d9b66879886f3f
+view: d94c1a51a62aadfc
 effects: []\n
 
 ## copy-selection
@@ -1039,7 +1055,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 803d205822f2a014
+view: b7274479cc745fb0
 effects: []\n
 
 ## copy-selection without nodes
@@ -1055,7 +1071,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: a9aabd99cac2f2d3
+view: e69884853122ee72
 effects: []\n
 
 ## choose-template
@@ -1071,7 +1087,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: f7bb0f4bad63c56d
+view: 0bd1bbfe9f57dee5
 effects: []\n
 
 ## insert-template
@@ -1087,7 +1103,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 488fe526057c74e5
-view: c7f6c360e228563f
+view: 1fff23f816935add
 effects: []\n
 
 ## insert-template unknown
@@ -1103,7 +1119,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: ebecb02b3ccbcdb8
+view: 07fdfb866da8d8dc
 effects: []\n
 
 ## insert-template without choice
@@ -1119,7 +1135,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: ebecb02b3ccbcdb8
+view: 07fdfb866da8d8dc
 effects: []\n
 
 ## insert-template from clipboard
@@ -1135,7 +1151,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: d9d3a3941084d864
-view: a5dd87fc79b832ac
+view: 21db87bb87e457a4
 effects: []\n
 
 ## undo
@@ -1151,7 +1167,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: dd00e1bd3f11cb80
+view: 89fc4667d4789224
 effects: []\n
 
 ## undo with empty history
@@ -1167,7 +1183,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 8c38feb880f12d86
+view: 85b361faa24a73fd
 effects: []\n
 
 ## redo
@@ -1183,7 +1199,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 35be2766db4631aa
-view: 256644d6f9dd29d1
+view: 77f11b8a79596148
 effects: []\n
 
 ## redo with nothing undone
@@ -1199,7 +1215,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2c5bada31a4fdc41
+view: 86468accdf54565d
 effects: []\n
 
 ## choose-field
@@ -1215,7 +1231,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2e773df868de1c65
+view: b0eee43158d04df0
 effects: []\n
 
 ## choose-field unreadable
@@ -1231,7 +1247,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2e773df868de1c65
+view: b0eee43158d04df0
 effects: []\n
 
 ## set-field-value enum by label
@@ -1247,7 +1263,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: d4d1b2df0b5c57a0
-view: a81bb4119642a44e
+view: 0e7dd3cfbf5a1ef3
 effects: []\n
 
 ## set-field-value enum invalid
@@ -1263,7 +1279,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 27766de6aae80c75
+view: da242cf939789d33
 effects: []\n
 
 ## set-field-value url
@@ -1279,7 +1295,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 574a2b7065eac3af
-view: 00eff4ce59cc9807
+view: 4db1ad89115f3aaf
 effects: []\n
 
 ## set-field-value text
@@ -1295,7 +1311,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 66e1f919b2f188a8
-view: a082b885824dfc50
+view: 99c736f448911ab1
 effects: []\n
 
 ## set-field-value tags
@@ -1311,7 +1327,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 744536cc202a254e
-view: 37f0578510a193cf
+view: 40144c70f56bec63
 effects: []\n
 
 ## set-field-value number
@@ -1327,7 +1343,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 25c68dbf48f9c633
-view: 617e5eef65da484e
+view: 3744315ad47b5ec3
 effects: []\n
 
 ## set-field-value number invalid
@@ -1343,7 +1359,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 2741e7f9b22bbbbc
-view: 0f25273a00ec7fb0
+view: 790b74dc0ef67fb7
 effects: []\n
 
 ## set-field-value boolean
@@ -1359,7 +1375,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 79ebe4f01766378f
-view: f435b31fb5332324
+view: 3b3914a7c9634c4d
 effects: []\n
 
 ## set-field-value boolean invalid
@@ -1375,7 +1391,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: b9fed67553483a85
-view: 52152e040fb8a150
+view: a4fc74eaa3e51ab9
 effects: []\n
 
 ## set-field-value date
@@ -1391,7 +1407,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 9acadad6dc71422e
-view: 8b6193541f58c20d
+view: d6449b8e901e869d
 effects: []\n
 
 ## set-field-value multi-selection
@@ -1407,7 +1423,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 0adbb1258ed8d1fa
-view: bc4e06ccd33c15e5
+view: 4c413fddb1cebc97
 effects: []\n
 
 ## set-field-value without selection
@@ -1423,7 +1439,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 20c6e0a60d48f204
+view: 41359418c35b1429
 effects: []\n
 
 ## set-field-value without field
@@ -1439,7 +1455,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 00ea2bfa03a3604e
+view: aabfd571e36d15d8
 effects: []\n
 
 ## set-field-option
@@ -1455,7 +1471,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: d4d1b2df0b5c57a0
-view: a81bb4119642a44e
+view: 0e7dd3cfbf5a1ef3
 effects: []\n
 
 ## set-field-unknown
@@ -1471,7 +1487,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 070f2424b5c6f0a6
-view: 760db3b664d75041
+view: c554aa5d8ae6d1e4
 effects: []\n
 
 ## clear-field
@@ -1487,7 +1503,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 67c5b8a26bb6b37f
-view: 41ea8dd307e70c5f
+view: ca42f675b18b51dc
 effects: []\n
 
 ## set-fill
@@ -1503,7 +1519,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: e006c3ba21186e11
-view: 63518ddaf14fd034
+view: f5b95dc452cd5009
 effects: []\n
 
 ## set-fill invalid
@@ -1519,7 +1535,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 1c1d54a9179e732f
+view: b141c44a52ecf1fd
 effects: []\n
 
 ## set-fill without selection
@@ -1535,7 +1551,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 20c6e0a60d48f204
+view: 41359418c35b1429
 effects: []\n
 
 ## choose-fill-palette
@@ -1551,7 +1567,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: b0f36b4361c8cc1f
-view: b834ba55bbc035a2
+view: 34f27d67de00124f
 effects: []\n
 
 ## choose-fill-palette without selection
@@ -1567,7 +1583,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 096a81c14f3af667
+view: e2e9b6388966df0d
 effects: []\n
 
 ## reset-fill
@@ -1583,7 +1599,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 0d135f3cf3b98a52
-view: 14b32dc48e8e0b96
+view: 986a41bd810ca776
 effects: []\n
 
 ## reset-fill without selection
@@ -1599,7 +1615,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 20c6e0a60d48f204
+view: 41359418c35b1429
 effects: []\n
 
 ## choose-style
@@ -1615,7 +1631,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 3f46c3fc84f3f6b5
-view: fd06d46a1ff36352
+view: 7549c77444e074cf
 effects: []\n
 
 ## choose-style none
@@ -1631,7 +1647,39 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 463ad637ffad10bf
-view: d58b85cf7c3a127e
+view: ffcf8ae11873f5e6
+effects: []\n
+
+## clear-style
+status: Style removed.
+history: undo=1 redo=0
+selection: node:budget-check
+pending: none
+surface: page=- workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: 463ad637ffad10bf
+view: ffcf8ae11873f5e6
+effects: []\n
+
+## clear-style without selection
+status: Select an item first.
+history: undo=0 redo=0
+selection: 
+pending: none
+surface: page=- workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: 399cbfd55e4ef174
+view: 41359418c35b1429
 effects: []\n
 
 ## choose-style without selection
@@ -1647,7 +1695,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 20c6e0a60d48f204
+view: 41359418c35b1429
 effects: []\n
 
 ## draft-field-name
@@ -1663,7 +1711,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 09bd75d63b36a67f
+view: 7ad8a5b3a568af00
 effects: []\n
 
 ## draft-field-type
@@ -1679,7 +1727,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: f55b5fb70c2997e9
+view: c8bdaa343102d5bd
 effects: []\n
 
 ## draft-field-options
@@ -1695,7 +1743,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: d190768379b7572f
+view: c40988ecee27f06b
 effects: []\n
 
 ## draft-field-scope
@@ -1711,7 +1759,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 3ba90be78fbd1988
+view: 40f4616b332aeb5e
 effects: []\n
 
 ## draft-field-scope unknown
@@ -1727,7 +1775,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 6abea13a260d52e7
+view: 3ad32c62e04d6c4d
 effects: []\n
 
 ## create-field choice
@@ -1743,7 +1791,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: cf65c68cd2a8c1cf
-view: 61a1ec6e2c74fa86
+view: 5079f0cd9030e6b6
 effects: []\n
 
 ## create-field choice without options
@@ -1759,7 +1807,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: b338d0d69bf2ce7c
+view: 1ea6c6ef0a5504a8
 effects: []\n
 
 ## create-field without name
@@ -1775,7 +1823,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 1b4e13f88ede9908
+view: 220afb5120c6ff46
 effects: []\n
 
 ## create-field text editor-only
@@ -1791,7 +1839,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 9ec73011c74b303d
-view: 6a11d41b528d2f13
+view: b5865671ff855933
 effects: []\n
 
 ## create-field export-only clashing key
@@ -1807,7 +1855,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: fcaf9a554f1bacf0
-view: e80d6b3543f7e3ac
+view: ad63dd8b6b9713da
 effects: []\n
 
 ## create-field url
@@ -1823,7 +1871,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 812ef459c87986b5
-view: b63b61fc4608fdd6
+view: b3b46001001d46b1
 effects: []\n
 
 ## create-field tags
@@ -1839,7 +1887,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 6205cc2eb587a753
-view: 1aefc33827df0a9e
+view: 0ce8036a9aa029d3
 effects: []\n
 
 ## create-field unknown type is text
@@ -1855,7 +1903,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 253d29303cf4fe71
-view: c547894cf5317061
+view: b02c358d1f8acdd0
 effects: []\n
 
 ## draft-slot-name
@@ -1871,7 +1919,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 67955f9d342fc2c6
+view: 0eb51d4085a8170a
 effects: []\n
 
 ## draft-slot-color
@@ -1887,7 +1935,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 88d4e08c11f7968e
+view: ad3bfc925971add5
 effects: []\n
 
 ## create-slot
@@ -1903,7 +1951,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: d3f6739aef74f34f
-view: e3073841baedb982
+view: 95507aa0ceac547a
 effects: []\n
 
 ## create-slot clashing key
@@ -1919,7 +1967,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 27811ce7627b80ab
-view: 783f726574629674
+view: 2bf6db913500dca3
 effects: []\n
 
 ## create-slot without name
@@ -1935,7 +1983,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: cb5a4c1e07848b3e
+view: cb4c505a4cce6244
 effects: []\n
 
 ## create-slot invalid color
@@ -1951,7 +1999,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 68c05c46fff6305a
+view: ba34c769fc7c44eb
 effects: []\n
 
 ## delete-slot in use
@@ -1967,7 +2015,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: d8759dd89f98334a
+view: bd952c359de536da
 effects: []\n
 
 ## delete-slot unused
@@ -1983,7 +2031,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 8c28b81926fbdb73
+view: d3f881da59a63c89
 effects: []\n
 
 ## delete-slot unreadable
@@ -1999,7 +2047,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2e773df868de1c65
+view: b0eee43158d04df0
 effects: []\n
 
 ## materialize-slot
@@ -2015,7 +2063,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: d87e142ea7a37242
-view: 42cf6ec269cd6082
+view: 4f7e1264da800641
 effects: []\n
 
 ## materialize-slot unreadable
@@ -2031,7 +2079,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2e773df868de1c65
+view: b0eee43158d04df0
 effects: []\n
 
 ## mapping-value
@@ -2047,7 +2095,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2e773df868de1c65
+view: b0eee43158d04df0
 effects: []\n
 
 ## mapping-slot
@@ -2063,7 +2111,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 156c71fbef2992e3
+view: 40962a0ea6101619
 effects: []\n
 
 ## create-mapping-rule defines
@@ -2079,7 +2127,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: fe30ddfbfdbd49c4
-view: 1011505f325a1805
+view: ac18f681c15cc2ec
 effects: []\n
 
 ## create-mapping-rule updates
@@ -2095,7 +2143,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 49b8c1904009f065
-view: 541d6279eed1cbc8
+view: ce99f227f4461cc0
 effects: []\n
 
 ## create-mapping-rule unknown value
@@ -2111,7 +2159,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 892f2eb1c11fe08f
+view: ae6fcec2f8a66d4b
 effects: []\n
 
 ## create-mapping-rule incomplete
@@ -2127,7 +2175,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: c5bcd48d72b37774
+view: 7d4a892567cde5c1
 effects: []\n
 
 ## create-mapping-rule non-choice field
@@ -2143,7 +2191,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 081e75b3137525ef
+view: 59c186153310a196
 effects: []\n
 
 ## create-mapping-rule without field
@@ -2159,7 +2207,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 8f90feebbb5db2dd
+view: 16824bba53674ec3
 effects: []\n
 
 ## assign-lane
@@ -2175,7 +2223,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 1efd10780d0fa755
-view: 170666ec29e7ba9c
+view: 33bf362170feed5b
 effects: []\n
 
 ## assign-lane none
@@ -2191,7 +2239,39 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: bcf3559321020124
-view: e938c10a235f9b3c
+view: 2abce4d3b755959a
+effects: []\n
+
+## clear-lane
+status: Lane changed. Responsibility for 'Prepare request' changes from Requester to no lane.
+history: undo=1 redo=0
+selection: node:prepare
+pending: none
+surface: page=- workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: bcf3559321020124
+view: 2abce4d3b755959a
+effects: []\n
+
+## clear-lane without selection
+status: Select an item to change its lane.
+history: undo=0 redo=0
+selection: 
+pending: none
+surface: page=- workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: 399cbfd55e4ef174
+view: b32d5a09d3fa6755
 effects: []\n
 
 ## assign-lane without selection
@@ -2207,7 +2287,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: fd57b6cff14b6658
+view: b32d5a09d3fa6755
 effects: []\n
 
 ## add-page
@@ -2223,7 +2303,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: c6b945656ffdcf1c
-view: 5a19254657ff1e0f
+view: 4b7b2f6b969a40ef
 effects: []\n
 
 ## add-page twice
@@ -2239,7 +2319,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: aa2cd79d650ef458
-view: 604e2193f2fa3fc1
+view: a17da41bdf3216cf
 effects: []\n
 
 ## open-page
@@ -2255,7 +2335,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: c6b945656ffdcf1c
-view: 1cab758aa5ebf041
+view: 26a825458dccc106
 effects: []\n
 
 ## open-page unreadable
@@ -2271,7 +2351,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: dea96cdefc0be882
+view: fe3cbe9f57640968
 effects: []\n
 
 ## open-diagram
@@ -2287,7 +2367,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: c6b945656ffdcf1c
-view: ab54839a363ab32b
+view: 073c8a1d972f427b
 effects: []\n
 
 ## layout-add-heading
@@ -2303,7 +2383,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: afb42e120f53807a
+view: 140c27035f6d0c05
 effects: []\n
 
 ## layout-add-heading twice
@@ -2319,7 +2399,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 21ed445327f7b536
-view: 2b7533d610074a72
+view: 004081089a609388
 effects: []\n
 
 ## layout-add-heading without page
@@ -2335,7 +2415,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 9bb50a5524713a30
+view: f38de9ab0c2ea14a
 effects: []\n
 
 ## layout-set-text heading
@@ -2351,7 +2431,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 4fd98f629c20d4c3
-view: 126a3895bfb991cf
+view: f3af448f834030da
 effects: []\n
 
 ## layout-set-text content key
@@ -2367,7 +2447,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 2704ad6ce085b183
-view: 303a62695eb64840
+view: c357023c928d1020
 effects: []\n
 
 ## layout-set-text without page
@@ -2383,7 +2463,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 9bb50a5524713a30
+view: f38de9ab0c2ea14a
 effects: []\n
 
 ## layout-target container
@@ -2399,7 +2479,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: c6b945656ffdcf1c
-view: ea10a39849617414
+view: d896d07950f5a968
 effects: []\n
 
 ## layout-target root
@@ -2415,7 +2495,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2e773df868de1c65
+view: b0eee43158d04df0
 effects: []\n
 
 ## layout-target empty
@@ -2431,7 +2511,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2e773df868de1c65
+view: b0eee43158d04df0
 effects: []\n
 
 ## layout-add-component stack
@@ -2447,7 +2527,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 6684ca828df091f3
-view: 160e31aefae1a308
+view: 9d875d66c6dd2392
 effects: []\n
 
 ## layout-add-component heading
@@ -2463,7 +2543,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: fd8915add806928a
+view: 042829feda1b1b7b
 effects: []\n
 
 ## layout-add-component text
@@ -2479,7 +2559,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 98a682f9eecdb351
-view: 98cb4bcea6e356e0
+view: 3a85dd550327d28d
 effects: []\n
 
 ## layout-add-component button
@@ -2495,7 +2575,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 6eb550d955d07da5
-view: b170061c804a33e3
+view: 40fc39c9140c60b3
 effects: []\n
 
 ## layout-add-component link-button
@@ -2511,7 +2591,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 95aa1c2f7ec43959
-view: 5c63a8f67630abd3
+view: 1272d75e85c0e941
 effects: []\n
 
 ## layout-add-component text-field
@@ -2527,7 +2607,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: d5265f8a3476894e
-view: a62befce238be22c
+view: bdd7f7a44102d88f
 effects: []\n
 
 ## layout-add-component actions
@@ -2543,7 +2623,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: b6357e5ba3b43179
-view: 1b1712131ce1a105
+view: 21e94bc4445d2908
 effects: []\n
 
 ## layout-add-component surface
@@ -2559,7 +2639,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: c5bfe4082565aaa0
-view: fbccc1bf8f058079
+view: d4427e8606b89e17
 effects: []\n
 
 ## layout-add-component responsive-grid
@@ -2575,7 +2655,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 1e4f0a5dd396abbe
-view: fd140a05b41f0a45
+view: 7b2f4b69e25f9103
 effects: []\n
 
 ## layout-add-component alert
@@ -2591,7 +2671,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 2b60954034fbf1f9
-view: da5ce73ddb0b53b2
+view: ac97062c62a6e04a
 effects: []\n
 
 ## layout-add-component metric-card
@@ -2607,7 +2687,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 669a8b387fa62c98
-view: 4a02ead63731b83b
+view: b06b815225a4b137
 effects: []\n
 
 ## layout-add-component workflow
@@ -2623,7 +2703,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: f55f15e169ef9e99
-view: 1594702eb1fb3fe9
+view: fa29ef34a0edc8f7
 effects: []\n
 
 ## layout-add-component workflow with a current workflow
@@ -2639,7 +2719,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: a97a6303b6f1236a
-view: b78943d3e1d78e79
+view: a78cbff06bff6d8b
 effects: []\n
 
 ## layout-add-component unknown
@@ -2655,7 +2735,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: c6b945656ffdcf1c
-view: 50e81e2c01f7b8d3
+view: 118ff2829c366683
 effects: []\n
 
 ## layout-add-component without page
@@ -2671,7 +2751,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 9bb50a5524713a30
+view: f38de9ab0c2ea14a
 effects: []\n
 
 ## layout-add-component into a container
@@ -2687,7 +2767,71 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 3ee5fe83aeab557b
-view: cd6f1ac1fb67f18c
+view: cca1a1edfaa14a74
+effects: []\n
+
+## layout-select
+status: Editing page-1-heading.
+history: undo=3 redo=0
+selection: 
+pending: none
+surface: page=page-1 workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: 816c83155ef50219
+view: c135fd5481851b8a
+effects: []\n
+
+## layout-select unknown
+status: That component is no longer on the page.
+history: undo=2 redo=0
+selection: 
+pending: none
+surface: page=page-1 workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: 904485c9832ded8b
+view: f4a15985fccf5e4d
+effects: []\n
+
+## layout-remove the selected one
+status: Removed page-1-button.
+history: undo=3 redo=0
+selection: 
+pending: none
+surface: page=page-1 workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: af5b865d5cdb1339
+view: 06d0f774ff1e9f96
+effects: []\n
+
+## layout-move-up the selected one
+status: Reordered.
+history: undo=4 redo=0
+selection: 
+pending: none
+surface: page=page-1 workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: 2d39b21633ee4886
+view: 466a51b9e265158c
 effects: []\n
 
 ## layout-add-component missing target falls back to root
@@ -2703,7 +2847,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 98a682f9eecdb351
-view: de7efec98b80b60d
+view: d6285d92c9df15c8
 effects: []\n
 
 ## layout-move-up
@@ -2719,7 +2863,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 2d39b21633ee4886
-view: 0bb51e5bacb90f6f
+view: 466a51b9e265158c
 effects: []\n
 
 ## layout-move-up at top
@@ -2735,7 +2879,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: 55fa6b78e195aad3
+view: 05da7f19d3ff9eb9
 effects: []\n
 
 ## layout-move-down
@@ -2751,7 +2895,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 2d39b21633ee4886
-view: 0bb51e5bacb90f6f
+view: 466a51b9e265158c
 effects: []\n
 
 ## layout-move-down unknown
@@ -2767,7 +2911,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: 0b541c3ad6baffab
+view: f4a15985fccf5e4d
 effects: []\n
 
 ## layout-move-up nested
@@ -2783,7 +2927,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 0e5876de459f772f
-view: 2b07ccad3ef3a274
+view: 222f23abade6a4c7
 effects: []\n
 
 ## layout-set-text description
@@ -2799,7 +2943,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 1fdea0e7281535f7
-view: bb304a9c5fe325a2
+view: 50570f2a6837040f
 effects: []\n
 
 ## layout-set-property alignment
@@ -2815,7 +2959,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 31a299eee33fe2a7
-view: 253ac5584f0e4b49
+view: 72ec56b2f614d2c8
 effects: []\n
 
 ## layout-set-property clear
@@ -2831,7 +2975,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 1e4f0a5dd396abbe
-view: ddba6322dbc2036b
+view: c6fbba8b89988c8d
 effects: []\n
 
 ## layout-set-property bool
@@ -2847,7 +2991,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 13864867bd0bef31
-view: 08e156b0187216b1
+view: fbd4519f36d404e9
 effects: []\n
 
 ## layout-set-property invalid
@@ -2863,7 +3007,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 1e4f0a5dd396abbe
-view: 92c6088b44a581a3
+view: cb64f5a5a34764ef
 effects: []\n
 
 ## layout-set-property malformed
@@ -2879,7 +3023,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: 376401e9618d979e
+view: 2fe1cdb9640ba2fd
 effects: []\n
 
 ## layout-set-property without page
@@ -2895,7 +3039,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 9bb50a5524713a30
+view: f38de9ab0c2ea14a
 effects: []\n
 
 ## layout-remove
@@ -2911,7 +3055,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: af5b865d5cdb1339
-view: 7391ba8a440048c6
+view: 06d0f774ff1e9f96
 effects: []\n
 
 ## layout-remove container clears target
@@ -2927,7 +3071,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: af5b865d5cdb1339
-view: 294df82d49b1f66c
+view: aeca90e182623025
 effects: []\n
 
 ## layout-remove root
@@ -2943,7 +3087,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: c6b945656ffdcf1c
-view: 145d71ca7f78427d
+view: 5bce529f3af2d4e1
 effects: []\n
 
 ## layout-remove unknown
@@ -2959,7 +3103,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: 0b541c3ad6baffab
+view: f4a15985fccf5e4d
 effects: []\n
 
 ## layout-density
@@ -2975,7 +3119,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 0f29bc331413678f
-view: 1ac2e49eb8f3d204
+view: 9f4b1b460cee1380
 effects: []\n
 
 ## layout-density without page
@@ -2991,7 +3135,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 9bb50a5524713a30
+view: f38de9ab0c2ea14a
 effects: []\n
 
 ## save
@@ -3007,7 +3151,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=35be2766db4631aa incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 35be2766db4631aa
-view: e444efd0a41f5d9a
+view: 24468e9829e532c1
 effects: [\n  {\n    "kind": "Storage",\n    "correlationId": "save",\n    "operation": "set",\n    "key": "forma-studio.project",\n    "value": "<sha:35be2766db4631aa len:14340>"\n  }\n]\n
 
 ## load
@@ -3023,7 +3167,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 89d8cff616f0265f
+view: 342bdd14c8191341
 effects: [\n  {\n    "kind": "Storage",\n    "correlationId": "load",\n    "operation": "get",\n    "key": "forma-studio.project"\n  }\n]\n
 
 ## check-saved
@@ -3039,7 +3183,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: ae7edfd1c009123f
+view: 585f559f6abbdc6e
 effects: [\n  {\n    "kind": "Storage",\n    "correlationId": "compare",\n    "operation": "get",\n    "key": "forma-studio.project"\n  }\n]\n
 
 ## effect save success
@@ -3055,7 +3199,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=35be2766db4631aa saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 35be2766db4631aa
-view: ca36f45c7994d45c
+view: e2338897072389ba
 effects: []\n
 
 ## effect save failure
@@ -3071,7 +3215,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: af8a228b5482f2d4
+view: 2207f7f5e5304def
 effects: []\n
 
 ## effect load success
@@ -3087,7 +3231,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2b98c6d19393571f
+view: ec9251872be63cf6
 effects: []\n
 
 ## effect load nothing saved
@@ -3103,7 +3247,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: c8bd1b05887fb33b
+view: 80ebebf7fa26ebfd
 effects: []\n
 
 ## effect load unreadable
@@ -3119,7 +3263,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: ba2e050bd7f82c1c
+view: f6b4a727c83ef21a
 effects: []\n
 
 ## effect compare unchanged
@@ -3135,7 +3279,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 3009382800415930
+view: 9b1658252a93d413
 effects: []\n
 
 ## effect compare changed
@@ -3151,7 +3295,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=82610bbd21a33c10 takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: cd2fb6f76db4d9c1
+view: dfd1985218f2efad
 effects: []\n
 
 ## effect compare nothing saved
@@ -3167,7 +3311,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: c8bd1b05887fb33b
+view: 80ebebf7fa26ebfd
 effects: []\n
 
 ## effect compare unreadable
@@ -3183,7 +3327,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: ba2e050bd7f82c1c
+view: f6b4a727c83ef21a
 effects: []\n
 
 ## effect unknown correlation
@@ -3199,7 +3343,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2e773df868de1c65
+view: b0eee43158d04df0
 effects: []\n
 
 ## effect copy-export
@@ -3215,7 +3359,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: f7d906fae2e3781a
+view: 006b0de6ddc18a21
 effects: []\n
 
 ## merge-take-saved
@@ -3231,7 +3375,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=82610bbd21a33c10 takeSaved=node:order
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: cd2fb6f76db4d9c1
+view: dfd1985218f2efad
 effects: []\n
 
 ## merge-keep-mine
@@ -3247,7 +3391,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=82610bbd21a33c10 takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: cd2fb6f76db4d9c1
+view: dfd1985218f2efad
 effects: []\n
 
 ## merge-cancel
@@ -3263,7 +3407,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 63095d112cf28cd2
+view: 92e7b659b5422444
 effects: []\n
 
 ## merge-apply
@@ -3279,7 +3423,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=82610bbd21a33c10 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 82610bbd21a33c10
-view: 1dea9006b4dc51a3
+view: 6be42797bf8ae47f
 effects: []\n
 
 ## merge-apply with a conflict taken from saved
@@ -3295,7 +3439,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=82610bbd21a33c10 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: fa4be00fced6b53e
-view: 962345e7ed0489f4
+view: 29bb80968740c144
 effects: []\n
 
 ## merge-apply keeping mine
@@ -3311,7 +3455,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=82610bbd21a33c10 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: fa4be00fced6b53e
-view: 962345e7ed0489f4
+view: 29bb80968740c144
 effects: []\n
 
 ## merge-apply without incoming
@@ -3327,7 +3471,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 76089bf467886609
+view: d8e46d41fa49888d
 effects: []\n
 
 ## open-workflows
@@ -3343,7 +3487,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 564582aa1918848d
+view: 932bdd902e020226
 effects: []\n
 
 ## workflow-new
@@ -3359,7 +3503,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 0daf27969058cfdd
+view: 631d507d6e3bc501
 effects: []\n
 
 ## workflow-new twice
@@ -3375,7 +3519,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: f77fe47a0a5ddf75
+view: 7806e59c4487ce9b
 effects: []\n
 
 ## workflow-opened
@@ -3391,7 +3535,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 1130b676625ef08d
+view: ec764a006c357fe3
 effects: []\n
 
 ## workflow-opened unreadable
@@ -3407,7 +3551,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 83bec1e937e5605e
+view: b616be7392464a53
 effects: []\n
 
 ## workflow-changed
@@ -3423,7 +3567,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 324e230e575fe7e9
+view: 1d2b82f81e8dda69
 effects: []\n
 
 ## workflow-changed unreadable
@@ -3439,7 +3583,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: e9be338e9aefe939
+view: 9e8973a1d3afe8e8
 effects: []\n
 
 ## workflow-select
@@ -3455,7 +3599,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: d6f3a4487881d5e7
+view: 77944a6bf4e79402
 effects: []\n
 
 ## workflow-select unknown
@@ -3471,7 +3615,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 51796397c197ab3f
+view: 115e35ab8ad6e965
 effects: []\n
 
 ## workflow-close
@@ -3487,7 +3631,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 94849a73ba80d88c
+view: f8304e33a9980d28
 effects: []\n
 
 ## workflow-save
@@ -3503,8 +3647,8 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: aa716ead05e7683a
-effects: [\n  {\n    "kind": "Storage",\n    "correlationId": "workflows-save",\n    "operation": "set",\n    "key": "forma-studio.workflows",\n    "value": "<sha:9f8927f6c3cb3671 len:544>"\n  }\n]\n
+view: e40ce4aa2a82aa86
+effects: [\n  {\n    "kind": "Storage",\n    "correlationId": "workflows-save",\n    "operation": "set",\n    "key": "forma-studio.workflows",\n    "value": "<sha:12c6a31223c344f8 len:544>"\n  }\n]\n
 
 ## workflow-load
 status: Opening saved workflows…
@@ -3519,7 +3663,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: b94de8ed08a27f9d
+view: 08f7d341d08d7526
 effects: [\n  {\n    "kind": "Storage",\n    "correlationId": "workflows-load",\n    "operation": "get",\n    "key": "forma-studio.workflows"\n  }\n]\n
 
 ## effect workflows-save
@@ -3535,7 +3679,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 5a107007178ce5a2
+view: a0086d53b7969dd4
 effects: []\n
 
 ## effect workflows-load
@@ -3551,7 +3695,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 74c29c2ceee5c335
+view: 997ad17a3bb79a35
 effects: []\n
 
 ## effect workflows-load nothing saved
@@ -3567,7 +3711,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 21777d28906826ef
+view: 648a3d900bd78202
 effects: []\n
 
 ## effect workflows-load unreadable
@@ -3583,7 +3727,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 7a13755acd9aeebf
+view: bb47af6693ec26cf
 effects: []\n
 
 ## export-target document
@@ -3599,7 +3743,7 @@ export: target=HtmlDocument brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: c70ffe97e1cf6e94
+view: 64dcca5932c52db4
 effects: []\n
 
 ## export-target other
@@ -3615,7 +3759,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2e773df868de1c65
+view: b0eee43158d04df0
 effects: []\n
 
 ## export-interactive on
@@ -3631,7 +3775,7 @@ export: target=HtmlFragment brand=- interactive=true file=export.html text=e3b0c
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: e8a21b488b34be23
+view: f8d5f65ed9c20fd5
 effects: []\n
 
 ## export-interactive off
@@ -3647,7 +3791,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 5fe6c6133f5ee255
+view: 6fe7aa32626affa6
 effects: []\n
 
 ## export-brand
@@ -3663,7 +3807,7 @@ export: target=HtmlFragment brand=example-harbor interactive=false file=export.h
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: d1fa63d685a36343
+view: 58de1d615ccd5351
 effects: []\n
 
 ## export-brand none
@@ -3679,7 +3823,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2e773df868de1c65
+view: b0eee43158d04df0
 effects: []\n
 
 ## export-brand empty
@@ -3695,7 +3839,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2e773df868de1c65
+view: b0eee43158d04df0
 effects: []\n
 
 ## export-page
@@ -3707,11 +3851,11 @@ surface: page=page-1 workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=e82f06b9370f821e omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css.
+export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=c0807aa6980939a0 omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: bbd09a872f2e04cc
+view: cc69933060b4b4cc
 effects: []\n
 
 ## export-page document with brand
@@ -3723,11 +3867,11 @@ surface: page=page-1 workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlDocument brand=example-harbor interactive=false file=page-1.html text=1bc6fd13dd0badc6 omitted=0 summary=HTML document for page-1. Needs: @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css, @echelon-foundry/design-system@0.4.0/brands/example-harbor.css.
+export: target=HtmlDocument brand=example-harbor interactive=false file=page-1.html text=e542237de0671396 omitted=0 summary=HTML document for page-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css, @echelon-foundry/design-system@2.2.0/marketing.css, @echelon-foundry/design-system@2.2.0/brands/example-harbor.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: cbddf19dff21fc4e
+view: 42ec543bc6592013
 effects: []\n
 
 ## export-brand echelon
@@ -3743,7 +3887,7 @@ export: target=HtmlFragment brand=echelon interactive=false file=export.html tex
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 52c050b816e95412
+view: 5fd62534ae6ca278
 effects: []\n
 
 ## export-page document with echelon brand
@@ -3755,11 +3899,11 @@ surface: page=page-1 workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlDocument brand=echelon interactive=false file=page-1.html text=796035566dcfca4b omitted=0 summary=HTML document for page-1. Needs: @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css, @echelon-foundry/echelon-theme@1.1.0/echelon.css, @echelon-foundry/echelon-theme@1.1.0/echelon-fonts.css, @echelon-foundry/echelon-theme@1.1.0/echelon-app.css.
+export: target=HtmlDocument brand=echelon interactive=false file=page-1.html text=3759006982685e5b omitted=0 summary=HTML document for page-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css, @echelon-foundry/design-system@2.2.0/marketing.css, @echelon-foundry/echelon-theme@1.1.0/echelon.css, @echelon-foundry/echelon-theme@1.1.0/echelon-fonts.css, @echelon-foundry/echelon-theme@1.1.0/echelon-app.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: 2ecb13bfe5c70c35
+view: f2258393f154efbb
 effects: []\n
 
 ## export-page falls back to first page
@@ -3771,11 +3915,27 @@ surface: page=- workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=e82f06b9370f821e omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css.
+export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=c0807aa6980939a0 omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: fb38b7831b13628b
+view: 5c8bc6f272737b1d
+effects: []\n
+
+## export-page with an item left out
+status: Exported page-1; 1 item(s) were left out (listed below).
+history: undo=2 redo=0
+selection: 
+pending: none
+surface: page=page-1 workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=145c0ab4920ce6d9 omitted=1 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=not-loaded loading=- target=- query=
+project: f55f15e169ef9e99
+view: 7d896577a87fc820
 effects: []\n
 
 ## export-page without pages
@@ -3791,7 +3951,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 4d954479667c3482
+view: f02f84dea920e3a4
 effects: []\n
 
 ## export-component
@@ -3803,11 +3963,11 @@ surface: page=page-1 workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlFragment brand=- interactive=false file=page-1-heading.fragment.html text=a0b98ac2e5da1871 omitted=0 summary=HTML fragment for page-1-heading. Needs: @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css.
+export: target=HtmlFragment brand=- interactive=false file=page-1-heading.fragment.html text=02390c9264e57e38 omitted=0 summary=HTML fragment for page-1-heading. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: 9bfcc9447d4a9dec
+view: fc355da9c7990abe
 effects: []\n
 
 ## export-component gone
@@ -3823,7 +3983,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: 0b541c3ad6baffab
+view: f4a15985fccf5e4d
 effects: []\n
 
 ## export-component without page
@@ -3839,7 +3999,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: c758897024a706c7
+view: 6e69801aa1cbd164
 effects: []\n
 
 ## export-workflow
@@ -3851,11 +4011,11 @@ surface: page=- workflows=true layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=1 current=workflow-1 revision=1 unsaved=workflow-1
-export: target=HtmlFragment brand=- interactive=false file=workflow-1.fragment.html text=e7f0c1259d9d4962 omitted=0 summary=HTML fragment for workflow-1. Needs: @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css.
+export: target=HtmlFragment brand=- interactive=false file=workflow-1.fragment.html text=502288891d21e741 omitted=0 summary=HTML fragment for workflow-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: daa821f2f858f3d4
+view: 6d7ab0f02bd2ef9b
 effects: []\n
 
 ## export-workflow interactive
@@ -3867,11 +4027,11 @@ surface: page=- workflows=true layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=1 current=workflow-1 revision=1 unsaved=workflow-1
-export: target=HtmlFragment brand=- interactive=true file=workflow-1.fragment.html text=0af1c147779ea83b omitted=0 summary=HTML fragment for workflow-1. Needs: @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css, @echelon-foundry/forma-workflow@1.2.0/forma-workflow.css, @echelon-foundry/forma-workflow@1.2.0/forma-workflow.js.
+export: target=HtmlFragment brand=- interactive=true file=workflow-1.fragment.html text=18b4bf9a3cbf5b60 omitted=0 summary=HTML fragment for workflow-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css, @echelon-foundry/forma-workflow@2.1.0/forma-workflow.css, @echelon-foundry/forma-workflow@2.1.0/forma-workflow.js.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: ac24af212e6b49c8
+view: 6f6fccd5843eded0
 effects: []\n
 
 ## export-workflow without workflow
@@ -3887,7 +4047,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 8677b336b6780211
+view: bd11e386ccf215b0
 effects: []\n
 
 ## copy-export
@@ -3899,12 +4059,12 @@ surface: page=page-1 workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=e82f06b9370f821e omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css.
+export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=c0807aa6980939a0 omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css.
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: a88c4f65ddd61a4f
-effects: [\n  {\n    "kind": "Clipboard",\n    "correlationId": "copy-export",\n    "operation": "writeText",\n    "text": "<sha:e82f06b9370f821e len:229>"\n  }\n]\n
+view: 351f370b3cab68f4
+effects: [\n  {\n    "kind": "Clipboard",\n    "correlationId": "copy-export",\n    "operation": "writeText",\n    "text": "<sha:c0807aa6980939a0 len:229>"\n  }\n]\n
 
 ## copy-export with nothing exported
 status: Unrecognized action 'copy-export'.
@@ -3919,7 +4079,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: c1b76adbde95f836
+view: 8b9152d1772c57fd
 effects: []\n
 
 ## initialize requests the pinned icon registry
@@ -3935,7 +4095,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2e773df868de1c65
+view: b0eee43158d04df0
 effects: [\n  {\n    "kind": "Http",\n    "correlationId": "icon-registry",\n    "method": "GET",\n    "url": "./forma/icons/registry.json",\n    "timeoutMs": 15000,\n    "response": "text"\n  }\n]\n
 
 ## effect icon registry missing (an icon-less release)
@@ -3951,7 +4111,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=unavailable 3616a6ff250d3019 loading=- target=- query=
 project: 399cbfd55e4ef174
-view: dd409dc3e4ba5c2c
+view: ef6ea7cd653eee27
 effects: []\n
 
 ## effect icon registry refused
@@ -3967,7 +4127,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=unavailable 0cb830fe7eb4c1aa loading=- target=- query=
 project: 399cbfd55e4ef174
-view: ecb0afd1dcd8333e
+view: 7b2fc41fa12ce26f
 effects: []\n
 
 ## effect icon assets complete
@@ -3983,7 +4143,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2bd91ebbb0926bc5
+view: 395197cd98ad4bd0
 effects: []\n
 
 ## effect icon asset with a tampered digest
@@ -3999,7 +4159,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 2 verified, 1 refused loading=- target=- query=
 project: 399cbfd55e4ef174
-view: c8694767be7e638f
+view: 22a971f10b04dfe0
 effects: []\n
 
 ## icon-pick selected node
@@ -4015,7 +4175,23 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=diagram:purchase-request/node:prepare query=
 project: 399cbfd55e4ef174
-view: ac22554aa5157049
+view: c2ece7d5cd249c37
+effects: []\n
+
+## icon-pick-selected
+status: Icon picker opened. Choose an icon below.
+history: undo=0 redo=0
+selection: node:prepare
+pending: none
+surface: page=- workflows=false layoutTarget=-
+canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
+drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
+workflows: count=0 current=- revision=0 unsaved=
+export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0c44298fc1c14 omitted=0 summary=Nothing exported yet.
+review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
+icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=diagram:purchase-request/node:prepare query=
+project: 399cbfd55e4ef174
+view: c2ece7d5cd249c37
 effects: []\n
 
 ## icon-pick without selection
@@ -4031,7 +4207,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 7d4b2174c3ce5b97
+view: 303c99d6c5084e42
 effects: []\n
 
 ## icon-pick layout item
@@ -4047,7 +4223,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=page:page-1/component:page-1-button query=
 project: 6eb550d955d07da5
-view: 9fe570e176aa661c
+view: 3f719dd1f8373562
 effects: []\n
 
 ## icon-pick layout item without an icon property
@@ -4063,7 +4239,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 904485c9832ded8b
-view: 2396772d2c023ed6
+view: 533dd61633575397
 effects: []\n
 
 ## icon-pick unknown layout item
@@ -4079,7 +4255,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 6eb550d955d07da5
-view: 0d966587d89da2dc
+view: 0491673a021e8b9b
 effects: []\n
 
 ## icon-pick icons unavailable
@@ -4095,7 +4271,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=unavailable 3616a6ff250d3019 loading=- target=diagram:purchase-request/node:prepare query=
 project: 399cbfd55e4ef174
-view: 2181e680523056fc
+view: 51deef09819bb88e
 effects: []\n
 
 ## icon-search
@@ -4111,7 +4287,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=diagram:purchase-request/node:prepare query=SQUARE
 project: 399cbfd55e4ef174
-view: 804b2f1520af37c3
+view: a730910040802b51
 effects: []\n
 
 ## icon-choose
@@ -4127,7 +4303,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=diagram:purchase-request/node:prepare query=
 project: fd54316fe925dfff
-view: c3f413c835538c4f
+view: 5dd6151fcb7333c5
 effects: []\n
 
 ## icon-choose layout button
@@ -4143,7 +4319,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=page:page-1/component:page-1-button query=
 project: 117ac15ed7fbc79c
-view: b21b4180d0f06eda
+view: e2e4b0fdf4223e2b
 effects: []\n
 
 ## icon-choose not in the release
@@ -4159,7 +4335,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=diagram:purchase-request/node:prepare query=
 project: 399cbfd55e4ef174
-view: c792a423327b0a2a
+view: 25f908da14fe30ef
 effects: []\n
 
 ## icon-choose injected key
@@ -4175,7 +4351,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=diagram:purchase-request/node:prepare query=
 project: 399cbfd55e4ef174
-view: dc28d6ac6b7b0da6
+view: 377e2810552044cc
 effects: []\n
 
 ## icon-choose icons unavailable
@@ -4191,7 +4367,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=unavailable 3616a6ff250d3019 loading=- target=diagram:purchase-request/node:prepare query=
 project: 399cbfd55e4ef174
-view: f4564cf298d9da7a
+view: 0124b6b9de3149b1
 effects: []\n
 
 ## icon-choose without picker
@@ -4207,7 +4383,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=- query=
 project: 399cbfd55e4ef174
-view: cb4502a3de73614c
+view: 74754efd098f7be4
 effects: []\n
 
 ## icon-clear
@@ -4223,7 +4399,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=diagram:purchase-request/node:prepare query=
 project: 399cbfd55e4ef174
-view: 0e9ad0a9cf52460a
+view: 3105b6cf7dee5245
 effects: []\n
 
 ## icon-clear without picker
@@ -4239,7 +4415,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 8d1e3802352c59f6
+view: 318e92bdd5575f7a
 effects: []\n
 
 ## icon-copy
@@ -4255,7 +4431,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=diagram:purchase-request/node:prepare query=
 project: fd54316fe925dfff
-view: 0112be72a39458a5
+view: fa79357e80ec4234
 effects: [\n  {\n    "kind": "Clipboard",\n    "correlationId": "icon-clipboard",\n    "operation": "writeText",\n    "text": "<sha:27cc0eadfd42a841 len:411>"\n  }\n]\n
 
 ## icon-copy without icon
@@ -4271,7 +4447,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=diagram:purchase-request/node:prepare query=
 project: 399cbfd55e4ef174
-view: 9ef68250261c4738
+view: 4c731c068355abf5
 effects: []\n
 
 ## effect icon-clipboard
@@ -4287,7 +4463,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: f8b8e05ccf81d792
+view: 6389485a0a8af904
 effects: []\n
 
 ## icon-close
@@ -4303,7 +4479,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=- query=
 project: 399cbfd55e4ef174
-view: b701716bac5c25c0
+view: bbd00f70c5ae2935
 effects: []\n
 
 ## undo icon-choose
@@ -4319,7 +4495,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=diagram:purchase-request/node:prepare query=
 project: 399cbfd55e4ef174
-view: 7f3927adcfc0badb
+view: d6e4fb66a93addd1
 effects: []\n
 
 ## export-page with an icon
@@ -4331,11 +4507,11 @@ surface: page=page-1 workflows=false layoutTarget=-
 canvas: zoom=100 snap=false addKind=activity field=- template=- clipboard=-
 drafts: name= type=choice options= scope=PrintedAndExported slot= color= mapValue=- mapSlot=-
 workflows: count=0 current=- revision=0 unsaved=
-export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=0bc3425fdbdf81fe omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@0.0.0-test-fixture/tokens.css, @echelon-foundry/design-system@0.0.0-test-fixture/foundations.css, @echelon-foundry/design-system@0.0.0-test-fixture/components.css.
+export: target=HtmlFragment brand=- interactive=false file=page-1.fragment.html text=0bc3425fdbdf81fe omitted=0 summary=HTML fragment for page-1. Needs: @echelon-foundry/design-system@0.0.0-test-fixture/tokens.css, @echelon-foundry/design-system@0.0.0-test-fixture/foundations.css, @echelon-foundry/design-system@0.0.0-test-fixture/components.css. The design does not say what these buttons do, so they do nothing until your project adds their action or form: "Continue".
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=forma 0.0.0-test-fixture, 3 verified, 0 refused loading=- target=page:page-1/component:page-1-button query=
 project: 117ac15ed7fbc79c
-view: f6be8ad30cc28691
+view: c9a59406ac0021db
 effects: []\n
 
 ## unknown event name
@@ -4351,7 +4527,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: d6fef5b19327023a
+view: 8b073e66a6d8e541
 effects: []\n
 
 ## empty event name
@@ -4367,7 +4543,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 49d98ae8557533ef
+view: 5047a1999a4b8b33
 effects: []\n
 
 ## event message without event
@@ -4383,7 +4559,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2e773df868de1c65
+view: b0eee43158d04df0
 effects: []\n
 
 ## unknown message kind
@@ -4399,7 +4575,7 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: e5257047be5634eb
+view: 87e8ba3175c76641
 effects: []\n
 
 ## effect message without result
@@ -4415,5 +4591,5 @@ export: target=HtmlFragment brand=- interactive=false file=export.html text=e3b0
 review: baseline=399cbfd55e4ef174 saving=- incoming=- takeSaved=
 icons: availability=not-loaded loading=- target=- query=
 project: 399cbfd55e4ef174
-view: 2e773df868de1c65
+view: b0eee43158d04df0
 effects: []\n

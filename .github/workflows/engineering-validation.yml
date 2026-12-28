@@ -66,11 +66,20 @@ jobs:
       - name: Test F# engine (commands, history, persistence, appearance, disclosure)
         run: dotnet run --project tests/FormaStudio.Engine.Tests/FormaStudio.Engine.Tests.fsproj -c Release
 
+      - name: Check the editor page against its view contract
+        run: npm run view:check
+
       - name: HTML export is deterministic (reference designs, workflows)
         run: npm run html:check
 
+      - name: Exported HTML passes the pinned Forma release's presentation checker (exact expected findings)
+        run: npm run html:presentation
+
       - name: Build the Flow editor (F# engine on .NET WebAssembly + Limen kernel)
         run: npm run app:build
+
+      - name: The editor page passes the pinned Forma release's presentation checker (exact expected findings)
+        run: npm run editor:presentation
 
       - name: Test the editor, workflow surface, external round trip and HTML consumer in Chromium
         run: |

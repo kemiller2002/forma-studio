@@ -2,9 +2,8 @@ namespace FormaStudio.Engine
 
 open Interaction
 
-/// Layout pages: adding pages and components, editing content and properties,
-/// reordering, removal, density, and switching between the Flow, Layout and
-/// Workflows surfaces. Per-component edits are in LayoutComponentEdits.
+/// Layout pages: adding pages and components, editing, density, and switching between the
+/// Flow, Layout and Workflows surfaces. Per-component edits are in LayoutComponentEdits.
 [<RequireQualifiedAccess>]
 module internal LayoutInteraction =
     /// Runs a Layout command against the open page's root stack.
@@ -23,17 +22,18 @@ module internal LayoutInteraction =
             let number, pageId, command = EditorIntents.addPage (EditorState.project state)
             let created = run command (sprintf "Page %d added with an empty stack." number) state
             { created with Page = (if created.Session.Project <> state.Session.Project then Some pageId else state.Page) }
-        | LayoutEvent.OpenPage -> { state with Page = Id.create<PageKind> key |> Result.toOption; WorkflowVisible = false; LayoutTarget = None; Status = "Layout page opened." }
+        | LayoutEvent.OpenPage -> { state with Page = Id.create<PageKind> key |> Result.toOption; WorkflowVisible = false; Layout = LayoutFocus.none; Status = "Layout page opened." }
         | LayoutEvent.OpenDiagram -> { state with Page = None; WorkflowVisible = false; Status = "Diagram opened." }
         | LayoutEvent.LayoutAddHeading -> onRoot state (fun page root -> EditorIntents.addHeading page root, "Heading added.")
         | LayoutEvent.LayoutSetText -> LayoutComponentEdits.setText key value state
-        | LayoutEvent.LayoutTarget -> { state with LayoutTarget = (if key = "" || key = "root" then None else Some key) }
+        | LayoutEvent.LayoutTarget -> { state with Layout = { state.Layout with Target = (if key = "" || key = "root" then None else Some key) } }
+        | LayoutEvent.LayoutSelect -> LayoutSelection.select key state
         | LayoutEvent.LayoutAddComponent ->
             match Components.tryFind key with
             | None -> status "That component is not in Studio's Forma catalog." state
             | Some contract ->
                 let workflow = WorkflowLibrary.current state.Workflows |> Option.map _.Id
-                onRoot state (fun page root -> EditorIntents.addComponent page root state.LayoutTarget workflow contract, sprintf "Added %s." contract.Id)
+                onRoot state (fun page root -> EditorIntents.addComponent page root state.Layout.Target workflow contract, sprintf "Added %s." contract.Id)
         | LayoutEvent.LayoutMoveUp -> LayoutComponentEdits.reorder key true state
         | LayoutEvent.LayoutMoveDown -> LayoutComponentEdits.reorder key false state
         | LayoutEvent.LayoutSetProperty -> LayoutComponentEdits.setProperty key state

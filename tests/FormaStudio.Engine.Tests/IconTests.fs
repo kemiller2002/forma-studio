@@ -456,9 +456,10 @@ let editorLayoutAndSave =
         let buttonRef = ComponentRef(idOf "page-1", idOf "page-1-button")
         equal (Some(NamedIcon(name "test-line"))) (ProjectOps.iconOf buttonRef s.Session.Project) "set on the button"
         equal (JBool true) (viewField "iconPickerLayout" s) "picker beside the Layout list"
+        equal (JString "Choose icon for button page-1-button") (viewField "editIconPickLabel" s) "a specific button name"
+        equal (JBool true) (viewField "editIconShown" s) "the edit panel shows the icon"
         match viewField "layoutItems" s with
         | JArray [ item ] ->
-            equal (Some(JString "Choose icon for button page-1-button")) (Json.field "iconPickLabel" item) "a specific button name"
             equal (Some(JString "./forma/icons/test-line.svg")) (Json.field "iconSrc" item) "the preview uses the pinned static SVG"
             equal (Some(JBool true)) (Json.field "iconShown" item) "and is shown"
         | other -> fail (sprintf "layout items: %A" other)

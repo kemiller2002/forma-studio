@@ -2,7 +2,7 @@ import { defineConfig } from "@playwright/test";
 
 // Browser tests for the Studio editor (app-dist, `npm run app:build` first) and
 // for the ordinary web project that consumes Studio's HTML export
-// (examples/html-consumer/site, `node examples/html-consumer/build.mjs vendor/forma` first),
+// (examples/html-consumer/site, `npm run html:consumer` first),
 // and for the marketing site (site-dist, built by the web server command below).
 export default defineConfig({
   testDir: "tests/browser",
@@ -20,11 +20,12 @@ export default defineConfig({
   ],
   // PLAYWRIGHT_CHROMIUM_EXECUTABLE lets an environment with a preinstalled Chromium of a
   // different revision run the suite without `playwright install`; CI leaves it unset.
-  projects: [{
-    name: "chromium",
+  // STUDIO_BROWSERS="chromium firefox webkit" runs the suite in other engines too; CI runs Chromium.
+  projects: (process.env.STUDIO_BROWSERS ?? "chromium").split(/\s+/).filter(Boolean).map((browserName) => ({
+    name: browserName,
     use: {
-      browserName: "chromium",
-      launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : {}
+      browserName,
+      launchOptions: browserName === "chromium" && process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : {}
     }
-  }]
+  }))
 });

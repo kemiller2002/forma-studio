@@ -84,7 +84,8 @@ let private scriptNames () =
 let roundTrip =
     test "Event contract: every EditorEvent case round-trips to a unique kebab-case wire name" (fun () ->
         // 86 wire names were characterized before the typed contract; GH-27 added the six icon-picker events.
-        equal (86 + 6 + 2) (List.length EditorEvent.all) "event count (86 wire names before the typed contract, plus 6 icon events and 2 Layout component events)"
+        // The view contract gives every event one source, so four events sent from two places were split (select-outline, clear-style, clear-lane, icon-pick-selected).
+        equal (86 + 6 + 3 + 4) (List.length EditorEvent.all) "event count (86 wire names before the typed contract, plus 6 icon, 3 Layout component and 4 single-source events)"
         equal (List.length names) (names |> List.distinct |> List.length) "wire names are unique"
         for e, wire in EditorEvent.catalog do
             expect (Regex.IsMatch(wire, "^[a-z]+(-[a-z]+)*$")) (sprintf "%s is kebab-case" wire)

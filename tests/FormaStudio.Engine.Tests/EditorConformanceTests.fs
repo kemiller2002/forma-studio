@@ -7,9 +7,9 @@
 ///  3. A source-size ratchet over the editor and command modules: the checked-in
 ///     baseline (tests/FormaStudio.Engine.Tests/source-size-baseline.json) may
 ///     only decrease, unless an explicit, owned, expiring exception allows more.
-///  4. The canvas projection writes no inline style (Limen 0.7.0, limen#18):
-///     every public Forma color token has a rule for every color slot in
-///     src/kernel/studio-projection.css.
+///  4. The editor has no styles of its own: no stylesheet, no inline style
+///     (Limen 0.7.0, limen#18) and only Forma classes. Geometry and colors
+///     reach Forma as data-forma-diagram-* attributes.
 ///
 /// Lower the baseline after shrinking a file with:
 ///   FORMA_STUDIO_UPDATE_GENERATED=1 dotnet run --project tests/FormaStudio.Engine.Tests -c Release
@@ -276,24 +276,29 @@ let ratchetRules =
         expect (not (List.isEmpty (check (b [ "A.fs", 50 ] [ ex (Some(DateOnly(2026, 12, 31))) ]) None [ "A.fs", 50 ]))) "an unneeded exception fails"
         expect (not (List.isEmpty (check { b [ "A.fs", 50 ] [] with Ceiling = 200 } (Some(b [ "A.fs", 50 ] [])) [ "A.fs", 50 ]))) "raising the ceiling fails")
 
-/// The engine projects colors as data-* values; the stylesheet must map every
-/// public token (TokenRef.allowed) in every slot, or a token color silently
-/// falls back to the Forma default.
-let canvasProjectionStyling =
-    test "Conformance: the canvas binds no inline style and the stylesheet maps every color token in every slot" (fun () ->
-        let html = File.ReadAllText(path [ "src"; "kernel"; "index.html" ])
-        expect (not (html.Contains "data-bind-style")) "index.html binds inline style; Limen 0.7.0 refuses it (limen#18)"
-        let css = File.ReadAllText(path [ "src"; "kernel"; "studio-projection.css" ])
-        let slots =
-            [ "fill", "--forma-diagram-fill"; "stroke", "--forma-diagram-stroke"; "accent", "--forma-diagram-accent"
-              "foreground", "--forma-diagram-foreground"; "connector-stroke", "--forma-diagram-connector-stroke" ]
-        let missing =
-            [ for slot, property in slots do
-                  for token in TokenRef.allowed do
-                      let rule = sprintf ".studio [data-%s=\"%s\"] { %s: var(%s); }" slot token property token
-                      if not (css.Contains rule) then rule ]
-        equal [] missing "studio-projection.css token rules"
-        for slot, _ in slots do
-            expect (html.Contains(sprintf "data-bind-data-%s=" slot)) (sprintf "index.html binds no data-%s" slot))
+/// The editor is a Forma page: Forma owns every style, and each color slot is bound to the attribute Forma reads.
+let editorStyling =
+    test "Conformance: the editor has no stylesheet, class or inline style of its own" (fun () ->
+        let kernel = path [ "src"; "kernel" ]
+        let html = File.ReadAllText(Path.Combine(kernel, "index.html"))
+        equal [] (filesIn kernel "*.css" |> List.map fileName) "stylesheets in src/kernel"
+        expect (not (html.Contains "data-bind-style" || Regex.IsMatch(html, "\\sstyle=|<style"))) "index.html has inline style"
+        expect (not (html.Contains "data-bind-class")) "index.html binds a class list, which a source check cannot see"
+        let foreign =
+            Regex.Matches(html, "class=\"([^\"]*)\"")
+            |> Seq.collect (fun m -> m.Groups.[1].Value.Split ' ')
+            |> Seq.filter (fun c -> not (c.StartsWith "forma-"))
+            |> List.ofSeq
+        equal [] foreign "classes that are not Forma's"
+        for slot in [ "fill"; "stroke"; "accent"; "foreground"; "connector-stroke" ] do
+            expect (html.Contains(sprintf "data-bind-data-forma-diagram-%s=" slot)) (sprintf "index.html binds no %s color" slot))
 
-let all = [ noStringLiteralEvents; noStringMatchOnEventNames; dependencyDirection; compositeCommandsInIntents; ratchetRules; sourceSizeRatchet; canvasProjectionStyling ]
+let editorColors =
+    test "Conformance: a projected color is a literal or a reference to a public Forma token" (fun () ->
+        let view = EditorView.view (EditorApp.start ())
+        let slots = Regex.Matches(Json.serialize view, "\"(?:fill|stroke|accent|foreground)\":\\s*\"([^\"]*)\"") |> Seq.map (fun m -> m.Groups.[1].Value) |> Seq.distinct |> List.ofSeq
+        let allowed = TokenRef.allowed |> Seq.map (sprintf "var(%s)") |> Set.ofSeq
+        expect (slots |> List.exists (fun s -> s <> "")) "no color projected"
+        equal [] (slots |> List.filter (fun s -> not (s = "" || allowed.Contains s || Regex.IsMatch(s, "^#[0-9a-f]{6}$")))) "projected colors")
+
+let all = [ noStringLiteralEvents; noStringMatchOnEventNames; dependencyDirection; compositeCommandsInIntents; ratchetRules; sourceSizeRatchet; editorStyling; editorColors ]

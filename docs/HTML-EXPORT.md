@@ -8,8 +8,8 @@ produces the same output.
 
 | Target | Output |
 |---|---|
-| **HTML fragment** | Markup for the Layout page, one component hierarchy ("Export as HTML" on a Layout item) or workflow, to insert into an existing page. The first line declares the public assets it needs. |
-| **Complete HTML document** | `<!doctype html>`, `lang`, charset, viewport, title, description, links to exactly the declared Forma stylesheets, an optional public brand (`data-forma-brand`), and the design inside `<main>`. |
+| **HTML fragment** | Markup for the Layout page, one component hierarchy ("Export as HTML" on the selected Layout item) or workflow, to insert into an existing page. The first line declares the public assets it needs. |
+| **Complete HTML document** | `<!doctype html>`, `lang`, charset, viewport, title, description, links to exactly the declared Forma stylesheets, an optional public brand (`data-forma-brand`), and the design inside `<main>`, in Forma's page frame. |
 
 ```bash
 dotnet run --project tools/FormaStudio.Cli -c Release -- html project.json application out.html --document --forma-base /assets/forma/ --brand example-harbor
@@ -20,10 +20,10 @@ dotnet run --project tools/FormaStudio.Cli -c Release -- workflow-html forma/wor
 A fragment starts like this:
 
 ```html
-<!-- Requires @echelon-foundry/design-system@0.4.0/tokens.css, @echelon-foundry/design-system@0.4.0/foundations.css, @echelon-foundry/design-system@0.4.0/components.css -->
+<!-- Requires @echelon-foundry/design-system@2.2.0/tokens.css, @echelon-foundry/design-system@2.2.0/foundations.css, @echelon-foundry/design-system@2.2.0/components.css -->
 <div class="forma-stack" data-density="standard">
   <h1>Crew scheduling</h1>
-  <section class="forma-surface" aria-labelledby="surface-app-form">
+  <section class="forma-surface forma-stack" aria-labelledby="surface-app-form">
     <h2 id="surface-app-form">Request a session</h2>
     <div class="forma-field">
       <label class="forma-field__label" for="field-app-email">Work email</label>
@@ -37,9 +37,33 @@ A fragment starts like this:
 
 ## Dependencies
 
-- **Static designs** need only `tokens.css`, `foundations.css` and `components.css` from `@echelon-foundry/design-system`. They add a brand stylesheet if a brand is chosen. No JavaScript is added because a design was made visually.
+- **Static designs** need only `tokens.css`, `foundations.css` and `components.css` from `@echelon-foundry/design-system`. A complete document adds `marketing.css` for its page frame (below). They add a brand stylesheet if a brand is chosen. No JavaScript is added because a design was made visually.
 - **Interactive workflows** are opt-in. Use the "Interactive workflow" toggle. The static figure is wrapped in the public `<forma-workflow mode="view">` element, plus one module script from `@echelon-foundry/forma-workflow`, which the output declares. Studio never emits its own JavaScript, classes, ids or assets.
 - The full Forma stylesheet is never copied into a fragment.
+
+## Page frame
+
+A complete document puts the design in `<div class="forma-container">`, Forma's
+page frame, directly inside `<main>`. It centers the content at Forma's standard
+page width and keeps it off the edge of the screen. A document with a workflow
+figure takes the wide frame (`data-forma-width="wide"`), because the figure is
+laid out in one long row. Forma defines
+`.forma-container` in `marketing.css`, not in `components.css`, so a document
+links that stylesheet after `components.css` and before any brand.
+
+A fragment has no frame and does not ask for `marketing.css`: the page it is
+inserted into supplies the frame. An interactive workflow document without the
+Echelon brand is written by Forma's own `WorkflowDocument.document`, which adds
+no frame.
+
+## Buttons
+
+A design records a button's label, look and type. It does not record what the
+button does, and Studio has no form component, so a button of type `submit` has
+no form to submit. The export writes the button as designed and invents neither
+an action nor a form. Until the consuming project adds them, the button does
+nothing. The export panel's summary and the CLI (`note:` on stderr) name these
+buttons.
 
 ## Brands
 
@@ -88,6 +112,23 @@ Each guarantee is tested in `tests/FormaStudio.Engine.Tests/WorkflowStudioTests.
 - **Accessible.** Native elements, labels and descriptions, heading levels, named regions, and the textual relationship list for workflows.
 - **Safe.** All authored text is escaped. Unsafe links are dropped and reported. There is no inline script or event handler.
 - **Responsive.** There is no page-level overflow at 320px. The responsive grid becomes one column.
+
+## Presentation check
+
+`npm run html:presentation` installs the example site's assets and runs the
+pinned Forma release's own checker (`forma-presentation check`) on it.
+[`forma.policy.json`](../examples/html-consumer/forma.policy.json) names the
+stylesheets the site may load, with their digests. CI runs it after `html:check`.
+
+[`forma.known.json`](../examples/html-consumer/forma.known.json) lists the
+findings that are known, with the reason for each. The result must match the
+list exactly, so a new finding fails and so does a known one that has gone. The
+list has one kind: **FORMA-P024**, five buttons with no action, the gap
+described under [Buttons](#buttons).
+
+After a Forma or theme upgrade, build everything and run `npm run forma:pin`,
+which records the new digests in the three policy files. The check reports a
+stale one as `FORMA-P041`.
 
 ## Consumer proof
 

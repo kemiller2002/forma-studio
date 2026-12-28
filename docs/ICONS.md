@@ -2,7 +2,7 @@
 
 Work item: https://github.com/kemiller2002/forma-studio/issues/27 (Praxis `GH-27`).
 
-Status: Studio pins Forma 1.0.1 and ships its 80 compiled icons. Authoring, persistence, picker and portable HTML export are tested against the pinned package, against an icon-less release (no registry) and against a small test fixture for edge cases.
+Status: Studio pins Forma 2.2.0 and ships its 86 compiled icons. Authoring, persistence, picker and portable HTML export are tested against the pinned package, against an icon-less release (no registry) and against a small test fixture for edge cases.
 
 This replaces the read-only JavaScript icon browser of the earlier draft: the catalog, search and copy now live in the F# engine, and the page holds no icon state.
 
@@ -34,7 +34,7 @@ An icon that fails is refused on its own and not offered; the collection is unav
 
 Every change goes through the F# engine; the page binds native controls through Limen.
 
-- Layout: each item with a place for an icon has a "Choose icon for …" button. Diagram: the inspector shows the selected node's icon in text and a "Choose icon" button.
+- Layout: choose an item in the page structure; if it has a place for an icon, its edit panel has a "Choose icon for …" button. Diagram: the inspector shows the selected node's icon in text and a "Choose icon" button.
 - The picker is a labelled region with the current icon in text, a search field (names, categories, keywords; Enter searches), a group of toggle buttons named by the icon's label (`aria-pressed`, decorative preview images), and Remove icon, Copy icon HTML and Done.
 - Choosing or removing is one `SetIcon` command: undo, redo, review, merge and save treat it like any other presentation edit.
 - Icons never name a control: buttons keep their text, and previews use `alt=""`.
@@ -47,10 +47,10 @@ See [`HTML-EXPORT.md`](HTML-EXPORT.md) ("Icons"). Exported icons are the release
 
 ## Pinning
 
-Forma 1.0.1 (tag v1.0.1, commit 0ddbfc9, tarball sha256 `db4a8bf7…c242056`, the digest echelon-current 1.42.0 records) is pinned in:
+Forma 2.2.0 (tag v2.2.0, commit bda0c9c, tarball sha256 `c4f82fda…d429144`) is pinned in:
 
-1. `package.json` (the v1.0.1 release tarball);
-2. `capabilities.lock.json`, `designSystem.version` in `scripts/sync-forma.mjs`, and `vendor/forma` re-vendored from the release commit (`node scripts/sync-forma.mjs <forma checkout>`; `npm run vendor:release` verifies every packaged file against the published 1.0.1 and forma-workflow 2.0.0 packages);
+1. `package.json` (the v2.2.0 release tarball);
+2. `capabilities.lock.json`, `designSystem.version` in `scripts/sync-forma.mjs`, and `vendor/forma` re-vendored from the release commit (`node scripts/sync-forma.mjs <forma checkout>`; `npm run vendor:release` verifies every packaged file against the published 2.2.0 and forma-workflow 2.1.0 packages);
 3. the Conditor authority (`.conditor`, `conditor.json`), at echelon-current 1.42.0 (Conditor 0.10.29 `upgrade --current`). Conditor governs Studio's lifecycle components only: it moves npm pins only when a committed npm lockfile proves them, and Studio deliberately commits no lockfile, so the web pins move by hand to exactly the versions and release assets the set selects.
 
 To move to a later Forma release, repeat these steps; `dotnet run --project tools/FormaStudio.Cli -c Release -- icons` must report every icon verified. The build copies whatever `dist/icons` the pinned package has, so no code change is needed.
@@ -65,7 +65,7 @@ To move to a later Forma release, repeat these steps; `dotnet run --project tool
 
 ```sh
 npm run engine:test                     # F# model, persistence, commands, catalog verification, export, editor events
-npm run app:build && npm run app:test   # Playwright: the pinned 1.0.1 icons end to end, the icon-less path, keyboard picker at 320px, axe light/dark, save/reopen, tampered files
+npm run app:build && npm run app:test   # Playwright: the pinned 2.2.0 icons end to end, the icon-less path, keyboard picker at 320px, axe light/dark, save/reopen, tampered files
 ```
 
 The icon-capable cases use `tests/fixtures/forma-icons-test-fixture`, a committed TEST FIXTURE with synthetic shapes in the compiled registry layout. It is not Forma artwork and not a Forma release.

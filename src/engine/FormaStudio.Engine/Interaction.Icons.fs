@@ -71,11 +71,10 @@ module internal IconInteraction =
 
     /// The object a pick event names: a Layout item by key, otherwise the selected diagram node.
     let private targetOf (state: EditorState) (key: string) =
-        if key = "" then EditorState.selectedRef state |> Option.filter (function NodeRef _ -> true | _ -> false)
-        else
-            match state.Page, Id.create<ComponentKind> (key.Split('|').[0]) with
-            | Some page, Ok id when ProjectOps.tryComponent page id (EditorState.project state) |> Option.exists (fun c -> Components.supportsIcon c.Component) -> Some(ComponentRef(page, id))
-            | _ -> None
+        match key, state.Page, Id.create<ComponentKind> (key.Split('|').[0]) with
+        | "", _, _ -> EditorState.selectedRef state |> Option.filter (function NodeRef _ -> true | _ -> false)
+        | _, Some page, Ok id when ProjectOps.tryComponent page id (EditorState.project state) |> Option.exists (fun c -> Components.supportsIcon c.Component) -> Some(ComponentRef(page, id))
+        | _ -> None
 
     let private unavailable (state: EditorState) =
         match state.Icons.Availability with
@@ -94,16 +93,17 @@ module internal IconInteraction =
             | None -> status "This icon is not in the pinned Forma release, so there is nothing to copy." state, []
         | _ -> status "Choose an icon from the pinned Forma release first." state, []
 
+    let private pick (key: string) (state: EditorState) =
+        match targetOf state key with
+        | None -> status "Select a diagram item, or choose a Layout item, to give it an icon." state
+        | target -> withIcons state { state.Icons with Target = target; Query = "" } |> status ("Icon picker opened. " + (match unavailable state with "" -> "Choose an icon below." | why -> why))
+
     let update (event: IconEvent) (args: EventArgs) (state: EditorState) : EditorState * JsonValue list =
         let icons = state.Icons
         let only s = s, []
         match event with
-        | IconEvent.IconPick ->
-            match targetOf state args.Key with
-            | Some target ->
-                let note = match unavailable state with "" -> "Choose an icon below." | why -> why
-                only { withIcons state { icons with Target = Some target; Query = "" } with Status = sprintf "Icon picker opened. %s" note }
-            | None -> only (status "Select a diagram item, or choose a Layout item, to give it an icon." state)
+        | IconEvent.IconPick -> only (pick args.Key state)
+        | IconEvent.IconPickSelected -> only (pick "" state)
         | IconEvent.IconSearch -> only (withIcons state { icons with Query = args.Value })
         | IconEvent.IconChoose ->
             match icons.Target, IconName.parse args.Key, IconSession.catalog icons with

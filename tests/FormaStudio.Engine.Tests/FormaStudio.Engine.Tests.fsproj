@@ -14,11 +14,13 @@
     <Compile Include="EditorAppTests.fs" />
     <Compile Include="EditorCharacterizationTests.fs" />
     <Compile Include="EditorEventContractTests.fs" />
+    <Compile Include="EditorViewContractTests.fs" />
     <Compile Include="EditorConformanceTests.fs" />
     <Compile Include="CollaborationTests.fs" />
     <Compile Include="WorkflowStudioTests.fs" />
     <Compile Include="IconTests.fs" />
     <Compile Include="UiConformanceTests.fs" />
+    <Compile Include="LayoutSelectionTests.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 

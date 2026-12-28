@@ -191,12 +191,49 @@ let exportTests =
       test "Fragments declare their assets; documents are complete and link exactly the declared assets" (fun () ->
           let p, lib = designs (), workflowLibrary ()
           let fragment = HtmlExport.page HtmlExport.defaults lib (pageOf p "application")
-          expect (fragment.Html.StartsWith "<!-- Requires @echelon-foundry/design-system@0.4.0/tokens.css") fragment.Html
+          expect (fragment.Html.StartsWith "<!-- Requires @echelon-foundry/design-system@2.2.0/tokens.css") fragment.Html
           let doc = HtmlExport.page { HtmlExport.defaults with Target = HtmlDocument; FormaBase = "/assets/forma/"; Brand = Some "example-harbor" } lib (pageOf p "application")
           for part in [ "<!doctype html>"; "<html lang=\"en\" data-forma-brand=\"example-harbor\">"; "<meta charset=\"utf-8\">"; "<meta name=\"viewport\""; "<title>Crew scheduling</title>"; "<main>"
                         "href=\"/assets/forma/components.css\""; "href=\"/assets/forma/brands/example-harbor.css\"" ] do
               expect (doc.Html.Contains part) part
-          equal 4 doc.Dependencies.Length "dependencies")
+          equal 5 doc.Dependencies.Length "dependencies"
+          equal 3 fragment.Dependencies.Length "a fragment has no page frame, so it needs no stylesheet for one")
+
+      test "A static alert is a div with role=status, as Forma's own pattern has it" (fun () ->
+          let p, lib = designs (), workflowLibrary ()
+          let html = (HtmlExport.page HtmlExport.defaults lib (pageOf p "application")).Html
+          expect (html.Contains "<div class=\"forma-alert\" role=\"status\">") "div"
+          expect (not (html.Contains "<aside")) "no aside")
+
+      test "Documents hold Forma's page frame and link the stylesheet that defines it; fragments gain neither" (fun () ->
+          let p, lib = designs (), workflowLibrary ()
+          let entry = (WorkflowLibrary.current lib).Value
+          let workflow opts = match HtmlExport.workflow opts entry with Ok r -> r | Error e -> fail e
+          let exports target =
+              let opts = { HtmlExport.defaults with Target = target; FormaBase = "f/" }
+              let echelon = { opts with Brand = Some "echelon" }
+              ([ "application"; "responsive"; "workflow" ] |> List.map (fun id -> id, HtmlExport.page opts lib (pageOf p id)))
+              @ [ "component", (HtmlExport.componentTree opts lib (pageOf p "application") (Samples.idOf "app-form")).Value
+                  "static workflow", workflow opts
+                  "static workflow, Echelon", workflow echelon
+                  "interactive workflow, Echelon", workflow { echelon with InteractiveWorkflow = true } ]
+          for name, doc in exports HtmlDocument do
+              let width = if name.Contains "workflow" then " data-forma-width=\"wide\"" else ""
+              expect (Regex.IsMatch(doc.Html, $"<main>\\s*<div class=\"forma-container\"{width}>")) $"{name}: main holds the frame, wide around a workflow figure"
+              expect (doc.Html.Contains "<link rel=\"stylesheet\" href=\"f/marketing.css\">") $"{name}: the stylesheet that defines .forma-container"
+          for name, fragment in exports HtmlFragment do
+              expect (not (fragment.Html.Contains "forma-container")) $"{name}: a fragment brings no frame"
+              expect (not (fragment.Html.Contains "marketing.css")) $"{name}: or stylesheet for one")
+
+      test "Buttons are exported without an invented action, and the export says which ones the project must wire" (fun () ->
+          let p, lib = designs (), workflowLibrary ()
+          let result = HtmlExport.page HtmlExport.defaults lib (pageOf p "application")
+          expect (result.Html.Contains "<button type=\"submit\">Request session</button>") "the button as designed"
+          expect (not (result.Html.Contains "<form") && not (result.Html.Contains "data-event")) "no form or action is invented"
+          equal 1 result.Notes.Length "one note"
+          expect (result.Notes.Head.Contains "\"Request session\"") result.Notes.Head
+          equal [] result.Omitted "nothing was left out"
+          equal [] (HtmlExport.page HtmlExport.defaults lib (pageOf p "workflow")).Notes "no button, no note")
 
       test "Accessibility semantics survive export: labels, descriptions, headings, landmarks and names" (fun () ->
           let p, lib = designs (), workflowLibrary ()
@@ -252,7 +289,7 @@ let componentTests =
           let p = designs ()
           let page = pageOf p "application"
           let result = (HtmlExport.componentTree HtmlExport.defaults WorkflowLibrary.empty page (Samples.idOf "app-form")).Value
-          expect (result.Html.Contains "<section class=\"forma-surface\" aria-labelledby=\"surface-app-form\">") "root"
+          expect (result.Html.Contains "<section class=\"forma-surface forma-stack\" aria-labelledby=\"surface-app-form\">") "root"
           expect (result.Html.Contains "field-app-email") "children"
           expect (not (result.Html.Contains "Crew scheduling</h1>")) "siblings excluded") ]
 
@@ -266,11 +303,11 @@ let echelonTests =
           let p, lib = designs (), workflowLibrary ()
           let doc = HtmlExport.page { echelon with Target = HtmlDocument; FormaBase = "/assets/forma/"; ThemeBase = "/assets/echelon-theme/" } lib (pageOf p "application")
           expect (doc.Html.Contains "<html lang=\"en\" data-forma-brand=\"echelon\">") "brand attribute"
-          let expected = ([ "tokens.css"; "foundations.css"; "components.css" ] |> List.map ((+) "/assets/forma/")) @ (theme |> List.map ((+) "/assets/echelon-theme/"))
+          let expected = ([ "tokens.css"; "foundations.css"; "components.css"; "marketing.css" ] |> List.map ((+) "/assets/forma/")) @ (theme |> List.map ((+) "/assets/echelon-theme/"))
           equal expected (hrefs doc.Html) "Forma, then the theme in its documented order"
           expect (not (doc.Html.Contains "brands/echelon.css")) "Forma 1.x ships no brands/echelon.css"
           let declared = theme |> List.map (fun path -> Forma.Workflow.Stylesheet("@echelon-foundry/echelon-theme", "1.1.0", path))
-          equal declared (doc.Dependencies |> List.skip 3) "declared at the pinned release")
+          equal declared (doc.Dependencies |> List.skip 4) "declared at the pinned release")
 
       test "Without a theme base the document links the installed package; a fragment declares it" (fun () ->
           let p, lib = designs (), workflowLibrary ()
@@ -291,7 +328,7 @@ let echelonTests =
           let entry = (WorkflowLibrary.current (workflowLibrary ())).Value
           let doc = match HtmlExport.workflow { echelon with Target = HtmlDocument; FormaBase = "f/"; ThemeBase = "t/" } entry with Ok r -> r | Error e -> fail e
           expect (Regex.IsMatch(doc.Html, "<html lang=\"[a-z-]+\" data-forma-brand=\"echelon\">")) "brand attribute"
-          equal ([ "f/tokens.css"; "f/foundations.css"; "f/components.css" ] @ (theme |> List.map ((+) "t/"))) (hrefs doc.Html) "links"
+          equal ([ "f/tokens.css"; "f/foundations.css"; "f/components.css"; "f/marketing.css" ] @ (theme |> List.map ((+) "t/"))) (hrefs doc.Html) "links"
           let w = (FW.load entry.Text).Workflow.Value
           let figure = Forma.Workflow.Markup.renderAll [ Forma.Workflow.Render.figure Forma.Workflow.RenderOptions.defaults w ]
           expect (doc.Html.Replace("\n", "").Replace(" ", "").Contains(figure.Replace("\n", "").Replace(" ", ""))) "Forma's figure")
@@ -301,7 +338,7 @@ let echelonTests =
           let opts = { echelon with InteractiveWorkflow = true; Target = HtmlDocument; FormaBase = "f/"; ThemeBase = "t/"; WorkflowRuntimeBase = "r/" }
           let doc = match HtmlExport.workflow opts entry with Ok r -> r | Error e -> fail e
           expect (doc.Html.Contains "data-forma-brand=\"echelon\"") "brand attribute"
-          equal ([ "f/tokens.css"; "f/foundations.css"; "f/components.css" ] @ (theme |> List.map ((+) "t/")) @ [ "r/forma-workflow.css" ]) (hrefs doc.Html) "links"
+          equal ([ "f/tokens.css"; "f/foundations.css"; "f/components.css"; "f/marketing.css" ] @ (theme |> List.map ((+) "t/")) @ [ "r/forma-workflow.css" ]) (hrefs doc.Html) "links"
           expect (doc.Html.Contains "<script type=\"module\" src=\"r/forma-workflow.js\"></script>") "the public runtime"
           expect (doc.Html.Contains "<forma-workflow mode=\"view\"") "the public element"
           expect (not (doc.Html.Contains "brands/echelon.css")) "no Forma brand file"
@@ -316,7 +353,7 @@ let echelonTests =
       test "Other brands still load Forma's brands/<id>.css" (fun () ->
           let p, lib = designs (), workflowLibrary ()
           let doc = HtmlExport.page { HtmlExport.defaults with Target = HtmlDocument; FormaBase = "f/"; Brand = Some "example-harbor" } lib (pageOf p "application")
-          equal [ "f/tokens.css"; "f/foundations.css"; "f/components.css"; "f/brands/example-harbor.css" ] (hrefs doc.Html) "links")
+          equal [ "f/tokens.css"; "f/foundations.css"; "f/components.css"; "f/marketing.css"; "f/brands/example-harbor.css" ] (hrefs doc.Html) "links")
 
       test "The engine's Echelon theme release is the one Studio pins and verifies" (fun () ->
           let manifest = Forma.Workflow.Json.parse (File.ReadAllText(Path.Combine(repo, "vendor", "echelon-theme", "MANIFEST.json")))

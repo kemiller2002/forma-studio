@@ -1,4 +1,4 @@
-# Vendored Forma (release 1.0.1)
+# Vendored Forma (release 2.1.1)
 
 Everything in this directory is copied verbatim from kemiller2002/forma by
 `node scripts/sync-forma.mjs <forma checkout>`. `vendor/forma/MANIFEST.json`
@@ -6,7 +6,7 @@ records the source commit, the SHA-256 of every file, and for each file a
 release package ships, its path in that package.
 `node scripts/sync-forma.mjs --check` (run by `npm run check`) fails if a file
 drifts; `--release` (run in CI) also fails unless every packaged file is
-byte-identical to the published `@echelon-foundry/design-system@1.0.1` and
+byte-identical to the published `@echelon-foundry/design-system@2.1.1` and
 `@echelon-foundry/forma-workflow@2.0.0` tarballs.
 
 | Path | Forma source | Used for |
@@ -19,11 +19,11 @@ byte-identical to the published `@echelon-foundry/design-system@1.0.1` and
 | `workflow/fixtures/*.forma-workflow.json` | `examples/workflows/forma/workflows` | compatibility fixtures |
 | `workflow/external-producer/*.mjs` | `examples/external-producer` | the external producer and consumer in the round-trip proof |
 
-Source: the kemiller2002/forma commit tagged v1.0.1 (0ddbfc9), which released
-`@echelon-foundry/design-system` 1.0.1 and `@echelon-foundry/forma-workflow`
-2.0.0; `dist/` files are the 1.0.1 release tarball's (sha256
-`db4a8bf7bcf6ba7826f1605c4265ea86c456464f2e2a3eef18d026f24c242056`, the digest
-echelon-current 1.42.0 records).
+Source: the kemiller2002/forma commit tagged v2.1.1 (fb3d569), which released
+`@echelon-foundry/design-system` 2.1.1 and `@echelon-foundry/forma-workflow`
+2.0.0; `dist/` files are the 2.1.1 release tarball's (sha256
+`34d496ece55d934fcb3416c8116be5349cb41e692d599c4f3a2072af46650ad8`,
+the same bytes on npm and on the GitHub release).
 
 Forma 1.0 renamed its `ef-` namespace to `forma-` (FORMA-NS-001) and became
 brand-neutral (BNR-001, EDS-ADR-002): Forma no longer ships
@@ -39,5 +39,5 @@ package ships, so the source stays vendored from that release commit. The
 the commit only; everything else is also verified against the published
 packages.
 
-The 1.0.1 icon collection (`dist/icons`) is not vendored here: `scripts/build-app.mjs`
+The 2.1.1 icon collection (`dist/icons`) is not vendored here: `scripts/build-app.mjs`
 copies it unchanged from the installed, pinned package (see `docs/ICONS.md`).

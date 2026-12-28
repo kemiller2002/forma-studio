@@ -15,23 +15,23 @@ module IconView =
         | _ -> ""
 
     /// `iconShown` drives a `data-if`, so no image (and no request) exists without an icon to show.
-    let private preview (session: IconSession) (icon: IconRef option) =
+    let preview (session: IconSession) (icon: IconRef option) =
         let src = source session icon
         [ "iconSrc", str src; "iconShown", JBool(src <> "") ]
 
     let private describe (session: IconSession) icon = IconCatalog.describe (IconCatalog.status session.Availability icon)
 
-    /// Fields for one Layout item: its icon preview, the state of its icon, and
-    /// a specific name for its "Choose icon" button.
-    let layoutItem (state: EditorState) (node: ComponentNode) =
-        let label = sprintf "%s %s" node.Component (Id.value node.Id)
-        let icon = ProjectOps.componentIcon node
-        preview state.Icons icon
-        @ [ "iconText", str (sprintf "Icon: %s" (describe state.Icons icon))
-            "iconPickLabel", str (sprintf "Choose icon for %s" label)
-            "iconPickHidden", JBool(not (Components.supportsIcon node.Component))
-            // A component with no place for an icon shows the line only to explain a kept icon.
-            "iconLineHidden", JBool(not (Components.supportsIcon node.Component) && icon.IsNone) ]
+    /// Fields for the component in the Layout edit panel: the state of its icon and a specific "Choose icon" name.
+    let layoutEdit (state: EditorState) (selected: ComponentNode option) =
+        let icon = selected |> Option.bind ProjectOps.componentIcon
+        let hasPlace = selected |> Option.exists (fun n -> Components.supportsIcon n.Component)
+        let src = source state.Icons icon
+        [ "editIconSrc", str src; "editIconShown", JBool(src <> "")
+          "editIconText", str (sprintf "Icon: %s" (describe state.Icons icon))
+          "editIconPickLabel", str (sprintf "Choose icon for %s" (selected |> Option.map LayoutTree.name |> Option.defaultValue ""))
+          "editIconPickHidden", JBool(not hasPlace)
+          // A component with no place for an icon shows the line only to explain a kept icon.
+          "editIconLineHidden", JBool(not hasPlace && icon.IsNone) ]
 
     /// Fields for one canvas node: its icon preview.
     let canvasNode (state: EditorState) (node: DiagramNode) = preview state.Icons node.Icon

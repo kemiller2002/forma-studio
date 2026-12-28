@@ -32,24 +32,40 @@ with `FORMA_STUDIO_UPDATE_GENERATED=1 npm run engine:test`.
 
 `gestures.js` is the one piece of editor-only DOM integration. A pointer drag
 previews with a CSS translate and emits a single `gesture-move` semantic event
-when released. Canvas nodes are not text-selectable (`studio.css`): a selection
-left by one drag would turn the next drag into a native text drag, which
+when released. Forma makes nodes of an editable diagram
+(`data-forma-editing`) not text-selectable: a selection left by one drag would turn the next drag into a native text drag, which
 cancels the pointer before the move commits. Arrow keys on a focused item emit the same event. The canonical
 project changes only through that one engine command.
 
-`studio.css` holds editor chrome and adorners (`studio-*`). These never reuse
-`forma-*` classes and never appear in exported output.
+The editor has no styles of its own. `index.html` uses only Forma classes: the
+application shell, toolbar, item list, workspace shell, key-value list and the
+diagram editing parts (selection, resize and endpoint handles, alignment
+guides). A missing piece is added to Forma, not here.
+
+The Layout surface lists the page's components and edits the selected one in a
+panel beside the list. The two are separate because a Limen list row holds only
+simple values, so a row cannot repeat its own list of fields. The panel's
+buttons carry no key; the engine applies them to the selected component.
 
 The canvas binds no inline style: Limen 0.7.0 refuses `data-bind-style`
 (limen#18, Limen `docs/29-binding-security.md`). The engine projects geometry
-and colors as plain `data-*` values (`data-x`/`-y`/`-w`/`-h`, `data-fill`,
-`data-stroke`, `data-accent`, `data-foreground`, `data-connector-stroke`, and
-`data-width`/`-height`/`-zoom` on the canvas). `studio-projection.css` maps
-them onto Forma's diagram custom properties. Logical pixels and `#rrggbb`
-literals go through typed `attr()`. Each public Forma color token has its own
-rule, so a token stays a `var()` and themes and brands still apply. Typed
-`attr()` needs Chromium 133 or later, the browser the editor is tested in.
-`EditorConformanceTests` checks that every token has a rule in every slot.
+and colors as the `data-forma-diagram-*` attributes Forma reads. A color is
+either a `#rrggbb` literal or `var(--forma-…)`, so a token stays a token and
+themes and brands still apply. A browser reads them with typed `attr()`. The
+suite passes in Chromium 158, Firefox 155 and WebKit 26.6; an older browser
+without it shows the notice at the top of the page (`main.js`), because every
+item would sit in one corner.
+
+`focus.js` keeps the keyboard's place. When a command takes its own button away
+("Remove", "Done"), it moves focus to the closest named region that is left, never
+to another command. It knows nothing of what the command did. Limen has no focus
+support; if it gains one, this file goes.
+
+`npm run editor:presentation` checks the built page with Forma's own checker
+under `forma.policy.json`, which pins the Forma release and every stylesheet by
+SHA-256. Its findings must be exactly the ones listed, each with its reason, in
+`forma.known.json`. After a Forma upgrade, build and run `npm run forma:pin`,
+and review the change.
 
 Build and test:
 

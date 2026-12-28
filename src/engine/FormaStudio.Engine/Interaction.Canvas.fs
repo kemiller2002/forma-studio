@@ -70,7 +70,7 @@ module internal CanvasInteraction =
     let update (event: CanvasEvent) (args: EventArgs) (state: EditorState) : EditorState =
         let key, value = args.Key, args.Value
         match event with
-        | CanvasEvent.Select -> selectKey state key
+        | CanvasEvent.Select | CanvasEvent.SelectOutline -> selectKey state key
         | CanvasEvent.ClearSelection -> { state with Session = Editor.select [] state.Session; Pending = NoPending; Status = "Selection cleared." }
         | CanvasEvent.ToggleSelect ->
             match refOfKey state key with

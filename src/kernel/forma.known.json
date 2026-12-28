@@ -1,0 +1,12 @@
+{
+  "schema": "forma.known-findings/1",
+  "findings": [
+    {
+      "rule": "FORMA-P024",
+      "file": "index.html",
+      "message": "Button has no effect: it is not a form submit or reset and has no declared action.",
+      "count": 2,
+      "reason": "The two download buttons act through workflows.js: Limen 0.9.1 has no way to save a file, so there is no event to declare. Goes when Limen has one."
+    }
+  ]
+}

@@ -10,6 +10,12 @@
     color: var(--forma-color-text-primary, #161616);
   }
 
+  /* An explicit root theme also fixes the used color scheme, so native
+     controls, scrollbars and pickers match it instead of the operating-system
+     preference (docs/THEME-CHOICE.md). */
+  :where(html[data-forma-theme="light"]) { color-scheme: light; }
+  :where(html[data-forma-theme="dark"]) { color-scheme: dark; }
+
   :where(body) {
     margin: 0;
     background: var(--forma-color-surface-primary, #fafafa);
@@ -47,6 +53,32 @@
     text-underline-offset: 0.18em;
   }
 
+  /* The hidden attribute always hides. A component's own display value
+     (grid, flex) would otherwise override the browser's rule for it, and a
+     form, list or layout bound to a hidden state would stay on screen.
+     hidden="until-found" keeps its own behaviour. */
+  [hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+
+  /* A list that is only a layout carries role="list" and shows no markers.
+     The role keeps the list semantics that removing the markers drops in
+     some browsers. */
+  :where(ul, ol):where(.forma-stack, .forma-cluster, .forma-grid, .forma-responsive-grid, .forma-priority-stack, .forma-mosaic, .forma-switcher)[role="list"] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A scrolling region is the containing block of what it holds. Without
+     this, absolutely positioned content inside it (visually hidden text in a
+     table cell) is laid out against the page and widens the page by the
+     region's scrollable width. Zero specificity: a component that positions
+     itself keeps its own value. */
+  :where(
+    .forma-table-region, .forma-bounded-overflow, .forma-data-grid, .forma-comparison-grid, .forma-lane-board,
+    .forma-tabs__list, .forma-master-detail__master, .forma-flyout__body, .forma-code, .forma-doc__aside,
+    .forma-semantic-differential__scale, .forma-spatial-canvas__viewport, .forma-character-grid__viewport, .forma-diagram__viewport
+  ) { position: relative; }
+
   :where(button, input, select, textarea) {
     max-inline-size: 100%;
     font: inherit;
@@ -62,7 +94,9 @@
 
   :where(button, .forma-button) {
     min-block-size: 2.75rem;
-    padding: 0.65rem 1rem;
+    /* The share of the window holds the sides back when large text meets a
+       narrow screen, so they never take the room a word needs. */
+    padding: 0.65rem min(1rem, 5vw);
     border: 1px solid var(--forma-color-border-functional, #555555);
     border-radius: var(--forma-primitive-radius-none, 0);
     background: var(--forma-color-surface-primary, #fafafa);
@@ -77,6 +111,16 @@
     transition:
       background-color var(--forma-motion-perceptual-duration, 120ms) var(--forma-motion-perceptual-easing, cubic-bezier(0.2, 0, 0, 1)),
       border-color var(--forma-motion-perceptual-duration, 120ms) var(--forma-motion-perceptual-easing, cubic-bezier(0.2, 0, 0, 1));
+  }
+
+  /* An anchor is inline, so min-block-size would not apply; lay it out like a
+     button so link and button actions share one 44px target. */
+  a.forma-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    text-decoration: none;
   }
 
   :where(button, .forma-button):where(:not(:disabled)):hover {
@@ -199,7 +243,7 @@
     box-shadow: 0 0 0 5px var(--forma-color-focus-ring, #161616);
   }
 
-  .forma-stack { display: flex; flex-direction: column; gap: var(--forma-stack-gap, var(--forma-primitive-spacing-4, 1rem)); }
+  .forma-stack { display: flex; flex-direction: column; gap: var(--forma-stack-gap, var(--forma-stack-space, var(--forma-primitive-spacing-4, 1rem))); }
   .forma-cluster { display: flex; flex-wrap: wrap; gap: var(--forma-cluster-gap, var(--forma-primitive-spacing-3, 0.75rem)); align-items: center; }
   /* .forma-actions (catalog: button) is an application-layer row of related actions; it was styled only in marketing.css (forma#93 gap). */
   /* min-inline-size: 0 lets an action row shrink inside a flex or grid parent
@@ -209,6 +253,41 @@
   .forma-section { padding-block: var(--forma-section-space, var(--forma-primitive-spacing-7, 3rem)); }
   .forma-surface { --forma-color-text-secondary: var(--forma-color-text-on-secondary-surface, #303030); --forma-color-text-muted: var(--forma-color-text-on-secondary-surface, #303030); --forma-surface-accent-text-color: var(--forma-color-text-primary, #161616); min-inline-size: 0; padding: var(--forma-surface-space, var(--forma-primitive-spacing-5, 1.5rem)); background: var(--forma-color-surface-secondary, #eeeeee); color: var(--forma-color-text-on-secondary-surface, #303030); border: 1px solid var(--forma-color-border-subtle, #d8d8d8); }
   .forma-surface :where(h1, h2, h3, h4, h5, h6, p) { color: inherit; }
+  /*
+   * Application surface roles (forma#201), compiled per theme and brand:
+   * raised  a panel above the canvas, with elevation 1; secondary text keeps
+   *         text.secondary (a validated pair on raised);
+   *   data-forma-elevation="2" lifts it to elevation 2 (menus, floating panels);
+   * sunken  a well (inputs, skeletons); secondary text re-pairs to
+   *         text.on-secondary-surface as on surface.secondary;
+   * chrome  app bars and navigation; every text role becomes text.on-chrome.
+   * The fallbacks keep a pre-1.1 tokens.css working.
+   */
+  .forma-surface[data-forma-surface="raised"] {
+    /* inherit restores the theme's own text.secondary (a validated pair on
+       raised) over the secondary-surface re-pairing of .forma-surface. */
+    --forma-color-text-secondary: inherit;
+    --forma-color-text-muted: var(--forma-color-text-secondary, #555555);
+    --forma-surface-accent-text-color: var(--forma-color-text-primary, #161616);
+    background: var(--forma-color-surface-raised, var(--forma-color-surface-primary, #fafafa));
+    color: var(--forma-color-text-primary, #161616);
+    box-shadow: var(--forma-elevation-1, none);
+  }
+  .forma-surface[data-forma-surface="raised"][data-forma-elevation="2"] { box-shadow: var(--forma-elevation-2, none); }
+  .forma-surface[data-forma-surface="sunken"] {
+    background: var(--forma-color-surface-sunken, var(--forma-color-surface-secondary, #eeeeee));
+    color: var(--forma-color-text-primary, #161616);
+  }
+  .forma-surface[data-forma-surface="chrome"] {
+    --forma-color-text-primary: var(--forma-color-text-on-chrome, var(--forma-color-text-inverse, #fafafa));
+    --forma-color-text-heading: var(--forma-color-text-on-chrome, var(--forma-color-text-inverse, #fafafa));
+    --forma-color-text-secondary: var(--forma-color-text-on-chrome, var(--forma-color-text-inverse, #fafafa));
+    --forma-color-text-muted: var(--forma-color-text-on-chrome, var(--forma-color-text-inverse, #fafafa));
+    --forma-surface-accent-text-color: var(--forma-color-text-on-chrome, var(--forma-color-text-inverse, #fafafa));
+    background: var(--forma-color-surface-chrome, var(--forma-color-surface-inverse, #232323));
+    color: var(--forma-color-text-on-chrome, var(--forma-color-text-inverse, #fafafa));
+    border-color: var(--forma-color-surface-chrome, var(--forma-color-surface-inverse, #232323));
+  }
 
   :where(h1, h2, h3, h4, h5, h6, p, a, label, legend, td, th, dt, dd, caption, figcaption) {
     overflow-wrap: anywhere;
@@ -258,6 +337,20 @@
     max-inline-size: 100%;
   }
 
+  /* In a row of actions a link button is a block, as the row makes a button.
+     Its own flex layout would hold its words at the longest one's width, past
+     the cap above and off the screen at 320px or with large text. The cap
+     still keeps an ordinary word whole. */
+  :where(.forma-cluster, .forma-actions) > a.forma-button {
+    display: block;
+    align-content: center;
+    text-align: center;
+  }
+
+  /* A native control is never wider than its container: a select otherwise
+     takes the width of its longest option (round-4 holdout H33). */
+  :where(select, input, textarea) { max-inline-size: 100%; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       scroll-behavior: auto !important;
@@ -306,6 +399,12 @@
       --forma-color-surface-elevated: Canvas !important;
       --forma-color-surface-inverse: Canvas !important;
       --forma-color-surface-inverse-secondary: Canvas !important;
+      --forma-color-surface-raised: Canvas !important;
+      --forma-color-surface-sunken: Canvas !important;
+      --forma-color-surface-chrome: Canvas !important;
+      --forma-color-text-on-chrome: CanvasText !important;
+      --forma-elevation-1: none !important;
+      --forma-elevation-2: none !important;
       color: CanvasText;
       background-color: Canvas;
     }
@@ -340,8 +439,59 @@
   [data-density="standard"] { --forma-density-space: var(--forma-primitive-spacing-4, 1rem); }
   [data-density="compact"], [data-density="analytical"] { --forma-density-space: var(--forma-primitive-spacing-2, 0.5rem); }
   :where(.forma-stack, .forma-grid, .forma-responsive-grid, .forma-priority-stack)[data-density] { gap: var(--forma-density-space); }
-  @media (max-width: 48rem) { .forma-rail, .forma-rail[data-side="end"], .forma-focus-stage { grid-template-columns: minmax(0, 1fr); } .forma-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); } .forma-span-2 { grid-column: 1 / -1; } }
-  @media (max-width: 30rem) { .forma-mosaic { grid-template-columns: minmax(0, 1fr); } .forma-mosaic > [data-span="2"], .forma-mosaic > [data-span="full"] { grid-column: auto; } .forma-responsive-grid { --forma-responsive-grid-min: 100%; } .forma-priority-stack { --forma-priority-min: 100%; } }
+
+  /*
+   * Data density (forma#199). data-forma-density on any ancestor switches the
+   * row height, cell padding and in-row target size of data components
+   * (data-grid, dense-ledger, work-queue, task-list):
+   *   comfortable  consumer surfaces: rows >= 44px, 44px targets;
+   *   compact      expert queues and ledgers: rows >= 36px, 24px targets
+   *                (WCAG 2.5.8 minimum), except on a coarse pointer, where
+   *                rows and targets stay 44px.
+   * Without the attribute each component keeps its own spacing. data-density
+   * (above) spaces layout primitives; this attribute sizes data rows.
+   */
+  [data-forma-density="comfortable"] {
+    --forma-density-row-min: var(--forma-primitive-size-row-comfortable, 2.75rem);
+    --forma-density-target-min: var(--forma-primitive-size-target-min, 2.75rem);
+    --forma-density-cell-block: var(--forma-primitive-space-3, 0.75rem);
+    --forma-density-cell-inline: var(--forma-primitive-space-3, 0.75rem);
+  }
+  [data-forma-density="compact"] {
+    --forma-density-row-min: var(--forma-primitive-size-row-compact, 2.25rem);
+    --forma-density-target-min: var(--forma-primitive-size-target-compact, 1.5rem);
+    --forma-density-cell-block: var(--forma-primitive-space-1, 0.25rem);
+    --forma-density-cell-inline: var(--forma-primitive-space-2, 0.5rem);
+  }
+  @media (pointer: coarse) {
+    [data-forma-density="compact"] {
+      --forma-density-row-min: var(--forma-primitive-size-row-comfortable, 2.75rem);
+      --forma-density-target-min: var(--forma-primitive-size-target-min, 2.75rem);
+    }
+  }
+  [data-forma-density] .forma-dense-ledger :is(th, td) {
+    block-size: var(--forma-density-row-min);
+    padding: var(--forma-density-cell-block) var(--forma-density-cell-inline);
+    vertical-align: middle;
+  }
+  /*
+   * Regions. A layout slot is a query container named forma-region, so a component placed in it can respond to
+   * the column it actually has and not to the viewport. Every `@media (width < N)` block in Forma's component
+   * styles has a generated `@container forma-region (width < N)` twin (tools/region-queries.mjs), so a component
+   * in a narrow cell of a wide page stacks exactly as it does on a narrow screen. A slot's own inline size never
+   * depends on its content: each of these gets its width from a track or a flex basis.
+   * A rule inside a twin is judged against the nearest region. A component whose own slot is a region must
+   * therefore not style what is inside that slot from a width rule: it sets a custom property on the slot (which
+   * is judged against the outer region, like the component itself) and the inner element reads it. See the
+   * master-detail back link.
+   */
+  :where(.forma-grid, .forma-responsive-grid, .forma-mosaic, .forma-dashboard-grid, .forma-sidebar, .forma-split-pane, .forma-focus-stage, .forma-rail) > :where(:not(.forma-component-tag)),
+  :where(.forma-grid, .forma-responsive-grid, .forma-mosaic, .forma-dashboard-grid, .forma-sidebar, .forma-split-pane, .forma-focus-stage, .forma-rail) > :where(.forma-component-tag) > *,
+  :where(.forma-app-shell__main, .forma-workspace-shell__primary, .forma-workspace-shell__inspector, .forma-navigation-shell__content, .forma-master-detail__detail, .forma-container) { container: forma-region / inline-size; }
+  @media (width < 48rem) { .forma-rail, .forma-rail[data-side="end"], .forma-focus-stage { grid-template-columns: minmax(0, 1fr); } .forma-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); } .forma-span-2 { grid-column: 1 / -1; } }
+  @container forma-region (width < 48rem) { .forma-rail, .forma-rail[data-side="end"], .forma-focus-stage { grid-template-columns: minmax(0, 1fr); } .forma-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); } .forma-span-2 { grid-column: 1 / -1; } }
+  @media (width < 30rem) { .forma-mosaic { grid-template-columns: minmax(0, 1fr); } .forma-mosaic > [data-span="2"], .forma-mosaic > [data-span="full"] { grid-column: auto; } .forma-responsive-grid { --forma-responsive-grid-min: 100%; } .forma-priority-stack { --forma-priority-min: 100%; } }
+  @container forma-region (width < 30rem) { .forma-mosaic { grid-template-columns: minmax(0, 1fr); } .forma-mosaic > [data-span="2"], .forma-mosaic > [data-span="full"] { grid-column: auto; } .forma-responsive-grid { --forma-responsive-grid-min: 100%; } .forma-priority-stack { --forma-priority-min: 100%; } }
 
   /*
    * Typography roles (EII-F). data-forma-type selects a role on any element,

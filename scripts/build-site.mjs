@@ -11,7 +11,7 @@ import { copyVerifiedTheme } from "./echelon-theme.mjs";
 
 const source = path.resolve("site");
 const output = path.resolve("site-dist");
-const forma = path.resolve("node_modules/@echelon-foundry/design-system-next");
+const forma = path.resolve("node_modules/@echelon-foundry/design-system");
 const policy = path.join(source, "forma.policy.json");
 const registry = path.join(forma, "dist/presentation/registry.json");
 const tool = path.join(forma, "tools/Presentation/cli.mjs");

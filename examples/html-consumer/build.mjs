@@ -13,7 +13,7 @@ if (!formaDist || !themeDist) { console.error("usage: node build.mjs <forma dist
 
 const site = join(here, "site");
 mkdirSync(join(site, "assets/forma/brands"), { recursive: true });
-for (const file of ["tokens.css", "foundations.css", "components.css"]) cpSync(join(formaDist, file), join(site, "assets/forma", file));
+for (const file of ["tokens.css", "foundations.css", "components.css", "marketing.css"]) cpSync(join(formaDist, file), join(site, "assets/forma", file));
 for (const file of ["example-harbor.css"]) cpSync(join(formaDist, "brands", file), join(site, "assets/forma/brands", file));
 // The Echelon theme as its package lays it out: echelon-fonts.css loads fonts/*.woff2 beside it.
 mkdirSync(join(site, "assets/echelon-theme"), { recursive: true });

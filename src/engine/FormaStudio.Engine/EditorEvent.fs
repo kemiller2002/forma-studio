@@ -13,6 +13,8 @@ open Microsoft.FSharp.Reflection
 [<RequireQualifiedAccess>]
 type CanvasEvent =
     | Select
+    /// Selects from the Structure outline (the same outcome as Select on the canvas).
+    | SelectOutline
     | ClearSelection
     | ToggleSelect
     | ConnectStart
@@ -51,23 +53,6 @@ type TemplateEvent =
 type HistoryEvent =
     | Undo
     | Redo
-
-/// Inspector: metadata values, appearance, color rules and lanes of the selection.
-[<RequireQualifiedAccess>]
-type InspectorEvent =
-    | ChooseField
-    | SetFieldValue
-    | SetFieldOption
-    | SetFieldUnknown
-    | ClearField
-    | SetFill
-    | ChooseFillPalette
-    | ResetFill
-    | ChooseStyle
-    | MappingValue
-    | MappingSlot
-    | CreateMappingRule
-    | AssignLane
 
 /// Project definitions: new fields and palette slots.
 [<RequireQualifiedAccess>]

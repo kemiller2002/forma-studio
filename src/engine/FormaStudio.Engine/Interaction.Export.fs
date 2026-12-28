@@ -9,7 +9,7 @@ module internal ExportInteraction =
     let private options (state: EditorState) =
         { HtmlExport.defaults with Target = state.Export.Target; Brand = state.Export.Brand; InteractiveWorkflow = state.Export.InteractiveWorkflow; Icons = IconSession.catalog state.Icons }
 
-    let private show (state: EditorState) (name: string) (notes: string list) (result: HtmlExportResult) =
+    let private show (state: EditorState) (name: string) (layoutNotes: string list) (result: HtmlExportResult) =
         let kind = match state.Export.Target with HtmlFragment -> "fragment" | HtmlDocument -> "document"
         let deps =
             result.Dependencies
@@ -20,8 +20,8 @@ module internal ExportInteraction =
                     Text = result.Html
                     FileName = name + (if state.Export.Target = HtmlDocument then ".html" else ".fragment.html")
                     Omitted = result.Omitted
-                    Summary = String.concat " " ($"HTML {kind} for {name}. Needs: " + String.concat ", " deps + "." :: notes) }
-            Status = (if result.Omitted.IsEmpty then $"Exported {name} as an HTML {kind}." else $"Exported {name}; {result.Omitted.Length} item(s) were left out (listed below).") + (if notes.IsEmpty then "" else " Forma's layout check found issues; see the export summary.") }
+                    Summary = String.concat " " ($"HTML {kind} for {name}. Needs: " + String.concat ", " deps + "." :: result.Notes @ layoutNotes) }
+            Status = (if result.Omitted.IsEmpty then $"Exported {name} as an HTML {kind}." else $"Exported {name}; {result.Omitted.Length} item(s) were left out (listed below).") + (if layoutNotes.IsEmpty then "" else " Forma's layout check found issues; see the export summary.") }
 
     let update (event: ExportEvent) (args: EventArgs) (state: EditorState) : EditorState * JsonValue list =
         let key = args.Key

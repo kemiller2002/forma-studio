@@ -90,8 +90,8 @@ module EditorView =
             let b = Projection.bounds diagram
             let dx, dy = Projection.padding - b.Position.X, Projection.padding - b.Position.Y
             let width, height = b.Size.Width + 2 * Projection.padding + 240, b.Size.Height + 2 * Projection.padding + 200
-            // Geometry and colors are data-* values, never inline style (Limen #18):
-            // studio-projection.css maps them onto Forma's diagram custom properties.
+            // Geometry and colors are attribute values, never inline style (Limen #18):
+            // Forma reads them as data-forma-diagram-*.
             let color (v: Effective<ColorResolution>) = str (v.Value |> Option.bind (fun c -> AppearanceResolution.colorBinding p c.Source) |> Option.defaultValue "")
             let colors (e: EffectiveAppearance) = [ "fill", color e.Fill; "stroke", color e.Stroke; "accent", color e.Accent; "foreground", color e.Foreground ]
             let at (pt: Point) = [ "x", Json.ofInt pt.X; "y", Json.ofInt pt.Y ]
@@ -114,13 +114,10 @@ module EditorView =
                 |> List.map (fun n ->
                     let r = NodeRef(diagram.Id, n.Id)
                     let e = effect r
-                    let adorners =
-                        [ if isSelected r then "studio-selected"
-                          if connectingFrom = Some n.Id then "studio-connect-source" ]
                     item
                         ([ "key", str (sprintf "node:%s" (Id.value n.Id))
                            "id", str (Id.value n.Id)
-                           "classes", str (String.concat " " ("forma-diagram-node" :: adorners))
+                           "connecting", str (if connectingFrom = Some n.Id then "source" else "")
                            "shape", str (shapeName e.Shape.Value)
                            "kind", str (kindLabel n.Kind)
                            "label", str n.Label
@@ -149,7 +146,7 @@ module EditorView =
                         [ "key", str (sprintf "edge:%s" (Id.value edge.Id))
                           "d", str d
                           "line", str (lineName e.Line.Value)
-                          "classes", str (if isSelected r then "forma-diagram-connector studio-selected-wire" else "forma-diagram-connector")
+                          "selected", str (if isSelected r then "true" else "false")
                           "stroke", color e.ConnectorStroke ])
             // Endpoint handles are editor adorners for the one selected connector.
             let endpoints =
@@ -365,7 +362,7 @@ module EditorView =
                   |> List.map (fun slot ->
                       let uses = paletteUseCount p slot.Id
                       let value = match slot.Value with PaletteLiteral h -> HexColor.value h | PaletteToken t -> TokenRef.value t
-                      item [ "key", str (Id.value slot.Id); "label", str slot.Name; "value", str value; "uses", str (sprintf "%d %s" uses (if uses = 1 then "use" else "uses")) ])
+                      item [ "key", str (Id.value slot.Id); "label", str slot.Name; "value", str value; "uses", str (sprintf "%d %s" uses (if uses = 1 then "use" else "uses")); "deleteLabel", str ("Delete " + slot.Name); "materializeLabel", str ("Delete, keep colors: " + slot.Name) ])
                   |> JArray
                   "mappingAvailable", JBool(match chosenField with Some { Type = EnumField _; Disclosure = d } -> d.DerivedPresentation | _ -> false)
                   "mappingValues",
